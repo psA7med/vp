@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lecture 03 — Making Decisions &amp; ListBox | Visual Programming Gazette</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anaheim:wght@400..800&family=Firjar:wght@100..800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Saira+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=bespoke-serif@400,500,700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="shared/gazette-vp.css" />
+</head>
+<body>
+  <div id="page-root" class="page-root" data-theme="light" data-lecture="lec3">
+
+    <div class="gazette-shell-top">
+      <div class="top-utility-bar">
+        <span>VISUAL PROGRAMMING • LECTURE 03 (CHAPTER 3 + LISTBOX + SHEET 3)</span>
+        <div class="lec-switcher" aria-label="التنقل بين المحاضرات">
+          <a class="lec-dot-link" href="index.html" title="الصفحة الرئيسية للكورس">⌂</a>
+          <a class="lec-dot-link" href="Lecture_01.html">L1</a>
+          <a class="lec-dot-link" href="Lecture_02.html">L2</a>
+          <a class="lec-dot-link active" href="Lecture_03.html">L3</a>
+          <a class="lec-dot-link" href="Lecture_04.html">L4</a>
+          <a class="lec-dot-link" href="Lecture_05.html">L5</a>
+          <a class="lec-dot-link" href="Lecture_06.html">L6</a>
+          <a class="lec-dot-link" href="Lecture_07.html">L7</a>
+          <a class="lec-dot-link" href="Lecture_08.html">L8</a>
+        </div>
+        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleTheme(event)">
+          <span id="theme-toggle-icon" data-role="theme-icon">🌙</span>
+          <span id="theme-toggle-label" data-role="theme-label">الوضع الليلي</span>
+        </button>
+      </div>
+    </div>
+
+    <header class="masthead" aria-label="Lecture 3 Hero">
+      <div class="masthead-bg" aria-hidden="true">
+        <img class="masthead-bg-img" src="assets/hero/lec3.png" alt="Lecture 3 — Making Decisions" loading="eager" decoding="async" />
+      </div>
+      <div class="masthead-overlay">
+        <h1 class="masthead-title">Making Decisions</h1>
+      </div>
+    </header>
+
+    <div class="gazette-shell">
+
+      <nav class="quick-links-wrap" aria-label="أقسام المحاضرة الثالثة">
+        <div class="quick-links-label">
+          <span>LECTURE 03 NAVIGATION • خريطة وأقسام المحاضرة الثالثة</span>
+          <span class="font-meta">6 GAZETTE EDITION SECTIONS</span>
+        </div>
+        <div class="quick-links-grid" id="lecture-nav">
+          <button type="button" class="nav-tab active" data-tab="roadmap">
+            <div><span class="tab-title">خريطة المحاضرة</span><span class="tab-sub">00 • ROADMAP ★</span></div>
+            <span class="tab-arrow">★</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="part1">
+            <div><span class="tab-title">if و if-else-if</span><span class="tab-sub">01 • DECISIONS &amp; LOGIC</span></div>
+            <span class="tab-arrow">↗</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="part2">
+            <div><span class="tab-title">Strings و TryParse</span><span class="tab-sub">02 • COMPARE &amp; VALIDATE</span></div>
+            <span class="tab-arrow">↗</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="part3">
+            <div><span class="tab-title">Radio, Check &amp; switch</span><span class="tab-sub">03 • CONTROLS &amp; SWITCH</span></div>
+            <span class="tab-arrow">↗</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="part4">
+            <div><span class="tab-title">أداة ListBox بالكامل</span><span class="tab-sub">04 • LISTBOX &amp; MODES</span></div>
+            <span class="tab-arrow">↗</span>
+          </button>
+          <button type="button" class="nav-tab practice-tab" data-tab="practice">
+            <div><span class="tab-title">التطبيق العملي</span><span class="tab-sub">05 • SHEET 3 TASKS ★</span></div>
+            <span class="tab-arrow">⚡</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- TAB 0: WINDING ROADMAP -->
+      <section class="view-panel active" id="panel-roadmap">
+        <div class="board-roadmap-wrap">
+          <div class="board-chrome">
+            <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>LECTURE 03 ROADMAP • CLICK ANY STATION TO JUMP</span></div>
+            <span class="section-chrome-right">CHAPTER 3 (p.1–71) + LISTBOX.PDF + SHEET 3</span>
+          </div>
+          <div class="board-canvas">
+            <div id="lec3-roadmap-svg" style="width:100%; display:flex; justify-content:center;"></div>
+            <div class="board-cta-bar">
+              <button type="button" class="btn-editorial primary" onclick="openLectureTab('part1', 'sec-01')">ابدأ الشرح من المحطة 01 ↗</button>
+              <button type="button" class="btn-editorial" onclick="openLectureTab('practice')">انتقل لتطبيقات Sheet 3 العملي ⚡</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 1: IF, IF-ELSE, NESTED, IF-ELSE-IF & LOGICAL OPERATORS (SLIDES 2–23) -->
+      <section class="view-panel" id="panel-part1">
+        <div class="workspace with-sidebar">
+          <aside class="editorial-sidebar">
+            <div class="sidebar-header"><span>PART 01 • DECISIONS</span><span class="sidebar-dots"><span></span><span></span></span></div>
+            <div class="sidebar-body">
+              <div class="scope-pill">Chapter 3 — PDF Pages 2–23</div>
+              <ul class="toc-list">
+                <li><a class="toc-link" href="#sec-01"><span class="toc-code"><span>01 • IF/ELSE</span><span>p.2–18</span></span><span class="toc-title">if و if-else و Nested و if-else-if</span></a></li>
+                <li><a class="toc-link" href="#sec-02"><span class="toc-code"><span>02 • LOGIC</span><span>p.19–23</span></span><span class="toc-title">المعاملات المنطقية (&amp;&amp;, ||, !) و bool Flags</span></a></li>
+              </ul>
+              <div class="progress-box">
+                <div class="progress-label"><span>تطبيقك العملي</span><span class="practice-progress-text" dir="ltr">0%</span></div>
+                <div class="progress-track"><div class="progress-fill practice-progress-fill"></div></div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="reading-column">
+            <div class="chapter-banner">
+              <div class="chapter-banner-meta">PART 01 • CHAPTER 3 (SLIDES 2–23)</div>
+              <h2>Decision Structures, Logical Operators &amp; bool Flags</h2>
+              <div class="banner-ar">اتخاذ القرارات البرمجية بـ if / if-else / if-else-if، الشروط المركبة (&amp;&amp;, ||, !)، ومتغيرات bool</div>
+            </div>
+
+            <article class="study-section" id="sec-01">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>STATION 01 • IF, IF-ELSE, NESTED &amp; IF-ELSE-IF (EX. 1–4)</span></div>
+                <span class="section-chrome-right">SOURCE: CHAPTER 3 — PDF PAGES 2–18</span>
+              </div>
+              <div class="section-inner">
+                <h3 class="section-headline-en">Single-Alternative, Dual-Alternative &amp; Multi-Branch Decisions</h3>
+                <div class="section-headline-ar">بنية if البسيطة، if-else، الشروط المتداخلة، وتبسيطها بـ if-else-if</div>
+
+                <div class="example-card">
+                  <div class="example-head"><span class="example-head-title">Example 1 — Test Score Average (if &gt; 95)</span><span class="example-badge">PDF PP. 3–6</span></div>
+                  <div class="example-body">
+                    <figure class="slide-fig">
+                      <img src="assets/lec3/p04_ex1_testavg.png" alt="Example 1 Test Score Average with congratulations message" loading="lazy" />
+                      <figcaption><span>لو المتوسط أكبر من 95 بتظهر رسالة تهنئة إضافية بجانب المتوسط</span><span class="font-meta">PDF P.4</span></figcaption>
+                    </figure>
+                    <pre class="vs-code-raw" data-lang="C#" data-file="Example 1 — Form1.cs (PDF Pages 5–6)">private void calculateButton_Click(object sender, EventArgs e)
+{
+    try
+    {
+        const double HIGH_SCORE = 95.0; // High Score value
+        double test1, test2, test3, average; // Variables
+
+        // Get the test scores from the TextBoxes.
+        test1 = double.Parse(test1TextBox.Text);
+        test2 = double.Parse(test2TextBox.Text);
+        test3 = double.Parse(test3TextBox.Text);
+
+        // Calculate the average test score.
+        average = (test1 + test2 + test3) / 3.0;
+
+        // Display the average.
+        averageLabel.Text = average.ToString("n1");
+
+        // If the average is a high score, congratulate the user.
+        if (average > HIGH_SCORE)
+        {
+            MessageBox.Show("Congratulations! Great job!");
+        }
+    }
+    catch (Exception ex)
+    {
+        MessageBox.Show(ex.Message);
+    }
+}
+
+private void clearButton_Click(object sender, EventArgs e)
+{
+    test1TextBox.Text = "";
+    test2TextBox.Text = "";
+    test3TextBox.Text = "";
+    averageLabel.Text = "";
+    test1TextBox.Focus();
+}</pre>
+                    <p style="margin-bottom:0;"><strong>فهم الكود:</strong> الشرط <code>if (average &gt; HIGH_SCORE)</code> بينفذ رسالة التهنئة فقط لو تحقق الشرط؛ ولو أقل من أو يساوي 95 بيتجاهل الكتلة ويكمل عادي.</p>
+                  </div>
+                </div>
+
+                <div class="example-card">
+                  <div class="example-head"><span class="example-head-title">Example 2 — Payroll with Overtime (if-else)</span><span class="example-badge">PDF PP. 7–11</span></div>
+                  <div class="example-body">
+                    <figure class="slide-fig">
+                      <img src="assets/lec3/p08_ex2_overtime.png" alt="Example 2 Payroll with Overtime" loading="lazy" />
+                      <figcaption><span>لو الساعات &gt; 40 بيحسب أجر إضافي 1.5× للساعات الزيادة، وإلا يضرب الساعات × الأجر العادي</span><span class="font-meta">PDF P.8</span></figcaption>
+                    </figure>
+                    <pre class="vs-code-raw" data-lang="C#" data-file="Example 2 — Payroll with Overtime (PDF Pages 10–11)">private void calculateButton_Click(object sender, EventArgs e)
+{
+    try
+    {
+        const decimal BASE_HOURS = 40m;
+        const decimal OT_MULTIPLIER = 1.5m;
+        decimal hoursWorked, hourlyPayRate, basePay, overtimeHours, overtimePay, grossPay;
+
+        hoursWorked = decimal.Parse(hoursWorkedTextBox.Text);
+        hourlyPayRate = decimal.Parse(hourlyPayRateTextBox.Text);
+
+        if (hoursWorked > BASE_HOURS)
+        {
+            basePay = hourlyPayRate * BASE_HOURS;
+            overtimeHours = hoursWorked - BASE_HOURS;
+            overtimePay = overtimeHours * hourlyPayRate * OT_MULTIPLIER;
+            grossPay = basePay + overtimePay;
+        }
+        else
+        {
+            grossPay = hoursWorked * hourlyPayRate;
+        }
+
+        grossPayLabel.Text = grossPay.ToString("c");
+    }
+    catch (Exception ex)
+    {
+        MessageBox.Show(ex.Message);
+    }
+}</pre>
+                    <p style="margin-bottom:0;"><strong>فهم المنطق:</strong> مساران بديلان تمامًا (<code>if-else</code>): إما عمل ساعات إضافية (فوق 40) فينحسب الـ <code>basePay</code> + <code>overtimePay</code> بضعف ونص، أو لم يتجاوز 40 فينضرب الأجر مباشرة في الساعات.</p>
+                  </div>
+                </div>
+
+                <div class="example-card">
+                  <div class="example-head"><span class="example-head-title">Example 3 (Loan Qualifier — Nested if) &amp; Example 4 (Grader — if-else-if)</span><span class="example-badge">PDF PP. 12–18</span></div>
+                  <div class="example-body">
+                    <figure class="slide-fig">
+                      <img src="assets/lec3/p12_ex3_loan.png" alt="Example 3 Loan Qualifier" loading="lazy" />
+                      <figcaption><span>تطبيق Loan Qualifier: شرطان متداخلان (المرتب ≥ 40000 وسنوات العمل ≥ 2)</span><span class="font-meta">PDF P.12</span></figcaption>
+                    </figure>
+                    <pre class="vs-code-raw" data-lang="C#" data-file="Example 3 (Nested if) &amp; Example 4 (if-else-if) — PDF Pages 13, 18">// Example 3: Loan Qualifier (Nested if)
+const decimal MINIMUM_SALARY = 40000m;
+const int MINIMUM_YEARS_ON_JOB = 2;
+decimal salary = decimal.Parse(salaryTextBox.Text);
+int yearsOnJob = int.Parse(yearsTextBox.Text);
+
+if (salary >= MINIMUM_SALARY)
+{
+    if (yearsOnJob >= MINIMUM_YEARS_ON_JOB)
+    {
+        decisionLabel.Text = "You qualify for the loan.";
+    }
+    else
+    {
+        decisionLabel.Text = "Minimum years at current " + "job not met.";
+    }
+}
+else
+{
+    decisionLabel.Text = "Minimum salary requirement " + "not met.";
+}
+
+// Example 4: Grader simplified with if-else-if (90+ A, 80-89 B, 70-79 C, 60-69 D, <60 F)
+double testScore = double.Parse(testScoreTextBox.Text);
+if (testScore < 60)
+{
+    gradeLabel.Text = "F";
+}
+else if (testScore < 70)
+{
+    gradeLabel.Text = "D";
+}
+else if (testScore < 80)
+{
+    gradeLabel.Text = "C";
+}
+else if (testScore < 90)
+{
+    gradeLabel.Text = "B";
+}
+else
+{
+    gradeLabel.Text = "A";
+}</pre>
+                    <p style="margin-bottom:0;"><strong>ليه <code>if-else-if</code> أفضل من الـ Nested if في Grader؟</strong> لأنها بتفحص الدرجات بالترتيب في مستوى أفقي نظيف (أقل من 60 ← F، وإلا لو أقل من 70 ← D... لحد 90 فأعلى ← A) بدل التداخل العميق.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="study-section" id="sec-02">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>STATION 02 • LOGICAL OPERATORS &amp; BOOL FLAGS (EX. 5)</span></div>
+                <span class="section-chrome-right">SOURCE: CHAPTER 3 — PDF PAGES 19–23</span>
+              </div>
+              <div class="section-inner">
+                <h3 class="section-headline-en">Logical Operators (&amp;&amp;, ||, !), Range Checker &amp; Flags</h3>
+                <div class="section-headline-ar">المعاملات المنطقية، فحص النطاق، ومتغيرات bool كـ Flags</div>
+                <div class="table-wrap">
+                  <table class="editorial-table ltr-table">
+                    <thead><tr><th>Operator</th><th>Name</th><th>Meaning (PDF p. 19)</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>&amp;&amp;</code></td><td>Logical AND</td><td>Both subexpressions must be <code>true</code> for the compound expression to be <code>true</code>.</td></tr>
+                      <tr><td><code>||</code></td><td>Logical OR</td><td>One or both subexpressions must be <code>true</code> for the compound expression to be <code>true</code>.</td></tr>
+                      <tr><td><code>!</code></td><td>Logical NOT</td><td>Unary operator reversing truth value (<code>!true → false</code>, <code>!false → true</code>).</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <figure class="slide-fig">
+                  <img src="assets/lec3/p20_ex5_range.png" alt="Example 5 Range Checker" loading="lazy" />
+                  <figcaption><span>Example 5: التأكد إن الرقم داخل النطاق من 1 إلى 10 باستخدام &amp;&amp;</span><span class="font-meta">PDF P.20</span></figcaption>
+                </figure>
+                <pre class="vs-code-raw" data-lang="C#" data-file="Example 5 (Range Checker) &amp; bool Flags (PDF Pages 21–23)">// Example 5: Range Checker (1 through 10)
+int number = int.Parse(inputTextBox.Text);
+if (number >= 1 && number <= 10)
+{
+    MessageBox.Show("That number is acceptable.");
+}
+else
+{
+    MessageBox.Show("That number is NOT acceptable.");
+}
+
+// bool variable used as a Flag (PDF Pages 22–23)
+bool grandMaster;
+if (points > 5000)
+    grandMaster = true;
+else
+    grandMaster = false;
+
+if (grandMaster)       // true check
+    powerLevel += 500;
+if (!grandMaster)      // false check using !
+    powerLevel = 100;</pre>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: COMPARING STRINGS & TRYPARSE VALIDATION (SLIDES 24–36) -->
+      <section class="view-panel" id="panel-part2">
+        <div class="workspace with-sidebar">
+          <aside class="editorial-sidebar">
+            <div class="sidebar-header"><span>PART 02 • STRINGS &amp; TRYPARSE</span><span class="sidebar-dots"><span></span><span></span></span></div>
+            <div class="sidebar-body">
+              <div class="scope-pill">Chapter 3 — PDF Pages 24–36</div>
+              <ul class="toc-list">
+                <li><a class="toc-link" href="#sec-03"><span class="toc-code"><span>03 • STRINGS</span><span>p.24–27</span></span><span class="toc-title">مقارنة النصوص (== و String.Compare)</span></a></li>
+                <li><a class="toc-link" href="#sec-04"><span class="toc-code"><span>04 • TRYPARSE</span><span>p.28–36</span></span><span class="toc-title">TryParse والتحقق من الإدخال (Ex. 7)</span></a></li>
+              </ul>
+              <div class="progress-box">
+                <div class="progress-label"><span>تطبيقك العملي</span><span class="practice-progress-text" dir="ltr">0%</span></div>
+                <div class="progress-track"><div class="progress-fill practice-progress-fill"></div></div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="reading-column">
+            <div class="chapter-banner">
+              <div class="chapter-banner-meta">PART 02 • CHAPTER 3 (SLIDES 24–36)</div>
+              <h2>Comparing Strings &amp; Input Validation with TryParse</h2>
+              <div class="banner-ar">مقارنة النصوص الحساسة وغير الحساسة لحالة الحروف، ومنع أخطاء التحويل بـ TryParse</div>
+            </div>
+
+            <article class="study-section" id="sec-03">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>STATION 03 • COMPARING STRINGS (EX. 6 &amp; STRING.COMPARE)</span></div>
+                <span class="section-chrome-right">SOURCE: CHAPTER 3 — PDF PAGES 24–27</span>
+              </div>
+              <div class="section-inner">
+                <h3 class="section-headline-en">String Equality (==), Password Masking &amp; String.Compare()</h3>
+                <div class="section-headline-ar">مقارنة النصوص بـ ==، إخفاء كلمة المرور (UseSystemPasswordChar)، و String.Compare</div>
+                <div class="concept-en" style="margin-bottom:14px; border:1.5px solid var(--border-main);">
+                  <ul class="verbatim-list">
+                    <li><code>==</code> compares two strings with <strong>case sensitivity</strong> (<code>"Joe" != "joe"</code>).</li>
+                    <li><code>UseSystemPasswordChar = true</code> masks typed characters in a TextBox as a password field (PDF p. 26).</li>
+                    <li><code>String.Compare(str1, str2, true) == 0</code> performs a <strong>case-insensitive</strong> comparison (returns <code>0</code> when equal).</li>
+                  </ul>
+                </div>
+                <pre class="vs-code-raw" data-lang="C#" data-file="Example 6 (Secret Word) &amp; String.Compare (PDF Pages 26–27)">// Example 6: Secret Word (Case-Sensitive)
+string secretWord = inputTextBox.Text;
+if (secretWord == "Ariel")
+    MessageBox.Show("That is the correct secret word.");
+else
+    MessageBox.Show("Sorry, that is NOT the secret word.");
+
+// Case-Insensitive Comparison with String.Compare (returns 0 if equal)
+string str1 = "JOE";
+string str2 = "joe";
+if (String.Compare(str1, str2, true) == 0)
+    MessageBox.Show(str1 + " and " + str2 + " are equal.");
+else
+    MessageBox.Show(str1 + " and " + str2 + " are NOT equal.");</pre>
+              </div>
+            </article>
+
+            <article class="study-section" id="sec-04">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>STATION 04 • TRYPARSE &amp; INPUT VALIDATION (EX. 7)</span></div>
+                <span class="section-chrome-right">SOURCE: CHAPTER 3 — PDF PAGES 28–36</span>
+              </div>
+              <div class="section-inner">
+                <h3 class="section-headline-en">Preventing Conversion Exceptions with TryParse</h3>
+                <div class="section-headline-ar">استخدام TryParse مع كلمة out للتحقق من النوع والنطاق بدون try-catch</div>
+
+                <div class="concept-en" style="margin-bottom:14px; border:1.5px solid var(--border-main);">
+                  <ul class="verbatim-list">
+                    <li>Better practice: <strong>prevent</strong> conversion exceptions instead of letting <code>Parse</code> throw one.</li>
+                    <li><strong>Syntax:</strong> <code>int.TryParse(string, out targetVariable)</code> (also <code>double.TryParse</code>, <code>decimal.TryParse</code>).</li>
+                    <li>Returns <code>true</code> and stores the converted value if valid; returns <code>false</code> and stores <code>0</code> if invalid — <strong>never throws an exception</strong>!</li>
+                    <li><strong>Input Validation (Type + Accuracy):</strong> Validate BOTH data type via <code>TryParse</code> AND realistic range (e.g., hours <code>&gt; 0 &amp;&amp; &lt;= 168</code>, test score <code>&gt;= 0 &amp;&amp; &lt;= 100</code>).</li>
+                  </ul>
+                </div>
+
+                <figure class="slide-fig">
+                  <img src="assets/lec3/p32_ex7_addtwo.png" alt="Example 7 Add Two Numbers with TryParse" loading="lazy" />
+                  <figcaption><span>Example 7: التحقق من كل TextBox على حدة بـ int.TryParse وتحديد الخانة الخطأ بدقة</span><span class="font-meta">PDF P.32</span></figcaption>
+                </figure>
+
+                <pre class="vs-code-raw" data-lang="C#" data-file="Example 7 (Add Two Numbers) &amp; Range Validation (PDF Pages 33, 35–36)">// Example 7: Validating Multiple TextBoxes Individually
+private void addButton_Click(object sender, EventArgs e)
+{
+    int first, second, sum;
+    if (int.TryParse(firstTextBox.Text, out first))
+    {
+        if (int.TryParse(secondTextBox.Text, out second))
+        {
+            sum = first + second;
+            MessageBox.Show(sum.ToString());
+        }
+        else
+        {
+            MessageBox.Show("The second TextBox contains invalid data.");
+        }
+    }
+    else
+    {
+        MessageBox.Show("The first TextBox contains invalid data.");
+    }
+}
+
+// Type + Range Validation (PDF Page 36)
+if (int.TryParse(testScoreTextBox.Text, out testScore))
+{
+    if (testScore >= 0 && testScore <= 100)
+    {
+        // Continue to process the input.
+    }
+    else
+    {
+        MessageBox.Show("Test score must be in the range 0 - 100.");
+    }
+}
+else
+{
+    MessageBox.Show("The test score must be an integer.");
+}</pre>
+                <div class="ar-block how-it-works">
+                  <div class="ar-block-title">🔍 إزاي نقرأ سطر <code>int.TryParse(firstTextBox.Text, out first)</code>؟</div>
+                  <div class="ar-block-content">
+                    الدالة بتحاول تحوّل النص لرقم صحيح: لو نجحت بترمي الناتج جوه المتغير <code>first</code> (بفضل <code>out</code>) وترجّع <code>true</code> فندخل جوه الـ <code>if</code>؛ ولو فشل التحويل بتحط <code>0</code> وترجّع <code>false</code> وتدخل الـ <code>else</code> تعرض رسالة خطأ مخصصة للخانة الأولى بدون ما البرنامج ينهار!
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: RADIOBUTTON, CHECKBOX & SWITCH (SLIDES 37–53) -->
+      <section class="view-panel" id="panel-part3">
+        <div class="workspace with-sidebar">
+          <aside class="editorial-sidebar">
+            <div class="sidebar-header"><span>PART 03 • UI &amp; SWITCH</span><span class="sidebar-dots"><span></span><span></span></span></div>
+            <div class="sidebar-body">
+              <div class="scope-pill">Chapter 3 — PDF Pages 37–53</div>
+              <ul class="toc-list">
+                <li><a class="toc-link" href="#sec-05"><span class="toc-code"><span>05 • RADIO/CHK</span><span>p.37–51</span></span><span class="toc-title">RadioButton و CheckBox و CheckedChanged</span></a></li>
+                <li><a class="toc-link" href="#sec-06"><span class="toc-code"><span>06 • SWITCH</span><span>p.52–53</span></span><span class="toc-title">جملة switch و case و break و default</span></a></li>
+              </ul>
+              <div class="progress-box">
+                <div class="progress-label"><span>تطبيقك العملي</span><span class="practice-progress-text" dir="ltr">0%</span></div>
+                <div class="progress-track"><div class="progress-fill practice-progress-fill"></div></div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="reading-column">
+            <div class="chapter-banner">
+              <div class="chapter-banner-meta">PART 03 • CHAPTER 3 (SLIDES 37–53)</div>
+              <h2>RadioButton, CheckBox, CheckedChanged &amp; switch</h2>
+              <div class="banner-ar">الاختيار الفردي بـ RadioButton، الاختيار المتعدد بـ CheckBox، التفاعل الفوري بـ CheckedChanged، وجملة switch</div>
+            </div>
+
+            <article class="study-section" id="sec-05">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>STATION 05 • RADIOBUTTON, CHECKBOX &amp; EXAMPLE 8</span></div>
+                <span class="section-chrome-right">SOURCE: CHAPTER 3 — PDF PAGES 37–51</span>
+              </div>
+              <div class="section-inner">
+                <h3 class="section-headline-en">RadioButton vs CheckBox &amp; CheckedChanged Event</h3>
+                <div class="section-headline-ar">الفرق العملي بين RadioButton و CheckBox ومتى نستخدم if-else-if مقابل if منفصلة</div>
+
+                <div class="concept-en" style="margin-bottom:14px; border:1.5px solid var(--border-main);">
+                  <ul class="verbatim-list">
+                    <li><strong>RadioButton:</strong> Allows <strong>ONLY ONE</strong> choice per group (grouped inside a <code>GroupBox</code>, <code>Panel</code>, or directly on the Form). Use <code>if / else if</code> to check <code>.Checked</code>.</li>
+                    <li><strong>CheckBox:</strong> Allows selecting <strong>any number</strong> of boxes simultaneously. Use <strong>separate <code>if</code> statements</strong> (NOT <code>else if</code>!) so every checked box executes.</li>
+                    <li><strong><code>CheckedChanged</code> Event:</strong> Fires immediately whenever a RadioButton/CheckBox's <code>Checked</code> property changes (double-click control in Designer).</li>
+                  </ul>
+                </div>
+
+                <pre class="vs-code-raw" data-lang="C#" data-file="RadioButton, Example 8 (Color Theme) &amp; CheckBox (PDF Pages 41, 47, 50)">// RadioButton with Button Click (only one can be true -> if / else if)
+private void okButton_Click(object sender, EventArgs e)
+{
+    if (footballRadioButton.Checked)
+        MessageBox.Show("You selected Football.");
+    else if (basketballRadioButton.Checked)
+        MessageBox.Show("You selected Basketball.");
+    else if (baseballRadioButton.Checked)
+        MessageBox.Show("You selected Baseball.");
+}
+
+// Example 8: Color Theme via CheckedChanged (changes form color immediately!)
+private void yellowRadioButton_CheckedChanged(object sender, EventArgs e)
+{
+    if (yellowRadioButton.Checked)
+        this.BackColor = Color.Yellow;
+}
+private void redRadioButton_CheckedChanged(object sender, EventArgs e)
+{
+    if (redRadioButton.Checked)
+        this.BackColor = Color.Red;
+}
+private void whiteRadioButton_CheckedChanged(object sender, EventArgs e)
+{
+    if (whiteRadioButton.Checked)
+        this.BackColor = Color.White;
+}
+private void normalRadioButton_CheckedChanged(object sender, EventArgs e)
+{
+    if (normalRadioButton.Checked)
+        this.BackColor = SystemColors.Control;
+}
+
+// CheckBox (multiple can be true -> SEPARATE if statements!)
+private void okButton_Click(object sender, EventArgs e)
+{
+    if (pepperoniCheckBox.Checked)
+        MessageBox.Show("You selected Pepperoni.");
+    if (cheeseCheckBox.Checked)
+        MessageBox.Show("You selected Cheese.");
+    if (anchoviesCheckBox.Checked)
+        MessageBox.Show("You selected Anchovies.");
+}</pre>
+                <div class="ar-block how-it-works">
+                  <div class="ar-block-title">💡 ليه كتبنا <code>if</code> منفصلة في CheckBox و <code>else if</code> في RadioButton؟</div>
+                  <div class="ar-block-content">
+                    في الـ <strong>RadioButton</strong> خيار واحد بس ينفع يكون متحدد، فـ <code>else if</code> بتوقف الفحص فورًا أول ما تلاقيه. أما في الـ <strong>CheckBox</strong> فالمستخدم يقدر يحدد التلاتة مع بعض، فلو استخدمت <code>else if</code> هيعرض أول واحد بس ويتجاهل الباقي!
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="study-section" id="sec-06">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>STATION 06 • SWITCH STATEMENT</span></div>
+                <span class="section-chrome-right">SOURCE: CHAPTER 3 — PDF PAGES 52–53</span>
+              </div>
+              <div class="section-inner">
+                <h3 class="section-headline-en">The switch Statement (case, break, default)</h3>
+                <div class="section-headline-ar">بنية switch لمقارنة متغير واحد بقيم ثابتة متعددة</div>
+                <pre class="vs-code-raw" data-lang="C#" data-file="switch Statement (PDF Page 53)">switch (month)
+{
+    case 1:
+        MessageBox.Show("January");
+        break;
+    case 2:
+        MessageBox.Show("February");
+        break;
+    case 3:
+        MessageBox.Show("March");
+        break;
+    default:
+        MessageBox.Show("Error: Invalid month");
+        break;
+}</pre>
+                <p style="margin-bottom:0;"><strong>فهم التنفيذ:</strong> تفحص <code>switch</code> قيمة <code>month</code> وتقفز للـ <code>case</code> المطابقة وتنفذها لحد <code>break;</code> (التي تخرج من الـ switch)، وإذا لم تتطابق أي قيمة تنفذ <code>default:</code>.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: LISTBOX COMPLETE (CHAPTER 3 SLIDES 54–71 + LISTBOX.PDF) -->
+      <section class="view-panel" id="panel-part4">
+        <div class="workspace with-sidebar">
+          <aside class="editorial-sidebar">
+            <div class="sidebar-header"><span>PART 04 • LISTBOX</span><span class="sidebar-dots"><span></span><span></span></span></div>
+            <div class="sidebar-body">
+              <div class="scope-pill">Chapter 3 (p.54–71) + ListBox.pdf (p.1–5)</div>
+              <ul class="toc-list">
+                <li><a class="toc-link" href="#sec-07"><span class="toc-code"><span>07 • SELECT</span><span>p.54–62</span></span><span class="toc-title">SelectedItem و SelectedIndex + Ex. 9</span></a></li>
+                <li><a class="toc-link" href="#sec-08"><span class="toc-code"><span>08 • METHODS</span><span>p.63–71 + LB</span></span><span class="toc-title">Add/Count/Clear/RemoveAt + SelectionMode</span></a></li>
+              </ul>
+              <div class="progress-box">
+                <div class="progress-label"><span>تطبيقك العملي</span><span class="practice-progress-text" dir="ltr">0%</span></div>
+                <div class="progress-track"><div class="progress-fill practice-progress-fill"></div></div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="reading-column">
+            <div class="chapter-banner">
+              <div class="chapter-banner-meta">PART 04 • PRIORITY CONTROL: LISTBOX (CHAPTER 3 + LISTBOX.PDF)</div>
+              <h2>ListBox Control: Reading, Modifying &amp; Multi-Selection</h2>
+              <div class="banner-ar">أداة ListBox بالكامل: قراءة المختار، فحص SelectedIndex != -1، دوال Add/Clear/RemoveAt/Count، وملف ListBox.pdf</div>
+            </div>
+
+            <article class="study-section" id="sec-07">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>STATION 07 • LISTBOX SELECTION &amp; EXAMPLE 9 (TIME ZONE)</span></div>
+                <span class="section-chrome-right">SOURCE: CHAPTER 3 — PDF PAGES 54–62</span>
+              </div>
+              <div class="section-inner">
+                <h3 class="section-headline-en">Items, SelectedItem, SelectedIndex (-1 Check) &amp; Time Zone App</h3>
+                <div class="section-headline-ar">منع الأخطاء بفحص SelectedIndex != -1 قبل قراءة SelectedItem</div>
+
+                <div class="slide-fig-grid cols-2">
+                  <figure class="slide-fig">
+                    <img src="assets/lec3/p54_listboxes.png" alt="ListBox with and without scrollbar" loading="lazy" />
+                    <figcaption><span>يظهر Scrollbar تلقائيًا عندما تزيد العناصر عن ارتفاع الـ ListBox</span><span class="font-meta">PDF P.54</span></figcaption>
+                  </figure>
+                  <figure class="slide-fig">
+                    <img src="assets/lec3/p60_ex9_timezone.png" alt="Example 9 Time Zone Application" loading="lazy" />
+                    <figcaption><span>Example 9: اختيار مدينة من cityListBox وعرض توقيتها باستخدام switch</span><span class="font-meta">PDF P.60</span></figcaption>
+                  </figure>
+                </div>
+
+                <div class="concept-en" style="margin-bottom:14px; border:1.5px solid var(--border-main);">
+                  <ul class="verbatim-list">
+                    <li><strong>Design-Time Items:</strong> Select ListBox → <code>Items (Collection)</code> → click <code>...</code> → type each item on a separate line in String Collection Editor → OK.</li>
+                    <li><strong><code>SelectedItem</code>:</strong> Holds the selected item (<code>fruitListBox.SelectedItem.ToString()</code>). Reading it when nothing is selected throws an <strong>exception!</strong></li>
+                    <li><strong><code>SelectedIndex</code>:</strong> Zero-based index (<code>0</code> to <code>n - 1</code>); equals <strong><code>-1</code></strong> when NO item is selected. Always guard with <code>if (listBox.SelectedIndex != -1)</code>.</li>
+                  </ul>
+                </div>
+
+                <pre class="vs-code-raw" data-lang="C#" data-file="Example 9 — Time Zone (PDF Page 62)">private void okButton_Click(object sender, EventArgs e)
+{
+    string city; // To hold the name of a city
+
+    if (cityListBox.SelectedIndex != -1)
+    {
+        // Get the selected item.
+        city = cityListBox.SelectedItem.ToString();
+        // Determine the time zone.
+        switch (city)
+        {
+            case "Honolulu":
+                timeZoneLabel.Text = "Hawaii-Aleutian";
+                break;
+            case "San Francisco":
+                timeZoneLabel.Text = "Pacific";
+                break;
+            case "Denver":
+                timeZoneLabel.Text = "Mountain";
+                break;
+            case "Minneapolis":
+                timeZoneLabel.Text = "Central";
+                break;
+            case "New York":
+                timeZoneLabel.Text = "Eastern";
+                break;
+        }
+    }
+    else
+    {
+        // No city was selected.
+        MessageBox.Show("Select a city.");
+    }
+}</pre>
+              </div>
+            </article>
+
+            <article class="study-section" id="sec-08">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>STATION 08 • ITEMS METHODS + LISTBOX.PDF (SELECTIONMODE)</span></div>
+                <span class="section-chrome-right">SOURCE: CHAPTER 3 (p.63–71) + LISTBOX.PDF (p.1–5)</span>
+              </div>
+              <div class="section-inner">
+                <h3 class="section-headline-en">Items.Add, Count, Clear, RemoveAt &amp; SelectionMode</h3>
+                <div class="section-headline-ar">إضافة وحذف ومسح عناصر ListBox بالكود + الاختيار المتعدد من ملف ListBox.pdf</div>
+
+                <div class="slide-fig-grid cols-2">
+                  <figure class="slide-fig">
+                    <img src="assets/lec3/p64_ex10_numlist.png" alt="Example 10 Number List" loading="lazy" />
+                    <figcaption><span>Example 10: إضافة أرقام بالكود عبر Items.Add()</span><span class="font-meta">PDF P.64</span></figcaption>
+                  </figure>
+                  <figure class="slide-fig">
+                    <img src="assets/lec3/p70_ex11_listbox_crud.png" alt="Example 11 Add Remove Clear ListBox" loading="lazy" />
+                    <figcaption><span>Example 11: إضافة نص من TextBox وحذف المختار ومسح القائمة بالكامل</span><span class="font-meta">PDF P.70</span></figcaption>
+                  </figure>
+                </div>
+
+                <pre class="vs-code-raw" data-lang="C#" data-file="Examples 10 &amp; 11 — ListBox Operations (PDF Pages 65–71)">// Example 10: Adding items at run time
+numberListBox.Items.Add(10);
+numberListBox.Items.Add(20);
+numberListBox.Items.Add(30);
+numberListBox.Items.Add(40);
+
+// Items.Count check (PDF Page 66)
+if (employeesListBox.Items.Count == 0)
+    MessageBox.Show("There are no items in the list!");
+
+// Example 11: Add, Remove Selected, Clear (PDF Page 71)
+private void addButton_Click(object sender, EventArgs e)
+{
+    displayListBox.Items.Add(inputTextBox.Text);
+    inputTextBox.Clear();
+}
+
+private void removeButton_Click(object sender, EventArgs e)
+{
+    // check whether item is selected; if so, remove
+    if (displayListBox.SelectedIndex != -1)
+    {
+        displayListBox.Items.RemoveAt(displayListBox.SelectedIndex);
+    }
+}
+
+private void clearButton_Click(object sender, EventArgs e)
+{
+    displayListBox.Items.Clear();
+}</pre>
+
+                <div class="callout-box practical">
+                  <span class="callout-label">SUPPLEMENTARY SOURCE: LISTBOX.PDF (PP. 1–5)</span>
+                  <ul style="margin:6px 0 0; padding-inline-start:20px;">
+                    <li><strong><code>SelectionMode</code> Property (3 values):</strong>
+                      <code>One</code> (اختيار عنصر واحد فقط) •
+                      <code>MultiSimple</code> (اختيار عدة عناصر بالنقر مباشرة بدون Ctrl/Shift) •
+                      <code>MultiExtended</code> (اختيار عدة عناصر بالماوس مع Ctrl و Shift).</li>
+                  </ul>
+                  <div class="table-wrap" style="margin:10px 0;">
+                    <table class="editorial-table ltr-table">
+                      <thead><tr><th>Property</th><th>Meaning (ListBox.pdf p. 3)</th></tr></thead>
+                      <tbody>
+                        <tr><td><code>SelectedItem</code></td><td>Returns one selected item.</td></tr>
+                        <tr><td><code>SelectedItems</code></td><td>Returns the collection of all selected items.</td></tr>
+                        <tr><td><code>Items</code></td><td>Contains all items in the ListBox, selected or not.</td></tr>
+                        <tr><td><code>SelectedItems.Count</code></td><td>Returns the number of selected items.</td></tr>
+                        <tr><td><code>SelectedIndices</code></td><td>The indexes of the selected items.</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="ListBox.pdf — Multi-Selection &amp; Check (Pages 4–5)">// Retrieve one selected product vs loop over all selected products
+object item = lstProducts.SelectedItem;
+
+foreach (object product in lstProducts.SelectedItems)
+{
+    MessageBox.Show(product.ToString());
+}
+
+// Check whether the user selected items
+private void btnCheck_Click(object sender, EventArgs e)
+{
+    if (listBox1.SelectedItems.Count > 0)
+    {
+        MessageBox.Show("You selected items.");
+    }
+    else
+    {
+        MessageBox.Show("No items selected.");
+    }
+}</pre>
+                  <p style="margin:0;"><strong>فهم الكود:</strong> عند تفعيل الاختيار المتعدد، نستخدم <code>foreach</code> على <code>SelectedItems</code> للمرور على كل عنصر مختار، ونفحص <code>SelectedItems.Count &gt; 0</code> للتأكد إن المستخدم اختار عنصرًا واحدًا على الأقل.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: HANDS-ON PRACTICE ARENA + SHEET 3 ASSIGNMENTS (NO SOLUTIONS FOR ASSIGNMENTS!) -->
+      <section class="view-panel" id="panel-practice">
+        <div class="workspace">
+          <div class="reading-column">
+            <div class="practice-arena-banner">
+              <div class="chapter-banner-meta">★ ESSENTIAL HANDS-ON LAB • LECTURE 03 + SHEET 3 ASSIGNMENTS</div>
+              <h2 style="margin:6px 0 4px; font-family:var(--font-en); direction:ltr; text-align:left;">Hands-On Practice &amp; Sheet 3 Deliveries</h2>
+              <div class="banner-ar" style="font-size:1.08rem; font-weight:700;">مطلوب تسليمات Sheet 3 موضح فكرتها فقط (لتبنيها بنفسك) + خطة تطبيق عملي</div>
+            </div>
+
+            <!-- SHEET 3 ASSIGNMENTS (ONLY WHAT IS REQUIRED — NO DETAILED SOLUTION!) -->
+            <article class="study-section">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>SECTION ASSIGNMENTS • تسليمات Sheet 3 (فكرة المطلوب فقط)</span></div>
+                <span class="section-chrome-right">SHEET 3 (FILES 1–5) + CH.3 P.42, P.51</span>
+              </div>
+              <div class="section-inner">
+                <div class="assignment-card">
+                  <div class="assignment-head"><span>📌 تسليمة 1 — Color Mixer Application (Ch.3 p.42 &amp; Sheet 3_1 / 3_5)</span><span class="source-tag">ASSIGNMENT</span></div>
+                  <figure class="slide-fig">
+                    <img src="assets/lec3/p43_color_mixer.png" alt="Color Mixer Form Layout" loading="lazy" />
+                    <figcaption><span>شكل واجهة Color Mixer المطلوب تنفيذها</span><span class="font-meta">PDF P.43</span></figcaption>
+                  </figure>
+                  <p style="margin:0;"><strong>المطلوب في التسليمة:</strong> مجموعتين من الـ RadioButtons للألوان الأساسية (Red, Blue, Yellow) وزر <strong>Mix</strong>؛ عند الضغط عليه تتغير خلفية الـ Form للون الناتج من الخلط (Purple / Orange / Green)، أو لنفس اللون لو اختار نفس اللون في المجموعتين.</p>
+                </div>
+
+                <div class="assignment-card">
+                  <div class="assignment-head"><span>📌 تسليمة 2 — CheckBoxes L, A, S, T (Ch.3 p.51 &amp; Sheet 3_1..3_5)</span><span class="source-tag">ASSIGNMENT</span></div>
+                  <p style="margin:0;"><strong>المطلوب في التسليمة:</strong> 4 CheckBoxes بحروف <code>L, A, S, T</code> وزر واحد؛ عند الضغط يفحص المختار منهم ويعرض <strong>MessageBox واحدة فقط</strong> فيها كل الحروف المتحددة معًا (مثلاً <code>LAST</code> لو الأربعة متعلمين).</p>
+                </div>
+
+                <div class="assignment-card">
+                  <div class="assignment-head"><span>📌 تسليمة 3 — RGB Background Color with TryParse (Sheet 3_2..3_5)</span><span class="source-tag">ASSIGNMENT</span></div>
+                  <p style="margin:0;"><strong>المطلوب في التسليمة:</strong> 3 TextBoxes لقيم <code>Red, Green, Blue</code> (أرقام بين <code>0</code> و <code>255</code>)، التحقق منها باستخدام <code>TryParse</code> وعرض رسالة خطأ لو القيمة غير رقمية أو خارج النطاق، وإلا تغيير لون الخلفية بدرجة RGB المدخلة.</p>
+                </div>
+
+                <div class="assignment-card" style="margin-bottom:0;">
+                  <div class="assignment-head"><span>📌 تسليمة 4 — Calendar RadioButtons (Sheet 3_4)</span><span class="source-tag">ASSIGNMENT</span></div>
+                  <p style="margin:0;"><strong>المطلوب في التسليمة:</strong> أزرار RadioButton لأرقام الشهور (1 إلى 4) وعند اختيار أي رقم تظهر فورًا رسالة باسم الشهر المقابل (January, February, March, April).</p>
+                </div>
+              </div>
+            </article>
+
+            <div class="practice-card">
+              <div class="practice-head"><span>🛠️ متابعة تنفيذك العملي للمحاضرة الثالثة</span><span class="font-meta practice-progress-text">0%</span></div>
+              <div class="progress-track" style="margin-bottom:14px;"><div class="progress-fill practice-progress-fill"></div></div>
+              <ul class="practice-checklist">
+                <li><label><input type="checkbox" data-check-id="l3_1" /><span>طبّقت <code>Example 2 (Overtime)</code> و <code>Example 4 (Grader if-else-if)</code> و <code>Example 7 (TryParse)</code>.</span></label></li>
+                <li><label><input type="checkbox" data-check-id="l3_2" /><span>طبّقت <code>Example 11 (ListBox Add/RemoveAt/Clear)</code> وجرّبت <code>SelectionMode = MultiSimple</code> مع <code>SelectedItems</code>.</span></label></li>
+                <li><label><input type="checkbox" data-check-id="l3_3" /><span>بدأت حل تسليمات <strong>Sheet 3</strong> الأربعة بنفسي في Visual Studio.</span></label></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="gazette-footer">
+        VISUAL PROGRAMMING MASTER STUDY EDITION • <strong>LECTURE 03 (CHAPTER 3 + LISTBOX + SHEET 3)</strong> • ZERO OMISSION + REAL PDF FIGURES + HANDS-ON LAB
+      </footer>
+    </div>
+  </div>
+
+  <script src="shared/gazette-vp.js"></script>
+  <script>
+    window.renderWindingRoadmap("lec3-roadmap-svg", {
+      kicker: "LECTURE 03 • DR. SARA TARIK • CHAPTER 3 + LISTBOX + SHEET 3",
+      practiceTitle: "التطبيق العملي",
+      practiceSub: "05 • SHEET 3 TASKS ⚡",
+      stations: [
+        { ar: "if و if-else-if", meta: "01 • DECISIONS & LOGIC (p.2–23)", sub: "if / if-else / Nested • المعاملات المنطقية و Flags", tab: "part1", sec: "sec-01" },
+        { ar: "Strings و TryParse", meta: "02 • COMPARE & VALIDATE (p.24–36)", sub: "مقارنة النصوص (== / Compare) • التحقق بـ TryParse", tab: "part2", sec: "sec-03", practical: true },
+        { ar: "Radio, Check & switch", meta: "03 • CONTROLS & SWITCH (p.37–53)", sub: "RadioButton و CheckBox • جملة switch / case", tab: "part3", sec: "sec-05", practical: true },
+        { ar: "أداة ListBox بالكامل", meta: "04 • LISTBOX & MODES (p.54–71)", sub: "SelectedIndex/Item • Add/Remove و SelectionMode", tab: "part4", sec: "sec-07", practical: true }
+      ]
+    });
+  </script>
+</body>
+</html>

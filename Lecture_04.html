@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lecture 04 — Loops, Files &amp; Random Numbers | Visual Programming Gazette</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anaheim:wght@400..800&family=Firjar:wght@100..800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Saira+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=bespoke-serif@400,500,700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="shared/gazette-vp.css" />
+</head>
+<body>
+  <div id="page-root" class="page-root" data-theme="light" data-lecture="lec4">
+
+    <div class="gazette-shell-top">
+      <div class="top-utility-bar">
+        <span>VISUAL PROGRAMMING • LECTURE 04 (CHAPTER 4 + SHEET 4) • ★ PRIORITY 2: FILE HANDLING</span>
+        <div class="lec-switcher" aria-label="التنقل بين المحاضرات">
+          <a class="lec-dot-link" href="index.html" title="الصفحة الرئيسية للكورس">⌂</a>
+          <a class="lec-dot-link" href="Lecture_01.html">L1</a>
+          <a class="lec-dot-link" href="Lecture_02.html">L2</a>
+          <a class="lec-dot-link" href="Lecture_03.html">L3</a>
+          <a class="lec-dot-link active" href="Lecture_04.html">L4</a>
+          <a class="lec-dot-link" href="Lecture_05.html">L5</a>
+          <a class="lec-dot-link" href="Lecture_06.html">L6</a>
+          <a class="lec-dot-link" href="Lecture_07.html">L7</a>
+          <a class="lec-dot-link" href="Lecture_08.html">L8</a>
+        </div>
+        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleTheme(event)">
+          <span id="theme-toggle-icon" data-role="theme-icon">🌙</span>
+          <span id="theme-toggle-label" data-role="theme-label">الوضع الليلي</span>
+        </button>
+      </div>
+    </div>
+
+    <header class="masthead" aria-label="Lecture 4 Hero">
+      <div class="masthead-bg" aria-hidden="true">
+        <img class="masthead-bg-img" src="assets/hero/lec4.png" alt="Lecture 4 — Loops, Files and Random Numbers" loading="eager" decoding="async" />
+      </div>
+      <div class="masthead-overlay">
+        <h1 class="masthead-title">Loops, Files &amp; Random Numbers</h1>
+      </div>
+    </header>
+
+    <div class="gazette-shell">
+
+      <nav class="quick-links-wrap" aria-label="أقسام المحاضرة الرابعة">
+        <div class="quick-links-label">
+          <span>LECTURE 04 NAVIGATION • خريطة وأقسام المحاضرة الرابعة</span>
+          <span class="font-meta">6 GAZETTE EDITION SECTIONS</span>
+        </div>
+        <div class="quick-links-grid" id="lecture-nav">
+          <button type="button" class="nav-tab active" data-tab="roadmap">
+            <div><span class="tab-title">خريطة المحاضرة</span><span class="tab-sub">00 • ROADMAP ★</span></div>
+            <span class="tab-arrow">★</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="part1">
+            <div><span class="tab-title">الحلقات التكرارية</span><span class="tab-sub">01 • WHILE / FOR / DO</span></div>
+            <span class="tab-arrow">↗</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="part2">
+            <div><span class="tab-title">الكتابة في الملفات</span><span class="tab-sub">02 • STREAMWRITER ★</span></div>
+            <span class="tab-arrow">↗</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="part3">
+            <div><span class="tab-title">القراءة والـ Dialogs</span><span class="tab-sub">03 • STREAMREADER ★</span></div>
+            <span class="tab-arrow">↗</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="part4">
+            <div><span class="tab-title">Random و Form Load</span><span class="tab-sub">04 • RANDOM &amp; LOAD</span></div>
+            <span class="tab-arrow">↗</span>
+          </button>
+          <button type="button" class="nav-tab practice-tab" data-tab="practice">
+            <div><span class="tab-title">التطبيق العملي</span><span class="tab-sub">05 • SHEET 4 TASKS ★</span></div>
+            <span class="tab-arrow">⚡</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- TAB 0: WINDING ROADMAP -->
+      <section class="view-panel active" id="panel-roadmap">
+        <div class="board-roadmap-wrap">
+          <div class="board-chrome">
+            <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>LECTURE 04 ROADMAP • CLICK ANY STATION TO JUMP</span></div>
+            <span class="section-chrome-right">CHAPTER 4 (p.1–78) + SHEET 4 • PRIORITY 2: FILES</span>
+          </div>
+          <div class="board-canvas">
+            <div id="lec4-roadmap-svg" style="width:100%; display:flex; justify-content:center;"></div>
+            <div class="board-cta-bar">
+              <button type="button" class="btn-editorial primary" onclick="openLectureTab('part1', 'sec-01')">ابدأ الشرح من المحطة 01 ↗</button>
+              <button type="button" class="btn-editorial" onclick="openLectureTab('part2', 'sec-03')">اذهب مباشرةً للملفات (Priority 2) ★</button>
+              <button type="button" class="btn-editorial" onclick="openLectureTab('practice')">انتقل لتطبيقات Sheet 4 العملي ⚡</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 1: LOOPS (SLIDES 2–20) -->
+      <section class="view-panel" id="panel-part1">
+        <div class="workspace with-sidebar">
+          <aside class="editorial-sidebar">
+            <div class="sidebar-header"><span>PART 01 • LOOPS</span><span class="sidebar-dots"><span></span><span></span></span></div>
+            <div class="sidebar-body">
+              <div class="scope-pill">Chapter 4 — PDF Pages 2–20</div>
+              <ul class="toc-list">
+                <li><a class="toc-link" href="#sec-01"><span class="toc-code"><span>01 • WHILE</span><span>p.2–9</span></span><span class="toc-title">حلقة while + Counter + Ex. 1, 2, 3</span></a></li>
+                <li><a class="toc-link" href="#sec-02"><span class="toc-code"><span>02 • FOR / DO</span><span>p.10–20</span></span><span class="toc-title">++ / -- وحلقة for و do-while + Ex. 4, 5</span></a></li>
+              </ul>
+              <div class="progress-box">
+                <div class="progress-label"><span>تطبيقك العملي</span><span class="practice-progress-text" dir="ltr">0%</span></div>
+                <div class="progress-track"><div class="progress-fill practice-progress-fill"></div></div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="reading-column">
+            <div class="chapter-banner">
+              <div class="chapter-banner-meta">PART 01 • CHAPTER 4 (SLIDES 2–20)</div>
+              <h2>Loops: <code>while</code>, <code>for</code>, and <code>do-while</code></h2>
+              <div class="banner-ar">الحلقات التكرارية: التكرار الشرطي والعدّادات وتطبيقات حساب الرصيد والسرعة</div>
+            </div>
+
+            <!-- SEC 01 -->
+            <article class="study-section" id="sec-01">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>01 • THE WHILE LOOP &amp; EXAMPLES 1–3</span></div>
+                <span class="section-chrome-right">CH.4 SLIDES 2–9</span>
+              </div>
+              <div class="section-inner">
+                <h2>حلقة <code>while</code> (Pretest Loop)</h2>
+                <p>الحلقة التكرارية (Loop) بتخلّي جزء من الكود يتكرر طالما شرط معين قيمته <code>true</code>. حلقة <code>while</code> تُسمى <strong>Pretest Loop</strong> لأنها تختبر الشرط <strong>قبل</strong> تنفيذ جسم الحلقة؛ لو الشرط من البداية <code>false</code> لن يُنفّذ جسم الحلقة ولا مرة واحدة.</p>
+                <div class="callout-box warning">
+                  <div class="callout-label">⚠️ Infinite Loop (الحلقة اللانهائية)</div>
+                  <p style="margin:0;">لازم داخل حلقة <code>while</code> يكون فيه سطر يغيّر قيمة المتغير اللي في الشرط (مثل زيادة العداد <code>count = count + 1;</code>)، وإلا الشرط هيفضل <code>true</code> للأبد والبرنامج يتجمّد!</p>
+                </div>
+
+                <h3>Example 1 — طباعة "Hello" خمس مرات (p.4)</h3>
+                <div class="lab-box">
+                  <div class="lab-head"><span>EXAMPLE 1 • COUNTER-CONTROLLED WHILE LOOP</span><span class="source-tag">CH.4 P.4</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="Example1_While.cs">int count = 1;
+while (count &lt;= 5)
+{
+    MessageBox.Show("Hello");
+    count = count + 1;
+}</pre>
+                  <p style="margin:0;"><strong>شرح الكود:</strong> المتغير <code>count</code> هو العداد (Counter) ويبدأ من <code>1</code>. في كل دورة (Iteration) يختبر <code>count &lt;= 5</code>، يعرض رسالة <code>"Hello"</code>، ثم يزيد <code>count</code> بمقدار <code>1</code>. لما يوصل <code>count</code> إلى <code>6</code> يصبح الشرط <code>false</code> وتتوقف الحلقة.</p>
+                </div>
+
+                <h3>Example 2 — Account Balance Calculator (p.6–7)</h3>
+                <figure class="slide-fig">
+                  <img src="assets/lec4/p06_ex2_balance.png" alt="Account Balance Application UI" loading="lazy" />
+                  <figcaption><span>واجهة Example 2 لحساب الرصيد النهائي بفائدة شهرية 0.5%</span><span class="font-meta">CH.4 P.6</span></figcaption>
+                </figure>
+                <div class="lab-box">
+                  <div class="lab-head"><span>EXAMPLE 2 • COMPOUND INTEREST WITH WHILE</span><span class="source-tag">CH.4 P.7</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="AccountBalance_Ex2.cs">private void calculateButton_Click(object sender, EventArgs e)
+{
+    // Constant for the monthly interest rate.
+    const decimal INTEREST_RATE = 0.005m;
+
+    // Local variables
+    decimal balance;   // The account balance
+    int months;        // The number of months
+    int count = 1;     // Loop counter, initialized with 1
+
+    // Get the starting balance.
+    if (decimal.TryParse(startingBalTextBox.Text, out balance))
+    {
+        // Get the number of months.
+        if (int.TryParse(monthsTextBox.Text, out months))
+        {
+            // The following loop calculates the ending balance.
+            while (count &lt;= months)
+            {
+                // Add this month's interest to the balance.
+                balance = balance + (INTEREST_RATE * balance);
+
+                // Add one to the loop counter.
+                count = count + 1;
+            }
+
+            // Display the ending balance.
+            endingBalanceLabel.Text = balance.ToString("c");
+        }
+        else
+        {
+            // Invalid number of months was entered.
+            MessageBox.Show("Invalid value for months.");
+        }
+    }
+    else
+    {
+        // Invalid starting balance was entered.
+        MessageBox.Show("Invalid value for starting balance.");
+    }
+}</pre>
+                  <p style="margin:0;"><strong>شرح الكود:</strong> بنستخدم ثابت <code>INTEREST_RATE = 0.005m</code> (نوعه <code>decimal</code> عشان الفلوس). نتحقق من الرصيد الابتدائي وعدد الشهور بـ <code>TryParse</code> المتداخلة، وبعدين حلقة <code>while</code> تلف من الشهر <code>1</code> لحد <code>months</code> وتضيف الفائدة الشهرية على الرصيد الحالي (فائدة مركّبة)، وأخيرًا تعرض الناتج بصيغة عملة <code>"c"</code>.</p>
+                </div>
+
+                <h3>Example 3 — Enhanced Account Balance with ListBox (p.8–9)</h3>
+                <figure class="slide-fig">
+                  <img src="assets/lec4/p08_ex3_listbox_bal.png" alt="Enhanced Account Balance with ListBox UI" loading="lazy" />
+                  <figcaption><span>إضافة ListBox لعرض الرصيد التفصيلي لكل شهر داخل الحلقة</span><span class="font-meta">CH.4 P.8</span></figcaption>
+                </figure>
+                <div class="lab-box">
+                  <div class="lab-head"><span>EXAMPLE 3 • ADDING MONTHLY DETAILS TO LISTBOX</span><span class="source-tag">CH.4 P.9</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="EnhancedBalance_Ex3.cs">while (count &lt;= months)
+{
+    // Add this month's interest to the balance.
+    balance = balance + (INTEREST_RATE * balance);
+
+    // Display this month's ending balance.
+    detailListBox.Items.Add("The ending balance " +
+        "for month " + count + " is " +
+        balance.ToString("c"));
+
+    // Add one to the loop counter.
+    count = count + 1;
+}</pre>
+                  <p style="margin:0;"><strong>شرح التطوير:</strong> نفس منطق Example 2 بالظبط مع إضافة سطر <code>detailListBox.Items.Add(...)</code> داخل الحلقة <strong>قبل</strong> زيادة <code>count</code> عشان كل شهر يظهر برصيده في القائمة (ولا ننسى تفريغ <code>detailListBox.Items.Clear()</code> في زر Clear).</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- SEC 02 -->
+            <article class="study-section" id="sec-02">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>02 • ++ / --, FOR LOOP &amp; DO-WHILE</span></div>
+                <span class="section-chrome-right">CH.4 SLIDES 10–20</span>
+              </div>
+              <div class="section-inner">
+                <h2>معاملات الزيادة والنقصان (<code>++</code> و <code>--</code>)</h2>
+                <p>بدل ما نكتب <code>number = number + 1;</code> بنختصرها بـ <code>number++;</code> (Postfix) أو <code>++number;</code> (Prefix). ونفس الشيء مع <code>--</code> للنقصان بمقدار 1.</p>
+                <div class="table-wrap">
+                  <table class="editorial-table">
+                    <thead><tr><th>نوع الحلقة</th><th>توقيت اختبار الشرط</th><th>أقل عدد مرات تنفيذ</th><th>أفضل استخدام</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>while</code></td><td>Pretest (قبل الجسم)</td><td>0 مرة</td><td>لما عدد التكرارات غير معروف مسبقًا (مثل قراءة ملف).</td></tr>
+                      <tr><td><code>for</code></td><td>Pretest (قبل الجسم)</td><td>0 مرة</td><td>لما عدد التكرارات معروف (Count-Controlled Loop).</td></tr>
+                      <tr><td><code>do-while</code></td><td>Posttest (بعد الجسم)</td><td><strong>مرة واحدة على الأقل</strong></td><td>لما لازم الكود يشتغل مرة واحدة قبل فحص الشرط (تنتهي بـ <code>;</code>).</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <h3>تركيب حلقة <code>for</code></h3>
+                <p>رأس حلقة <code>for</code> فيه 3 أجزاء مفصولة بـ <code>;</code>: <code>for (Initialization; Test; Update)</code>. جزء التهيئة يُنفّذ مرة واحدة في البداية، ثم يُفحص الشرط قبل كل دورة، ثم يُنفّذ التحديث بعد نهاية كل دورة.</p>
+
+                <h3>Example 4 — جدول مربعات الأرقام من 1 إلى 10 (p.11–12)</h3>
+                <figure class="slide-fig">
+                  <img src="assets/lec4/p11_ex4_squares.png" alt="Squares Application UI" loading="lazy" />
+                  <figcaption><span>واجهة Example 4 لطباعة مربعات الأرقام في ListBox</span><span class="font-meta">CH.4 P.11</span></figcaption>
+                </figure>
+                <div class="lab-box">
+                  <div class="lab-head"><span>EXAMPLE 4 • FOR LOOP SQUARES</span><span class="source-tag">CH.4 P.12</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="Squares_Ex4.cs">private void goButton_Click(object sender, EventArgs e)
+{
+    // Constant for the maximum number
+    const int MAX_VALUE = 10;
+
+    // Loop counter
+    int number;
+
+    // Display the list of numbers and their squares.
+    for (number = 1; number &lt;= MAX_VALUE; number++)
+    {
+        outputListBox.Items.Add("The square of " +
+            number + " is " + (number * number));
+    }
+}</pre>
+                  <p style="margin:0;"><strong>شرح الكود:</strong> العداد <code>number</code> يبدأ من <code>1</code>، ويستمر طالما <code>&lt;= 10</code>، ويزيد بمقدار <code>1</code> في كل مرة. الأقواس حول <code>(number * number)</code> مهمة لوضوح العملية الحسابية قبل دمجها مع النص.</p>
+                </div>
+
+                <h3>Example 5 — محوّل السرعة Speed Converter (p.16–17 &amp; Sheet 4)</h3>
+                <figure class="slide-fig">
+                  <img src="assets/lec4/p16_ex5_speed.png" alt="Speed Converter Application UI" loading="lazy" />
+                  <figcaption><span>واجهة Example 5 لتحويل السرعة من KPH إلى MPH بخطوة 10</span><span class="font-meta">CH.4 P.16</span></figcaption>
+                </figure>
+                <div class="lab-box">
+                  <div class="lab-head"><span>EXAMPLE 5 • FOR LOOP WITH CUSTOM STEP (+= 10)</span><span class="source-tag">CH.4 P.17 + SHEET 4</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="SpeedConverter_Ex5.cs">private void displayButton_Click(object sender, EventArgs e)
+{
+    // Constants
+    const int START_SPEED = 60;
+    const int END_SPEED = 130;
+    const int INTERVAL = 10;
+    const double CONVERSION_FACTOR = 0.6214;
+
+    // Variables
+    int kph;      // Kilometers per hour
+    double mph;   // Miles per hour
+
+    // Display the table of speeds.
+    for (kph = START_SPEED; kph &lt;= END_SPEED; kph += INTERVAL)
+    {
+        // Calculate miles per hour.
+        mph = kph * CONVERSION_FACTOR;
+
+        // Display the conversion.
+        outputListBox.Items.Add(kph + " KPH is the same as " +
+            mph + " MPH");
+    }
+}</pre>
+                  <p style="margin:0;"><strong>شرح الكود:</strong> هنا بنثبت إن التحديث في حلقة <code>for</code> مش لازم يكون <code>++</code> بس؛ استخدمنا <code>kph += INTERVAL</code> عشان نقفز بمقدار <code>10</code> في كل دورة (60، 70، 80 ... حتى 130) ونضرب في معامل التحويل <code>0.6214</code>.</p>
+                </div>
+
+                <h3>حلقة <code>do-while</code> (Posttest Loop — p.18–20)</h3>
+                <pre class="vs-code-raw" data-lang="C#" data-file="DoWhile_Syntax.cs">do
+{
+    statement;
+    statement;
+} while (BooleanExpression);</pre>
+                <p>لاحظ الفاصلة المنقوطة <code>;</code> في آخر سطر <code>while (...);</code> — لو نسيتها هيطلع خطأ Syntax Error. وتُضمن إن الجسم يتنفذ مرة واحدة على الأقل حتى لو الشرط من البداية <code>false</code>.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: WRITING TEXT FILES (PRIORITY 2!) -->
+      <section class="view-panel" id="panel-part2">
+        <div class="workspace with-sidebar">
+          <aside class="editorial-sidebar">
+            <div class="sidebar-header"><span>PART 02 • WRITE FILES ★</span><span class="sidebar-dots"><span></span><span></span></span></div>
+            <div class="sidebar-body">
+              <div class="scope-pill">★ Priority 2 — Ch.4 Pages 21–43</div>
+              <ul class="toc-list">
+                <li><a class="toc-link" href="#sec-03"><span class="toc-code"><span>03 • BASICS</span><span>p.21–33</span></span><span class="toc-title">أساسيات الملفات و StreamWriter و CreateText + Ex. 6</span></a></li>
+                <li><a class="toc-link" href="#sec-04"><span class="toc-code"><span>04 • APPEND</span><span>p.34–43</span></span><span class="toc-title">كتابة الأرقام و AppendText + Ex. 7, 8</span></a></li>
+              </ul>
+              <div class="progress-box">
+                <div class="progress-label"><span>تطبيقك العملي</span><span class="practice-progress-text" dir="ltr">0%</span></div>
+                <div class="progress-track"><div class="progress-fill practice-progress-fill"></div></div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="reading-column">
+            <div class="chapter-banner">
+              <div class="chapter-banner-meta">★ PRIORITY 2 FOR PRACTICAL QUIZ • CHAPTER 4 (SLIDES 21–43)</div>
+              <h2>Writing Data to Text Files (<code>StreamWriter</code>)</h2>
+              <div class="banner-ar">موضوع أساسي في الامتحان العملي: فتح الملفات، الكتابة، الإضافة بدون مسح، وإغلاق الملف</div>
+            </div>
+
+            <!-- SEC 03 -->
+            <article class="study-section" id="sec-03">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>03 • FILE CONCEPTS, STREAMWRITER &amp; CREATETEXT</span></div>
+                <span class="section-chrome-right">CH.4 SLIDES 21–33</span>
+              </div>
+              <div class="section-inner">
+                <h2>مفاهيم الملفات الأساسية</h2>
+                <div class="callout-box practical">
+                  <div class="callout-label">★ أول سطر إلزامي في أي برنامج ملفات</div>
+                  <p style="margin:0;">لازم تضيف <code>using System.IO;</code> في أعلى ملف <code>Form1.cs</code> عشان تقدر تستخدم كلاسات <code>File</code> و <code>StreamWriter</code> و <code>StreamReader</code>.</p>
+                </div>
+                <ul class="clean-list">
+                  <li><strong>Output File:</strong> ملف البرنامج <strong>بيكتب</strong> فيه بيانات.</li>
+                  <li><strong>Input File:</strong> ملف البرنامج <strong>بيقرأ</strong> منه بيانات.</li>
+                  <li><strong>Text File vs Binary File:</strong> الملف النصي بياناته نص مقروء (يتفتح بـ Notepad)، والملف الثنائي غير مقروء نصيًا.</li>
+                  <li><strong>Sequential Access vs Direct (Random) Access:</strong> الوصول التتابعي بيقرأ من أول الملف بالترتيب سطر بسطر (ده اللي بنشتغل بيه هنا)، أما المباشر فيقفز لأي جزء مباشرةً.</li>
+                  <li><strong>خطوات التعامل مع أي ملف (3 خطوات ثابتة):</strong> (1) Open the file ← (2) Process (Write or Read) ← (3) <code>Close()</code>.</li>
+                  <li><strong>مكان حفظ الملف الافتراضي:</strong> لو كتبت اسم الملف فقط مثل <code>"courses.txt"</code> بيتحفظ داخل مجلد <code>bin\Debug</code> الخاص بالمشروع. لو عايز مسار كامل استخدم <code>@"C:\Users\...\courses.txt"</code>.</li>
+                </ul>
+
+                <h3>إنشاء ملف والكتابة فيه بـ <code>File.CreateText</code> و <code>WriteLine</code> (p.26)</h3>
+                <div class="lab-box">
+                  <div class="lab-head"><span>WRITING LINES TO COURSES.TXT</span><span class="source-tag">CH.4 P.26</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="WriteCourses.cs">StreamWriter outputFile;
+outputFile = File.CreateText("courses.txt");
+
+outputFile.WriteLine("Intro to Computer Science");
+outputFile.WriteLine("English Composition");
+outputFile.WriteLine("Calculus I");
+outputFile.WriteLine("Music Appreciation");
+
+outputFile.Close();</pre>
+                  <p style="margin:0;"><strong>شرح الكود:</strong> <code>File.CreateText</code> تنشئ ملفًا جديدًا (و<strong>تمسح محتواه بالكامل</strong> لو كان موجودًا قبل كده!) وترجع كائن <code>StreamWriter</code>. كل <code>WriteLine</code> تكتب نصًا وتنزل سطر جديد (<code>\n</code>). أخيرًا <code>Close()</code> ضرورية لحفظ البيانات من الـ Buffer للقرص.</p>
+                </div>
+
+                <h3>الفرق بين <code>WriteLine</code> و <code>Write</code> (p.30)</h3>
+                <pre class="vs-code-raw" data-lang="C#" data-file="WriteVsWriteLine.cs">StreamWriter outputFile;
+outputFile = File.CreateText("Example.txt");
+outputFile.Write("One");
+outputFile.Write("Two");
+outputFile.Write("Three");
+outputFile.Close();</pre>
+                <p>دالة <code>Write</code> بتكتب النص <strong>بدون</strong> سطر جديد في الآخر، فالملف <code>Example.txt</code> لما تفتحه هيظهر فيه: <code>OneTwoThree</code> لازقين في بعض.</p>
+                <div class="callout-box warning">
+                  <div class="callout-label">🔎 ملحوظة دقة على شريحة p.30</div>
+                  <p style="margin:0;">الشرح النصي في شريحة 30 مكتوب فيه سهوًا كلمة <code>WriteLine</code>، لكن الكود الموجود في نفس الشريحة والناتج <code>OneTwoThree</code> يخصّان دالة <code>Write</code> بدون سطر جديد.</p>
+                </div>
+
+                <h3>Example 6 — تطبيق Friend File بـ <code>CreateText</code> و <code>try-catch</code> (p.32–33)</h3>
+                <figure class="slide-fig">
+                  <img src="assets/lec4/p32_ex6_friendfile.png" alt="Friend File Application UI" loading="lazy" />
+                  <figcaption><span>واجهة Example 6 لكتابة اسم صديق في ملف Friend.txt</span><span class="font-meta">CH.4 P.32</span></figcaption>
+                </figure>
+                <div class="lab-box">
+                  <div class="lab-head"><span>EXAMPLE 6 • FRIEND FILE (CREATETEXT + TRY-CATCH)</span><span class="source-tag">CH.4 P.33</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="FriendFile_Ex6.cs">using System.IO; // في أعلى الملف
+
+private void writeNameButton_Click(object sender, EventArgs e)
+{
+    try
+    {
+        // Declare a StreamWriter variable.
+        StreamWriter outputFile;
+
+        // Create a file and get a StreamWriter object.
+        outputFile = File.CreateText("Friend.txt");
+
+        // Write the friend's name to the file.
+        outputFile.WriteLine(nameTextBox.Text);
+
+        // Close the file.
+        outputFile.Close();
+
+        // Let the user know the name was written.
+        MessageBox.Show("The name was written.");
+    }
+    catch (Exception ex)
+    {
+        // Display an error message.
+        MessageBox.Show(ex.Message);
+    }
+}</pre>
+                  <p style="margin:0;"><strong>شرح الكود:</strong> تعامل الملفات دايمًا بنحطه جوه <code>try-catch</code> لأن ممكن القرص يكون ممتلئ أو المسار محمي أو الملف مقفول. لاحظ إن الضغط مرة تانية على الزر في Example 6 <strong>هيمسح الاسم القديم</strong> ويكتب الجديد لأننا مستخدمين <code>CreateText</code>.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- SEC 04 -->
+            <article class="study-section" id="sec-04">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>04 • WRITING NUMBERS &amp; APPENDTEXT (EX. 7 &amp; 8)</span></div>
+                <span class="section-chrome-right">CH.4 SLIDES 34–43</span>
+              </div>
+              <div class="section-inner">
+                <h2>كتابة الأرقام في ملف باستخدام حلقة <code>for</code> (p.37)</h2>
+                <div class="lab-box">
+                  <div class="lab-head"><span>WRITING NUMBERS 1–10 TO NUMBERS.TXT</span><span class="source-tag">CH.4 P.37</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="WriteNumbers.cs">StreamWriter outputFile;
+outputFile = File.CreateText("Numbers.txt");
+
+for (int count = 1; count &lt;= 10; count++)
+{
+    outputFile.WriteLine(count);
+}
+
+outputFile.Close();</pre>
+                  <p style="margin:0;"><strong>شرح الكود:</strong> <code>WriteLine</code> تقبل أرقامًا مباشرةً وتحولها تلقائيًا لنص وتكتب كل رقم من 1 إلى 10 في سطر مستقل داخل <code>Numbers.txt</code>. لاحظ إن فتح الملف وإغلاقه بيكون <strong>خارج</strong> الحلقة، والكتابة فقط جوه الحلقة!</p>
+                </div>
+
+                <h2>الإضافة لملف موجود بدون مسحه: <code>File.AppendText</code> (p.40–43)</h2>
+                <p>عشان تضيف بيانات جديدة في <strong>نهاية</strong> الملف من غير ما تمسح اللي موجود جواه، استبدل <code>File.CreateText</code> بـ <code>File.AppendText</code>. ولو الملف مش موجود أصلاً، <code>AppendText</code> بتنشئه تلقائيًا.</p>
+
+                <h3>Example 7 — إضافة أسماء لـ <code>Names.txt</code> (p.41)</h3>
+                <pre class="vs-code-raw" data-lang="C#" data-file="AppendNames_Ex7.cs">StreamWriter outputFile;
+outputFile = File.AppendText("Names.txt");
+outputFile.WriteLine("Lynn");
+outputFile.WriteLine("Steve");
+outputFile.WriteLine("Bill");
+outputFile.Close();</pre>
+
+                <h3>Example 8 — تطوير Friend File ليحفظ كل الأصدقاء (p.43)</h3>
+                <div class="lab-box">
+                  <div class="lab-head"><span>EXAMPLE 8 • FRIEND FILE WITH APPENDTEXT + FOCUS</span><span class="source-tag">CH.4 P.43</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="FriendFile_Ex8.cs">private void writeNameButton_Click(object sender, EventArgs e)
+{
+    try
+    {
+        StreamWriter outputFile;
+
+        // Open the Friend.txt file for appending.
+        outputFile = File.AppendText("Friend.txt");
+
+        // Write the friend's name to the file.
+        outputFile.WriteLine(nameTextBox.Text);
+
+        // Close the file.
+        outputFile.Close();
+
+        MessageBox.Show("The name was written.");
+
+        // Clear the nameTextBox control and give it focus.
+        nameTextBox.Text = "";
+        nameTextBox.Focus();
+    }
+    catch (Exception ex)
+    {
+        MessageBox.Show(ex.Message);
+    }
+}</pre>
+                  <p style="margin:0;"><strong>الفرق عن Example 6:</strong> سطرين مهمين: (1) استخدمنا <code>File.AppendText("Friend.txt")</code> فكل اسم جديد يتضاف تحت القديم بدل ما يمسحه، (2) فرّغنا مربع النص ورجعنا المؤشر له بـ <code>nameTextBox.Focus()</code> عشان المستخدم يكتب الاسم اللي بعده فورًا.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: READING FILES & DIALOGS (PRIORITY 2!) -->
+      <section class="view-panel" id="panel-part3">
+        <div class="workspace with-sidebar">
+          <aside class="editorial-sidebar">
+            <div class="sidebar-header"><span>PART 03 • READ FILES ★</span><span class="sidebar-dots"><span></span><span></span></span></div>
+            <div class="sidebar-body">
+              <div class="scope-pill">★ Priority 2 — Ch.4 Pages 44–68</div>
+              <ul class="toc-list">
+                <li><a class="toc-link" href="#sec-05"><span class="toc-code"><span>05 • READER</span><span>p.44–57</span></span><span class="toc-title">StreamReader و EndOfStream + Ex. 9, 10, 11, 12</span></a></li>
+                <li><a class="toc-link" href="#sec-06"><span class="toc-code"><span>06 • DIALOGS</span><span>p.58–68</span></span><span class="toc-title">OpenFileDialog و SaveFileDialog</span></a></li>
+              </ul>
+              <div class="progress-box">
+                <div class="progress-label"><span>تطبيقك العملي</span><span class="practice-progress-text" dir="ltr">0%</span></div>
+                <div class="progress-track"><div class="progress-fill practice-progress-fill"></div></div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="reading-column">
+            <div class="chapter-banner">
+              <div class="chapter-banner-meta">★ PRIORITY 2 FOR PRACTICAL QUIZ • CHAPTER 4 (SLIDES 44–68)</div>
+              <h2>Reading Files (<code>StreamReader</code>) &amp; File Dialogs</h2>
+              <div class="banner-ar">قراءة الملفات سطرًا بسطر حتى EndOfStream، جمع أرقام من ملف، واستخدام نوافذ فتح وحفظ الملفات</div>
+            </div>
+
+            <!-- SEC 05 -->
+            <article class="study-section" id="sec-05">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>05 • STREAMREADER, ENDOFSTREAM &amp; EXAMPLES 9–12</span></div>
+                <span class="section-chrome-right">CH.4 SLIDES 44–57</span>
+              </div>
+              <div class="section-inner">
+                <h2>القراءة من الملف بـ <code>StreamReader</code> و <code>File.OpenText</code></h2>
+                <p>نفتح الملف للقراءة باستخدام <code>File.OpenText("...")</code> ونستقبله في متغير من نوع <code>StreamReader</code>. في كل مرة نستدعي <code>inputFile.ReadLine()</code> يقرأ سطرًا كاملاً كـ <code>string</code> ويتقدم لمؤشر القراءة (Read Position) للسطر التالي.</p>
+
+                <h3>Example 9 — قراءة 4 أسماء من <code>Students.txt</code> (p.47 &amp; Sheet 4)</h3>
+                <div class="lab-box">
+                  <div class="lab-head"><span>EXAMPLE 9 • READING FIXED LINES FROM FILE</span><span class="source-tag">CH.4 P.47 + SHEET 4</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="ReadStudents_Ex9.cs">string studentName;
+StreamReader inputFile;
+
+// Open the file and get a StreamReader object.
+inputFile = File.OpenText("Students.txt");
+
+// Read and display the first line.
+studentName = inputFile.ReadLine();
+MessageBox.Show(studentName);
+
+// Read and display the second line.
+studentName = inputFile.ReadLine();
+MessageBox.Show(studentName);
+
+// Read and display the third line.
+studentName = inputFile.ReadLine();
+MessageBox.Show(studentName);
+
+// Read and display the fourth line.
+studentName = inputFile.ReadLine();
+MessageBox.Show(studentName);
+
+// Close the file.
+inputFile.Close();</pre>
+                  <p style="margin:0;"><strong>شرح الكود:</strong> الطريقة دي تنفع فقط لو عارف إن الملف فيه 4 سطور بالظبط. في الواقع نادرًا ما نعرف عدد سطور الملف مسبقًا، عشان كده بنستخدم <code>EndOfStream</code> مع <code>while</code>.</p>
+                </div>
+
+                <h3>Example 10 — قراءة أرقام وجمعها من <code>NumericData.txt</code> (p.50)</h3>
+                <div class="lab-box">
+                  <div class="lab-head"><span>EXAMPLE 10 • PARSING NUMBERS READ FROM FILE</span><span class="source-tag">CH.4 P.50</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="ReadNumbers_Ex10.cs">int number1, number2, number3, total;
+StreamReader inputFile;
+
+inputFile = File.OpenText("NumericData.txt");
+
+number1 = int.Parse(inputFile.ReadLine());
+number2 = int.Parse(inputFile.ReadLine());
+number3 = int.Parse(inputFile.ReadLine());
+
+total = number1 + number2 + number3;
+MessageBox.Show("The total is " + total);
+
+inputFile.Close();</pre>
+                  <p style="margin:0;"><strong>نقطة مهمة:</strong> <code>ReadLine()</code> دايمًا ترجع <code>string</code> حتى لو السطر فيه رقم! لذلك لازم نمررها لـ <code>int.Parse(...)</code> أو <code>decimal.Parse(...)</code> قبل أي عملية جمع أو حساب.</p>
+                </div>
+
+                <h3>الكشف عن نهاية الملف: <code>while (!inputFile.EndOfStream)</code> (p.52)</h3>
+                <p>الخاصية البوليانية <code>inputFile.EndOfStream</code> تكون <code>false</code> طالما لسه فيه سطور لم تُقرأ، وتتحول لـ <code>true</code> أول ما نوصل لآخر الملف. الصيغة القياسية الأهم في الكورس كله هي:</p>
+                <pre class="vs-code-raw" data-lang="C#" data-file="EndOfStream_Pattern.cs">while (!inputFile.EndOfStream)
+{
+    // Read the next line and process it
+}</pre>
+
+                <h3>Example 11 — تحميل ملف <code>Countries.txt</code> داخل ListBox (p.53–54 &amp; Sheet 4)</h3>
+                <figure class="slide-fig">
+                  <img src="assets/lec4/p53_ex11_southamerica.png" alt="South America Countries ListBox App" loading="lazy" />
+                  <figcaption><span>واجهة Example 11 لعرض دول أمريكا الجنوبية من ملف نصي في ListBox</span><span class="font-meta">CH.4 P.53</span></figcaption>
+                </figure>
+                <div class="lab-box">
+                  <div class="lab-head"><span>EXAMPLE 11 • FILE → LISTBOX LOOP (QUIZ CLASSIC ★)</span><span class="source-tag">CH.4 P.54 + SHEET 4</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="SouthAmerica_Ex11.cs">private void getCountriesButton_Click(object sender, EventArgs e)
+{
+    try
+    {
+        string countryName;
+        StreamReader inputFile;
+
+        // Open the file and get a StreamReader object.
+        inputFile = File.OpenText("Countries.txt");
+
+        // Clear anything currently in the ListBox.
+        countriesListBox.Items.Clear();
+
+        // Read the file's contents.
+        while (!inputFile.EndOfStream)
+        {
+            // Get a country name.
+            countryName = inputFile.ReadLine();
+
+            // Add the country name to the ListBox.
+            countriesListBox.Items.Add(countryName);
+        }
+
+        // Close the file.
+        inputFile.Close();
+    }
+    catch (Exception ex)
+    {
+        MessageBox.Show(ex.Message);
+    }
+}</pre>
+                  <p style="margin:0;"><strong>شرح الكود:</strong> ده النموذج الذهبي لقراءة ملف وعرضه في <code>ListBox</code>: افتح الملف ← امسح الـ ListBox بـ <code>Clear()</code> عشان ما يتكرروش لو ضغطت الزر مرتين ← اقرأ بـ <code>while (!inputFile.EndOfStream)</code> وضيف كل سطر ← اقفل الملف بـ <code>Close()</code>، وكل ده جوه <code>try-catch</code>.</p>
+                </div>
+
+                <h3>Example 12 — Running Total من ملف <code>Sales.txt</code> (p.56–57 &amp; Sheet 4)</h3>
+                <figure class="slide-fig">
+                  <img src="assets/lec4/p56_ex12_totalsales.png" alt="Total Sales Application UI" loading="lazy" />
+                  <figcaption><span>واجهة Example 12 لحساب إجمالي المبيعات من ملف Sales.txt</span><span class="font-meta">CH.4 P.56</span></figcaption>
+                </figure>
+                <div class="lab-box">
+                  <div class="lab-head"><span>EXAMPLE 12 • ACCUMULATOR (RUNNING TOTAL) FROM FILE</span><span class="source-tag">CH.4 P.57 + SHEET 4</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="TotalSales_Ex12.cs">private void calculateButton_Click(object sender, EventArgs e)
+{
+    try
+    {
+        decimal sales;        // To hold a sales amount
+        decimal total = 0m;   // Accumulator, set to 0
+
+        StreamReader inputFile;
+        inputFile = File.OpenText("Sales.txt");
+
+        // Read the file's contents.
+        while (!inputFile.EndOfStream)
+        {
+            // Get a sales amount.
+            sales = decimal.Parse(inputFile.ReadLine());
+
+            // Add the sales amount to total.
+            total += sales;
+        }
+
+        // Close the file.
+        inputFile.Close();
+
+        // Display the total.
+        totalLabel.Text = total.ToString("C");
+    }
+    catch (Exception ex)
+    {
+        MessageBox.Show(ex.Message);
+    }
+}</pre>
+                  <p style="margin:0;"><strong>شرح الكود:</strong> المتغير <code>total</code> يُسمى <strong>Accumulator</strong> ولازم يتصفر بـ <code>0m</code> قبل الحلقة. جوه الحلقة بنحول كل سطر لـ <code>decimal</code> ونجمعه على <code>total</code> بـ <code>total += sales;</code>، وبعد قفل الملف نعرض الإجمالي كعملة <code>"C"</code>.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- SEC 06 -->
+            <article class="study-section" id="sec-06">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>06 • OPENFILEDIALOG &amp; SAVEFILEDIALOG</span></div>
+                <span class="section-chrome-right">CH.4 SLIDES 58–68</span>
+              </div>
+              <div class="section-inner">
+                <h2>السماح للمستخدم باختيار الملف بنفسه</h2>
+                <p>بدل ما نكتب اسم ملف ثابت في الكود، بنسحب أداة <code>OpenFileDialog</code> (للقراءة) أو <code>SaveFileDialog</code> (للكتابة) من Toolbox (قسم Dialogs). الأدوات دي مش بتظهر على الفورم نفسه لكنها بتظهر في <strong>Component Tray</strong> أسفل الفورم.</p>
+                <div class="slide-fig-grid cols-2">
+                  <figure class="slide-fig">
+                    <img src="assets/lec4/p58_openfiledialog.png" alt="OpenFileDialog window" loading="lazy" />
+                    <figcaption><span>نافذة OpenFileDialog</span><span class="font-meta">CH.4 P.58</span></figcaption>
+                  </figure>
+                  <figure class="slide-fig">
+                    <img src="assets/lec4/p65_savefiledialog.png" alt="SaveFileDialog window" loading="lazy" />
+                    <figcaption><span>نافذة SaveFileDialog</span><span class="font-meta">CH.4 P.65</span></figcaption>
+                  </figure>
+                </div>
+
+                <h3>أهم الخصائص والكود الجاهز للـ Dialogs (p.60–68)</h3>
+                <ul class="clean-list">
+                  <li><code>ShowDialog()</code>: تعرض النافذة وترجع <code>DialogResult.OK</code> لو المستخدم اختار ملفًا وضغط Open/Save، أو <code>DialogResult.Cancel</code> لو ألغى.</li>
+                  <li><code>FileName</code>: تحفظ المسار الكامل واسم الملف الذي اختاره المستخدم.</li>
+                  <li><code>InitialDirectory</code>: تحدد المجلد الذي تفتح عليه النافذة افتراضيًا (مثلاً <code>openFile.InitialDirectory = @"C:\Data";</code>).</li>
+                  <li><code>Title</code>: النص الظاهر في شريط عنوان النافذة (مثلاً <code>"Select a File to Open"</code>).</li>
+                </ul>
+                <div class="lab-box">
+                  <div class="lab-head"><span>OPENFILEDIALOG &amp; SAVEFILEDIALOG PATTERNS</span><span class="source-tag">CH.4 P.61–67</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="FileDialogs.cs">// 1) OpenFileDialog (Reading)
+StreamReader inputFile;
+if (openFile.ShowDialog() == DialogResult.OK)
+{
+    inputFile = File.OpenText(openFile.FileName);
+    // Process the file...
+}
+else
+{
+    MessageBox.Show("Operation canceled.");
+}
+
+// 2) SaveFileDialog (Writing)
+StreamWriter outputFile;
+if (saveFile.ShowDialog() == DialogResult.OK)
+{
+    outputFile = File.CreateText(saveFile.FileName);
+    // Write to the file...
+}
+else
+{
+    MessageBox.Show("Operation canceled.");
+}</pre>
+                  <p style="margin:0;"><strong>ملحوظة دقة:</strong> في الشرائح p.61 و p.66 كُتبت الخاصية بـ <code>Filename</code> (حرف <code>n</code> صغير)، بينما في C# الحساس لحالة الأحرف (Case-Sensitive) اسمها الصحيح في Visual Studio هو <code>FileName</code> (حرف <code>N</code> كبير) كما في Ch.5 p.38.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: RANDOM NUMBERS & FORM LOAD (SLIDES 69–78) -->
+      <section class="view-panel" id="panel-part4">
+        <div class="workspace with-sidebar">
+          <aside class="editorial-sidebar">
+            <div class="sidebar-header"><span>PART 04 • RANDOM &amp; LOAD</span><span class="sidebar-dots"><span></span><span></span></span></div>
+            <div class="sidebar-body">
+              <div class="scope-pill">Chapter 4 — PDF Pages 69–78</div>
+              <ul class="toc-list">
+                <li><a class="toc-link" href="#sec-07"><span class="toc-code"><span>07 • RANDOM</span><span>p.69–76</span></span><span class="toc-title">كلاس Random و Next() + Ex. 13 (Coin Toss)</span></a></li>
+                <li><a class="toc-link" href="#sec-08"><span class="toc-code"><span>08 • LOAD</span><span>p.77–78</span></span><span class="toc-title">حدث Form Load Event</span></a></li>
+              </ul>
+              <div class="progress-box">
+                <div class="progress-label"><span>تطبيقك العملي</span><span class="practice-progress-text" dir="ltr">0%</span></div>
+                <div class="progress-track"><div class="progress-fill practice-progress-fill"></div></div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="reading-column">
+            <div class="chapter-banner">
+              <div class="chapter-banner-meta">PART 04 • CHAPTER 4 (SLIDES 69–78)</div>
+              <h2>The <code>Random</code> Class &amp; <code>Form_Load</code> Event</h2>
+              <div class="banner-ar">توليد الأرقام العشوائية للألعاب والمحاكاة، وتنفيذ كود تلقائي لحظة فتح الفورم</div>
+            </div>
+
+            <!-- SEC 07 -->
+            <article class="study-section" id="sec-07">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>07 • RANDOM CLASS &amp; EXAMPLE 13 (COIN TOSS)</span></div>
+                <span class="section-chrome-right">CH.4 SLIDES 69–76</span>
+              </div>
+              <div class="section-inner">
+                <h2>توليد الأرقام العشوائية بكلاس <code>Random</code></h2>
+                <p>أولاً ننشئ كائن من كلاس <code>Random</code> بسطر: <code>Random rand = new Random();</code> وبعدين نستخدم دواله حسب النطاق المطلوب:</p>
+                <div class="table-wrap">
+                  <table class="editorial-table">
+                    <thead><tr><th>الاستدعاء</th><th>النطاق الناتج</th><th>مثال لاستخدامه</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>rand.Next()</code></td><td>من <code>0</code> إلى <code>2,147,483,647</code></td><td>رقم صحيح عشوائي غير سالب.</td></tr>
+                      <tr><td><code>rand.Next(100)</code></td><td>من <code>0</code> إلى <code>99</code> (الحد الأعلى غير شامل!)</td><td>اختيار رقم بين 0 و 99.</td></tr>
+                      <tr><td><code>rand.Next(10) + 1</code></td><td>من <code>1</code> إلى <code>10</code></td><td>توليد رقم يبدأ من 1 بدل 0.</td></tr>
+                      <tr><td><code>rand.Next(100) + 1</code></td><td>من <code>1</code> إلى <code>100</code></td><td>أسئلة ملف الأرقام العشوائية في Sheet 4.</td></tr>
+                      <tr><td><code>rand.Next(2)</code></td><td><code>0</code> أو <code>1</code> فقط</td><td>رمي عملة (Coin Toss) أو اختيار عشوائي ثنائي.</td></tr>
+                      <tr><td><code>rand.NextDouble()</code></td><td>رقم عشري من <code>0.0</code> إلى أقل من <code>1.0</code></td><td>احتمالات ونسب عشوائية.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <h3>Example 13 — تطبيق رمي العملة Coin Toss (p.75–76 &amp; Sheet 4)</h3>
+                <div class="lab-box">
+                  <div class="lab-head"><span>EXAMPLE 13 • COIN TOSS WITH RANDOM &amp; PICTUREBOX</span><span class="source-tag">CH.4 P.76 + SHEET 4</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="CoinToss_Ex13.cs">private void tossButton_Click(object sender, EventArgs e)
+{
+    // Variable to indicate which side is up
+    int sideUp;
+
+    // Create a Random object.
+    Random rand = new Random();
+
+    // Get a random integer in the range of 0 through 1.
+    // 0 means tails up, 1 means heads up.
+    sideUp = rand.Next(2);
+
+    // Display the side that is up.
+    if (sideUp == 0)
+    {
+        // Display tails up.
+        tailsPictureBox.Visible = true;
+        headsPictureBox.Visible = false;
+    }
+    else
+    {
+        // Display heads up.
+        headsPictureBox.Visible = true;
+        tailsPictureBox.Visible = false;
+    }
+}</pre>
+                  <p style="margin:0;"><strong>شرح الكود:</strong> <code>rand.Next(2)</code> ترجع <code>0</code> أو <code>1</code> عشوائيًا في كل ضغطة على زر Toss. لو طلعت <code>0</code> نُظهر صورة الكتابة ونخفي صورة الملك، ولو <code>1</code> نعمل العكس عبر خاصية <code>Visible</code>.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- SEC 08 -->
+            <article class="study-section" id="sec-08">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>08 • THE LOAD EVENT (FORM1_LOAD)</span></div>
+                <span class="section-chrome-right">CH.4 SLIDES 77–78</span>
+              </div>
+              <div class="section-inner">
+                <h2>حدث تحميل النموذج <code>Form1_Load</code></h2>
+                <p>أحيانًا نحتاج ننفذ كود معين تلقائيًا <strong>أول ما البرنامج يفتح</strong> (زي تحميل ملف في ListBox تلقائيًا أو إظهار رسالة ترحيب). لإنشاء هذا الحدث: اضغط <strong>Double-Click على أي مساحة فاضية في الفورم</strong> (مش على أداة).</p>
+                <div class="lab-box">
+                  <div class="lab-head"><span>FORM LOAD EVENT HANDLER</span><span class="source-tag">CH.4 P.77</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="FormLoad.cs">private void Form1_Load(object sender, EventArgs e)
+{
+    MessageBox.Show("Prepare to see the form!");
+}</pre>
+                  <p style="margin:0;"><strong>شرح السلوك:</strong> حدث <code>Load</code> بيشتغل قبل ظهور الفورم على الشاشة مباشرةً، فلما يظهر صندوق الرسالة وتضغط OK بيظهر الفورم بعدها فورًا.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: HANDS-ON PRACTICE ARENA + SHEET 4 ASSIGNMENTS (NO SOLUTIONS FOR ASSIGNMENTS!) -->
+      <section class="view-panel" id="panel-practice">
+        <div class="workspace">
+          <div class="reading-column">
+            <div class="practice-arena-banner">
+              <div class="chapter-banner-meta">★ ESSENTIAL HANDS-ON LAB • LECTURE 04 + SHEET 4 ASSIGNMENTS</div>
+              <h2 style="margin:6px 0 4px; font-family:var(--font-en); direction:ltr; text-align:left;">Hands-On Practice &amp; Sheet 4 Deliveries</h2>
+              <div class="banner-ar" style="font-size:1.08rem; font-weight:700;">مطلوب تسليمات Sheet 4 (فكرة المطلوب فقط بدون حل جاهز) + خطة تطبيق عملي</div>
+            </div>
+
+            <article class="study-section">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>SECTION ASSIGNMENTS • تسليمات Sheet 4 (فكرة المطلوب فقط)</span></div>
+                <span class="section-chrome-right">SHEET 4 (FILES 1–8)</span>
+              </div>
+              <div class="section-inner">
+                <div class="assignment-card">
+                  <div class="assignment-head"><span>📌 تسليمة 1 — Factorial Calculator (+ Save to File Variant)</span><span class="source-tag">ASSIGNMENT • SHEET 4</span></div>
+                  <p style="margin:0;"><strong>المطلوب في التسليمة:</strong> برنامج يأخذ من المستخدم رقمًا صحيحًا غير سالب <code>n</code> ويحسب مضروبه (<code>n! = 1 × 2 × ... × n</code>) باستخدام حلقة تكرارية ويعرض الناتج (وفي نسخة Sheet 4_7 / 4_8: حفظ ناتج المضروب داخل ملف نصي).</p>
+                </div>
+
+                <div class="assignment-card">
+                  <div class="assignment-head"><span>📌 تسليمة 2 — Random Number File Writer (Problem 13)</span><span class="source-tag">ASSIGNMENT • SHEET 4</span></div>
+                  <p style="margin:0;"><strong>المطلوب في التسليمة:</strong> برنامج يطلب من المستخدم تحديد <strong>كم رقم عشوائي</strong> يريد توليده، ويفتح نافذة <code>SaveFileDialog</code> لاختيار مكان واسم الملف، ثم يكتب الأرقام العشوائية (كل رقم في النطاق من <code>1</code> إلى <code>100</code>) في الملف.</p>
+                </div>
+
+                <div class="assignment-card" style="margin-bottom:0;">
+                  <div class="assignment-head"><span>📌 تسليمة 3 — Random Number File Reader (Problem 14)</span><span class="source-tag">ASSIGNMENT • SHEET 4</span></div>
+                  <p style="margin:0;"><strong>المطلوب في التسليمة:</strong> برنامج تكميلي للتسليمة السابقة يفتح الملف الناتج باستخدام <code>OpenFileDialog</code> و <code>StreamReader</code>، ويعرض جميع الأرقام الموجودة في الملف داخل <code>ListBox</code>، ويحسب ويعرض <strong>مجموع الأرقام</strong> و<strong>عدد الأرقام</strong> التي تمت قراءتها.</p>
+                </div>
+              </div>
+            </article>
+
+            <div class="practice-card">
+              <div class="practice-head"><span>🛠️ متابعة تنفيذك العملي للمحاضرة الرابعة (Priority 2: Files)</span><span class="font-meta practice-progress-text">0%</span></div>
+              <div class="progress-track" style="margin-bottom:14px;"><div class="progress-fill practice-progress-fill"></div></div>
+              <ul class="practice-checklist">
+                <li><label><input type="checkbox" data-check-id="l4_1" /><span>طبّقت <code>Example 3 (Account Balance + ListBox)</code> و <code>Example 5 (Speed Converter)</code> بيدي في Visual Studio.</span></label></li>
+                <li><label><input type="checkbox" data-check-id="l4_2" /><span>جرّبت الفرق العملي بين <code>File.CreateText</code> و <code>File.AppendText</code> في <code>Friend.txt</code> وتحققت من الملف في <code>bin\Debug</code>.</span></label></li>
+                <li><label><input type="checkbox" data-check-id="l4_3" /><span>طبّقت <code>Example 11 (Countries → ListBox)</code> و <code>Example 12 (Total Sales)</code> باستخدام <code>while (!inputFile.EndOfStream)</code>.</span></label></li>
+                <li><label><input type="checkbox" data-check-id="l4_4" /><span>بدأت حل تسليمات <strong>Sheet 4</strong> الثلاثة (Factorial + Random Writer + Random Reader) بنفسي.</span></label></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="gazette-footer">
+        VISUAL PROGRAMMING MASTER STUDY EDITION • <strong>LECTURE 04 (CHAPTER 4 + SHEET 4)</strong> • PRIORITY 2: FILE HANDLING • ZERO OMISSION + REAL PDF FIGURES
+      </footer>
+    </div>
+  </div>
+
+  <script src="shared/gazette-vp.js"></script>
+  <script>
+    window.renderWindingRoadmap("lec4-roadmap-svg", {
+      kicker: "LECTURE 04 • DR. SARA TARIK • CHAPTER 4 + SHEET 4",
+      practiceTitle: "التطبيق العملي",
+      practiceSub: "05 • SHEET 4 TASKS ⚡",
+      stations: [
+        { ar: "الحلقات التكرارية", meta: "01 • WHILE / FOR / DO (p.2–20)", sub: "while (Ex. 1–3) • ++/-- و for و do-while (Ex. 4–5)", tab: "part1", sec: "sec-01", practical: true },
+        { ar: "الكتابة في الملفات", meta: "02 • STREAMWRITER ★ (p.21–43)", sub: "★ Priority 2 • CreateText و WriteLine و AppendText", tab: "part2", sec: "sec-03", practical: true },
+        { ar: "القراءة والـ Dialogs", meta: "03 • STREAMREADER ★ (p.44–68)", sub: "★ Priority 2 • EndOfStream و Open/SaveFileDialog", tab: "part3", sec: "sec-05", practical: true },
+        { ar: "Random و Form Load", meta: "04 • RANDOM & LOAD (p.69–78)", sub: "كلاس Random و Coin Toss (Ex. 13) • حدث Form1_Load", tab: "part4", sec: "sec-07", practical: true }
+      ]
+    });
+  </script>
+</body>
+</html>

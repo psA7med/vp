@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lecture 02 — Processing Data | Visual Programming Gazette</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anaheim:wght@400..800&family=Firjar:wght@100..800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Saira+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=bespoke-serif@400,500,700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="shared/gazette-vp.css" />
+</head>
+<body>
+  <div id="page-root" class="page-root" data-theme="light" data-lecture="lec2">
+
+    <div class="gazette-shell-top">
+      <div class="top-utility-bar">
+        <span>VISUAL PROGRAMMING • LECTURE 02 (CHAPTER 2 + SHEET 2)</span>
+        <div class="lec-switcher" aria-label="التنقل بين المحاضرات">
+          <a class="lec-dot-link" href="index.html" title="الصفحة الرئيسية للكورس">⌂</a>
+          <a class="lec-dot-link" href="Lecture_01.html">L1</a>
+          <a class="lec-dot-link active" href="Lecture_02.html">L2</a>
+          <a class="lec-dot-link" href="Lecture_03.html">L3</a>
+          <a class="lec-dot-link" href="Lecture_04.html">L4</a>
+          <a class="lec-dot-link" href="Lecture_05.html">L5</a>
+          <a class="lec-dot-link" href="Lecture_06.html">L6</a>
+          <a class="lec-dot-link" href="Lecture_07.html">L7</a>
+          <a class="lec-dot-link" href="Lecture_08.html">L8</a>
+        </div>
+        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleTheme(event)">
+          <span id="theme-toggle-icon" data-role="theme-icon">🌙</span>
+          <span id="theme-toggle-label" data-role="theme-label">الوضع الليلي</span>
+        </button>
+      </div>
+    </div>
+
+    <header class="masthead" aria-label="Lecture 2 Hero">
+      <div class="masthead-bg" aria-hidden="true">
+        <img class="masthead-bg-img" src="assets/hero/lec2.png" alt="Lecture 2 — Processing Data" loading="eager" decoding="async" />
+      </div>
+      <div class="masthead-overlay">
+        <h1 class="masthead-title">Processing Data</h1>
+      </div>
+    </header>
+
+    <div class="gazette-shell">
+
+      <nav class="quick-links-wrap" aria-label="أقسام المحاضرة الثانية">
+        <div class="quick-links-label">
+          <span>LECTURE 02 NAVIGATION • خريطة وأقسام المحاضرة الثانية</span>
+          <span class="font-meta">6 GAZETTE EDITION SECTIONS</span>
+        </div>
+        <div class="quick-links-grid" id="lecture-nav">
+          <button type="button" class="nav-tab active" data-tab="roadmap">
+            <div><span class="tab-title">خريطة المحاضرة</span><span class="tab-sub">00 • ROADMAP ★</span></div>
+            <span class="tab-arrow">★</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="part1">
+            <div><span class="tab-title">TextBox والمتغيرات</span><span class="tab-sub">01 • STRINGS &amp; CAST</span></div>
+            <span class="tab-arrow">↗</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="part2">
+            <div><span class="tab-title">Parse و ToString</span><span class="tab-sub">02 • NUMERIC &amp; FORMAT</span></div>
+            <span class="tab-arrow">↗</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="part3">
+            <div><span class="tab-title">try-catch و Fields</span><span class="tab-sub">03 • ERRORS &amp; CONST</span></div>
+            <span class="tab-arrow">↗</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="part4">
+            <div><span class="tab-title">Math والـ UI المتقدم</span><span class="tab-sub">04 • FOCUS &amp; PANELS</span></div>
+            <span class="tab-arrow">↗</span>
+          </button>
+          <button type="button" class="nav-tab practice-tab" data-tab="practice">
+            <div><span class="tab-title">التطبيق العملي</span><span class="tab-sub">05 • HANDS-ON LAB ★</span></div>
+            <span class="tab-arrow">⚡</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- TAB 0: WINDING ROADMAP -->
+      <section class="view-panel active" id="panel-roadmap">
+        <div class="board-roadmap-wrap">
+          <div class="board-chrome">
+            <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>LECTURE 02 ROADMAP • CLICK ANY STATION TO JUMP</span></div>
+            <span class="section-chrome-right">CHAPTER 2 (SLIDES 1–88) + SHEET 2</span>
+          </div>
+          <div class="board-canvas">
+            <div id="lec2-roadmap-svg" style="width:100%; display:flex; justify-content:center;"></div>
+            <div class="board-cta-bar">
+              <button type="button" class="btn-editorial primary" onclick="openLectureTab('part1', 'sec-01')">ابدأ الشرح من المحطة 01 ↗</button>
+              <button type="button" class="btn-editorial" onclick="openLectureTab('practice')">انتقل للتطبيق العملي باليد ⚡</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 1: TEXTBOX, STRINGS, SCOPE & CASTING (SLIDES 2–29) -->
+      <section class="view-panel" id="panel-part1">
+        <div class="workspace with-sidebar">
+          <aside class="editorial-sidebar">
+            <div class="sidebar-header"><span>PART 01 • DATA &amp; TYPES</span><span class="sidebar-dots"><span></span><span></span></span></div>
+            <div class="sidebar-body">
+              <div class="scope-pill">Chapter 2 — PDF Pages 2–29</div>
+              <ul class="toc-list">
+                <li><a class="toc-link" href="#sec-01"><span class="toc-code"><span>01 • TEXTBOX</span><span>p.2–19</span></span><span class="toc-title">TextBox ودمج النصوص والـ Scope</span></a></li>
+                <li><a class="toc-link" href="#sec-02"><span class="toc-code"><span>02 • TYPES</span><span>p.20–29</span></span><span class="toc-title">توافق الأنواع والـ Cast والخلط الحسابي</span></a></li>
+                <li><a class="toc-link" href="#" onclick="openLectureTab('part2','sec-03');return false;"><span class="toc-code"><span>NEXT ➔</span><span>PART 02</span></span><span class="toc-title">Parse و ToString والتنسيق</span></a></li>
+              </ul>
+              <div class="progress-box">
+                <div class="progress-label"><span>تطبيقك العملي</span><span class="practice-progress-text" dir="ltr">0%</span></div>
+                <div class="progress-track"><div class="progress-fill practice-progress-fill"></div></div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="reading-column">
+            <div class="chapter-banner">
+              <div class="chapter-banner-meta">PART 01 • CHAPTER 2 (SLIDES 2–29)</div>
+              <h2>TextBox Input, String Variables, Scope &amp; Casting</h2>
+              <div class="banner-ar">قراءة إدخال المستخدم من TextBox، دمج النصوص، المتغيرات المحلية، قواعد توافق الأرقام، والـ Cast Operators</div>
+            </div>
+
+            <article class="study-section" id="sec-01">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>STATION 01 • TEXTBOX, CONCATENATION &amp; LOCAL VARIABLES</span></div>
+                <span class="section-chrome-right">SOURCE: CHAPTER 2 — PDF PAGES 2–19</span>
+              </div>
+              <div class="section-inner">
+                <h3 class="section-headline-en">TextBox Control, String Concatenation &amp; Variable Scope</h3>
+                <div class="section-headline-ar">أداة TextBox، دمج النصوص بـ +، والمتغيرات المحلية (Scope)</div>
+
+                <div class="units-stack">
+                  <div class="micro-unit">
+                    <div class="micro-unit-bar">
+                      <span class="micro-unit-title">1.1 TextBox Control, Clearing &amp; Concatenation (Examples 1 &amp; 2)</span>
+                      <span class="source-tag">Chapter 2 — PDF Pages 2–10</span>
+                    </div>
+                    <div class="concept-en">
+                      <span class="block-kicker">ORIGINAL CONCEPT</span>
+                      <ul class="verbatim-list">
+                        <li><strong>TextBox Control:</strong> Rectangular area accepting keyboard input; typed text is stored in <code>Text</code> property — retrieving <code>Text</code> <strong>always returns a string</strong>.</li>
+                        <li><strong>Clearing a TextBox:</strong> Assign an empty string: <code>nameTextBox.Text = "";</code> or <code>nameTextBox.Clear();</code></li>
+                        <li><strong>String Concatenation:</strong> Appending one string to another using the <code>+</code> operator (e.g., <code>"Hello " + "world"</code>).</li>
+                      </ul>
+                    </div>
+                    <div class="micro-ar">
+                      <div class="slide-fig-grid cols-2">
+                        <figure class="slide-fig">
+                          <img src="assets/lec2/p03_ex1_textbox.png" alt="Example 1 Reading Name from TextBox" loading="lazy" />
+                          <figcaption><span>Example 1: قراءة الاسم من nameTextBox وعرضه في outputLabel</span><span class="font-meta">PDF P.3–4</span></figcaption>
+                        </figure>
+                        <figure class="slide-fig">
+                          <img src="assets/lec2/p10_ex2_fullname.png" alt="Example 2 Full Name Concatenation" loading="lazy" />
+                          <figcaption><span>Example 2: دمج الاسم الأول والأخير مع مسافة بينهما</span><span class="font-meta">PDF P.7–10</span></figcaption>
+                        </figure>
+                      </div>
+                      <pre class="vs-code-raw" data-lang="C#" data-file="Example 1 &amp; Example 2 (PDF Pages 4, 8)">// Example 1: Copy TextBox content to Label
+outputLabel.Text = nameTextBox.Text;
+
+// Example 2: Full Name via String Concatenation
+public partial class Form7 : Form
+{
+    public Form7()
+    {
+        InitializeComponent();
+    }
+
+    private void showNameButton_Click(object sender, EventArgs e)
+    {
+        string fullName;
+        fullName = firstNameTextBox.Text + " " + lastNameTextBox.Text;
+        fullNameLabel.Text = fullName;
+    }
+
+    private void exitButton_Click(object sender, EventArgs e)
+    {
+        this.Close();
+    }
+}</pre>
+                      <div class="ar-block how-it-works">
+                        <div class="ar-block-title">🔍 شرح الكود خطوة بخطوة (Example 2)</div>
+                        <div class="ar-block-content">
+                          <ol>
+                            <li><code>string fullName;</code> بنحجز متغير نصي محلي في الذاكرة لتخزين الاسم الكامل.</li>
+                            <li><code>firstNameTextBox.Text + " " + lastNameTextBox.Text</code> بياخد النص الأول ويدمجه مع مسافة <code>" "</code> ثم النص التاني (مثلاً <code>"Ahmed Atif"</code>).</li>
+                            <li><code>fullNameLabel.Text = fullName;</code> بيعرض النتيجة النهائية على الـ Label.</li>
+                          </ol>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="micro-unit">
+                    <div class="micro-unit-bar">
+                      <span class="micro-unit-title">1.2 Local Variables, Scope, Duplicates &amp; Compatibility</span>
+                      <span class="source-tag">Chapter 2 — PDF Pages 11–14</span>
+                    </div>
+                    <div class="concept-en">
+                      <span class="block-kicker">ORIGINAL CONCEPT</span>
+                      <ul class="verbatim-list">
+                        <li><strong>Local variable:</strong> Declared inside a method; belongs only to that method. Trying to access it from another method causes an <strong>ERROR!</strong></li>
+                        <li><strong>Scope:</strong> The part of a program where a variable can be accessed — starts at declaration and ends at the end of its method.</li>
+                        <li><strong>Duplicate names:</strong> Cannot declare two variables with the same name in the <em>same</em> method, but you CAN declare variables with the same name in <em>different</em> methods.</li>
+                        <li><strong>Reassignment &amp; Compatibility:</strong> A variable holds its value until reassigned (e.g., overwritten with <code>"Chocolate Truffle"</code>). Values must match type: <code>string employeeID; employeeID = 125;</code> causes <strong>ERROR!</strong> (must be <code>"125"</code>).</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Example 3: Birthdate -->
+                <div class="example-card" id="ex2-03">
+                  <div class="example-head">
+                    <span class="example-head-title">Example 3 — Birthdate String Builder &amp; Clear Button</span>
+                    <span class="example-badge">CHAPTER 2 (PP. 15–19)</span>
+                  </div>
+                  <div class="example-body">
+                    <figure class="slide-fig">
+                      <img src="assets/lec2/p19_ex3_birthdate.png" alt="Example 3 Birthdate Output" loading="lazy" />
+                      <figcaption><span>تجميع 4 TextBoxes في نص واحد منسق (Friday, June 1, 1990) + زر Clear لمسح كل الخانات</span><span class="font-meta">PDF P.19</span></figcaption>
+                    </figure>
+                    <pre class="vs-code-raw" data-lang="C#" data-file="Example 3 — Birthdate (PDF Page 18)">private void showDateButton_Click(object sender, EventArgs e)
+{
+    // Declare a string variable.
+    string output;
+
+    // Concatenate the input and build the output string.
+    output = dayOfWeekTextBox.Text + ", " +
+        monthTextBox.Text + " " +
+        dayOfMonthTextBox.Text + ", " +
+        yearTextBox.Text;
+
+    // Display the output string in the Label control.
+    dateOutputLabel.Text = output;
+}
+
+private void clearButton_Click(object sender, EventArgs e)
+{
+    // Clear the TextBoxes.
+    dayOfWeekTextBox.Text = "";
+    monthTextBox.Text = "";
+    dayOfMonthTextBox.Text = "";
+    yearTextBox.Text = "";
+
+    // Clear the dateOutputLabel control.
+    dateOutputLabel.Text = "";
+}
+
+private void exitButton_Click(object sender, EventArgs e)
+{
+    // Close the form.
+    this.Close();
+}</pre>
+                    <p style="margin-bottom:0;"><strong>فهم المنطق:</strong> في <code>showDateButton_Click</code> جمعنا 4 TextBoxes بـ <code>+</code> وفواصل <code>", "</code> ومسافات، وفي <code>clearButton_Click</code> مسحنا الـ 4 TextBoxes والـ Label بإسناد <code>""</code> لكل واحد منهم.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="study-section" id="sec-02">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>STATION 02 • NUMERIC COMPATIBILITY, CASTING &amp; MIXED MATH</span></div>
+                <span class="section-chrome-right">SOURCE: CHAPTER 2 — PDF PAGES 20–29</span>
+              </div>
+              <div class="section-inner">
+                <h3 class="section-headline-en">Multiple Declarations, Type Compatibility &amp; Cast Operators</h3>
+                <div class="section-headline-ar">الإعلان المتعدد، قواعد التوافق بين int و double و decimal، والـ Cast Operators</div>
+
+                <div class="micro-unit">
+                  <div class="micro-unit-bar">
+                    <span class="micro-unit-title">2.1 Numeric Assignment Compatibility &amp; Explicit Casting</span>
+                    <span class="source-tag">Chapter 2 — PDF Pages 20–29</span>
+                  </div>
+                  <div class="concept-en">
+                    <span class="block-kicker">ORIGINAL CONCEPT</span>
+                    <ul class="verbatim-list">
+                      <li><strong>Multiple Variables:</strong> <code>string lastName = "Jones", firstName = "Jill", middleName = "Rebecca";</code></li>
+                      <li><strong><code>int</code> Compatibility:</strong> Accepts only <code>int</code> — assigning <code>double</code> or <code>decimal</code> (<code>650m</code> or <code>-25.5</code>) is an <strong>ERROR!</strong></li>
+                      <li><strong><code>double</code> Compatibility:</strong> Accepts <code>double</code> or <code>int</code> (implicit conversion, no data loss) — assigning <code>decimal</code> (<code>6500.0m</code>) is an <strong>ERROR!</strong> (decimal has greater precision).</li>
+                      <li><strong><code>decimal</code> Compatibility:</strong> Accepts <code>decimal</code> (ends with <code>m</code>) or <code>int</code> — assigning <code>double</code> (<code>6500.0</code>) is an <strong>ERROR!</strong></li>
+                      <li><strong>Cast Operator:</strong> Explicitly converts numeric types: <code>(int)realNumber</code>, <code>(double)moneyNumber</code>, <code>(decimal)realNumber</code>.</li>
+                      <li><strong>Mixing Types in Math:</strong> <code>int + double → double</code> | <code>int + decimal → decimal</code> | <code>double + decimal → ERROR!</code> unless you cast one operand: <code>(decimal)weight * pricePerPound</code>.</li>
+                    </ul>
+                  </div>
+                  <div class="micro-ar">
+                    <pre class="vs-code-raw" data-lang="C#" data-file="Compatibility, Casts &amp; Mixed Math (PDF Pages 21–29)">// Assignment Compatibility
+int hoursWorked = 40;         // OK
+double speed = 75;            // OK (int implicitly converted to double)
+decimal price = 50;           // OK (int implicitly converted to decimal)
+// double sales = 6500.0m;    // ERROR! decimal cannot go into double
+// decimal sales2 = 6500.0;   // ERROR! double cannot go into decimal
+
+// Cast Operator Examples (PDF Page 25)
+int wholeNumber;
+decimal moneyNumber = 4500m;
+wholeNumber = (int)moneyNumber;       // Converts decimal to int
+
+double realNumber;
+decimal moneyNumber2 = 625.70m;
+realNumber = (double)moneyNumber2;    // Converts decimal to double
+
+decimal moneyNumber3;
+double realNumber2 = 98.9;
+moneyNumber3 = (decimal)realNumber2;  // Converts double to decimal
+
+// Mixing double &amp; decimal requires cast (PDF Page 29)
+double weight = 2.5;
+decimal pricePerPound = 10.0m;
+decimal total = (decimal)weight * pricePerPound;</pre>
+                    <div class="ar-block">
+                      <div class="ar-block-title">💡 الخلاصة الذهبية عشان متغلطش أبدًا بين int و double و decimal</div>
+                      <div class="ar-block-content">
+                        الـ <code>int</code> يدخل جوه <code>double</code> ويدخل جوه <code>decimal</code> عادي من غير Cast. لكن <code>double</code> و <code>decimal</code> مينفعش يتخلطوا ولا يتحطوا جوه بعض أبدًا إلا لما تستخدم <strong>Cast Operator</strong> زي <code>(decimal)weight</code>!
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: PARSE, TOSTRING & FORMATTING (SLIDES 30–52) -->
+      <section class="view-panel" id="panel-part2">
+        <div class="workspace with-sidebar">
+          <aside class="editorial-sidebar">
+            <div class="sidebar-header"><span>PART 02 • PARSE &amp; FORMAT</span><span class="sidebar-dots"><span></span><span></span></span></div>
+            <div class="sidebar-body">
+              <div class="scope-pill">Chapter 2 (p.30–52) + Sheet 2 (Ex. 4 &amp; 5)</div>
+              <ul class="toc-list">
+                <li><a class="toc-link" href="#sec-03"><span class="toc-code"><span>03 • PARSE</span><span>p.30–43</span></span><span class="toc-title">Parse و ToString + Example 4 (MPG)</span></a></li>
+                <li><a class="toc-link" href="#sec-04"><span class="toc-code"><span>04 • FORMAT</span><span>p.44–52</span></span><span class="toc-title">تنسيق الأرقام (c, n, f, e, p) + Ex. 5</span></a></li>
+                <li><a class="toc-link" href="#" onclick="openLectureTab('part3','sec-05');return false;"><span class="toc-code"><span>NEXT ➔</span><span>PART 03</span></span><span class="toc-title">try-catch و Fields و Example 8</span></a></li>
+              </ul>
+              <div class="progress-box">
+                <div class="progress-label"><span>تطبيقك العملي</span><span class="practice-progress-text" dir="ltr">0%</span></div>
+                <div class="progress-track"><div class="progress-fill practice-progress-fill"></div></div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="reading-column">
+            <div class="chapter-banner">
+              <div class="chapter-banner-meta">PART 02 • CHAPTER 2 (SLIDES 30–52) + SHEET 2</div>
+              <h2>Parse Methods, ToString() &amp; Number Formatting</h2>
+              <div class="banner-ar">تحويل نصوص TextBox لأرقام بـ Parse، عرض الأرقام بـ ToString، تنسيق العملة والنسبة، و Examples 4 &amp; 5</div>
+            </div>
+
+            <article class="study-section" id="sec-03">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>STATION 03 • PARSE &amp; TOSTRING + EXAMPLE 4 (SHEET 2)</span></div>
+                <span class="section-chrome-right">SOURCE: CHAPTER 2 (p.30–43) + SHEET 2</span>
+              </div>
+              <div class="section-inner">
+                <h3 class="section-headline-en">Inputting &amp; Outputting Numeric Values</h3>
+                <div class="section-headline-ar">التحويل من TextBox لرقم (Parse) ومن رقم لـ Label (ToString) + مثال استهلاك الوقود</div>
+
+                <div class="micro-unit">
+                  <div class="micro-unit-bar">
+                    <span class="micro-unit-title">3.1 Parse Methods, ToString() &amp; Implicit + Conversion</span>
+                    <span class="source-tag">Chapter 2 — PDF Pages 30–39</span>
+                  </div>
+                  <div class="concept-en">
+                    <span class="block-kicker">ORIGINAL CONCEPT</span>
+                    <ul class="verbatim-list">
+                      <li>Anything typed into a TextBox is stored as a <code>string</code> (even <code>"72"</code>). You <strong>cannot use a cast operator</strong> to convert a string to a number — use <strong>Parse methods</strong>: <code>int.Parse()</code>, <code>double.Parse()</code>, <code>decimal.Parse()</code>.</li>
+                      <li>To display a numeric variable in a Label or <code>MessageBox.Show</code>, call <code>variableName.ToString()</code> (direct <code>grossPayLabel.Text = grossPay;</code> is an <strong>ERROR!</strong>).</li>
+                      <li><strong><code>+</code> with String + Number:</strong> When one operand is a string and the other is a number, the number is implicitly converted to a string and concatenated (e.g., <code>"Your test score is " + testScore</code>).</li>
+                    </ul>
+                  </div>
+                  <div class="micro-ar">
+                    <pre class="vs-code-raw" data-lang="C#" data-file="Parse &amp; ToString Examples (PDF Pages 33–39)">int hoursWorked = int.Parse(hoursWorkedTextBox.Text);
+double temperature = double.Parse(temperatureTextBox.Text);
+
+decimal grossPay = 1550.0m;
+grossPayLabel.Text = grossPay.ToString();
+
+int myNumber = 123;
+MessageBox.Show(myNumber.ToString());
+
+// Implicit conversion with + operator
+double testScore = 88.5;
+MessageBox.Show("Your test score is " + testScore);</pre>
+                  </div>
+                </div>
+
+                <!-- Example 4: Fuel Economy (Sheet 2) -->
+                <div class="example-card" id="ex2-04">
+                  <div class="example-head">
+                    <span class="example-head-title">Example 4 — Calculating Fuel Economy (MPG)</span>
+                    <span class="example-badge">OFFICIAL EXAMPLE + SHEET 2</span>
+                  </div>
+                  <div class="example-body">
+                    <figure class="slide-fig">
+                      <img src="assets/lec2/p40_ex4_mpg.png" alt="Example 4 Fuel Economy MPG App" loading="lazy" />
+                      <figcaption><span>تطبيق Fuel Economy: حساب MPG = Miles ÷ Gallons وعرضها في mpgLabel</span><span class="font-meta">PDF P.40 &amp; SHEET 2</span></figcaption>
+                    </figure>
+                    <pre class="vs-code-raw" data-lang="C#" data-file="Example 4 — Fuel Economy (PDF Page 43 &amp; Sheet 2)">private void calculateButton_Click(object sender, EventArgs e)
+{
+    double miles;   // To hold miles driven
+    double gallons; // To hold gallons used
+    double mpg;     // To hold MPG
+
+    // Get the miles driven and assign it to the miles variable.
+    miles = double.Parse(milesTextBox.Text);
+
+    // Get the gallons used and assign it to the gallons variable.
+    gallons = double.Parse(gallonsTextBox.Text);
+    mpg = miles / gallons; // Calculate MPG.
+
+    // Display the MPG in the mpgLabel control.
+    mpgLabel.Text = mpg.ToString();
+}
+
+private void exitButton_Click(object sender, EventArgs e)
+{
+    this.Close(); // Close the form.
+}</pre>
+                    <p style="margin-bottom:0;"><strong>فهم الخطوات:</strong> حجزنا 3 متغيرات <code>double</code>، حولنا خانتي الإدخال النصيتين بـ <code>double.Parse()</code>، حسبنا القسمة <code>miles / gallons</code>، ثم حولنا الناتج لنص بـ <code>mpg.ToString()</code> عشان يظهر في <code>mpgLabel.Text</code>.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="study-section" id="sec-04">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>STATION 04 • NUMBER FORMATTING + EXAMPLE 5 (SHEET 2)</span></div>
+                <span class="section-chrome-right">SOURCE: CHAPTER 2 (p.44–52) + SHEET 2</span>
+              </div>
+              <div class="section-inner">
+                <h3 class="section-headline-en">Formatting Numbers with ToString() &amp; Sale Price Calculator</h3>
+                <div class="section-headline-ar">تنسيق الأرقام داخل ToString("...") وتطبيق حساب سعر الخصم</div>
+
+                <div class="table-wrap">
+                  <table class="editorial-table ltr-table">
+                    <thead><tr><th>Format String</th><th>Name</th><th>Behavior &amp; Example (PDF pp. 45–48)</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>"N"</code> / <code>"n"</code></td><td>Number</td><td>Comma separators + decimal point (2 digits default). Ex: <code>-2,345.67</code> (use <code>"n1"</code> for 1 decimal)</td></tr>
+                      <tr><td><code>"F"</code> / <code>"f"</code></td><td>Fixed-Point</td><td>No thousands separator + decimal point (2 digits default). Ex: <code>-2345.67</code></td></tr>
+                      <tr><td><code>"E"</code> / <code>"e"</code></td><td>Exponential</td><td>Scientific notation (1 digit left, 6 digits right default). Ex: <code>-2.345670e+003</code></td></tr>
+                      <tr><td><code>"C"</code> / <code>"c"</code></td><td>Currency</td><td>Currency symbol (<code>$</code>) + commas + 2 decimals; negatives in parentheses: <code>($2,345.67)</code></td></tr>
+                      <tr><td><code>"P"</code> / <code>"p"</code></td><td>Percent</td><td>Multiplies by 100 + trailing <code>%</code>. Ex: <code>0.125 → 12.5 %</code>, <code>-0.2345 → -23.45 %</code></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Example 5: Sale Price Calculator (Sheet 2) -->
+                <div class="example-card" id="ex2-05">
+                  <div class="example-head">
+                    <span class="example-head-title">Example 5 — Sale Price Calculator (Currency Formatting)</span>
+                    <span class="example-badge">OFFICIAL EXAMPLE + SHEET 2</span>
+                  </div>
+                  <div class="example-body">
+                    <figure class="slide-fig">
+                      <img src="assets/lec2/p49_ex5_saleprice.png" alt="Example 5 Sale Price Calculator App" loading="lazy" />
+                      <figcaption><span>تطبيق Sale Price Calculator: يحسب السعر بعد الخصم ويعرضه بصيغة عملة ToString("c")</span><span class="font-meta">PDF P.49 &amp; SHEET 2</span></figcaption>
+                    </figure>
+                    <pre class="vs-code-raw" data-lang="C#" data-file="Example 5 — Sale Price Calculator (PDF Page 52 &amp; Sheet 2)">private void calculateButton_Click(object sender, EventArgs e)
+{
+    decimal originalPrice;      // The item's original price
+    decimal discountPercentage; // The discount percentage
+    decimal discountAmount;     // The amount of discount
+    decimal salePrice;          // The item's sale price
+
+    // Get the item's original price.
+    originalPrice = decimal.Parse(originalPriceTextBox.Text);
+
+    // Get the discount percentage.
+    discountPercentage = decimal.Parse(discountPercentageTextBox.Text);
+
+    // Move the percentage's decimal point left two spaces.
+    discountPercentage = discountPercentage / 100;
+
+    // Calculate the amount of the discount.
+    discountAmount = originalPrice * discountPercentage;
+
+    // Calculate the sale price.
+    salePrice = originalPrice - discountAmount;
+
+    // Display the sale price.
+    salePriceLabel.Text = salePrice.ToString("c");
+}
+
+private void exitButton_Click(object sender, EventArgs e)
+{
+    // Close the form.
+    this.Close();
+}</pre>
+                    <p style="margin-bottom:0;"><strong>فهم المنطق:</strong> استخدمنا <code>decimal</code> لأنها الأدق للفلوس، قسمنا نسبة الخصم على <code>100</code> (مثلاً <code>20 → 0.20</code>)، ضربناها في السعر الأصلي، طرحنا الخصم، وعرضنا السعر النهائي بعلامة العملة عبر <code>salePrice.ToString("c")</code>.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: EXCEPTION HANDLING, FIELDS & CONSTANTS (SLIDES 53–71) -->
+      <section class="view-panel" id="panel-part3">
+        <div class="workspace with-sidebar">
+          <aside class="editorial-sidebar">
+            <div class="sidebar-header"><span>PART 03 • TRY-CATCH &amp; FIELDS</span><span class="sidebar-dots"><span></span><span></span></span></div>
+            <div class="sidebar-body">
+              <div class="scope-pill">Chapter 2 (p.53–71) + Sheet 2 (Ex. 8)</div>
+              <ul class="toc-list">
+                <li><a class="toc-link" href="#sec-05"><span class="toc-code"><span>05 • TRY-CATCH</span><span>p.53–61</span></span><span class="toc-title">معالجة الأخطاء + Example 6</span></a></li>
+                <li><a class="toc-link" href="#sec-06"><span class="toc-code"><span>06 • FIELDS</span><span>p.62–71</span></span><span class="toc-title">Fields و Constants + Ex. 7 &amp; 8</span></a></li>
+                <li><a class="toc-link" href="#" onclick="openLectureTab('part4','sec-07');return false;"><span class="toc-code"><span>NEXT ➔</span><span>PART 04</span></span><span class="toc-title">Math والـ Focus والألوان و Panels</span></a></li>
+              </ul>
+              <div class="progress-box">
+                <div class="progress-label"><span>تطبيقك العملي</span><span class="practice-progress-text" dir="ltr">0%</span></div>
+                <div class="progress-track"><div class="progress-fill practice-progress-fill"></div></div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="reading-column">
+            <div class="chapter-banner">
+              <div class="chapter-banner-meta">PART 03 • CHAPTER 2 (SLIDES 53–71) + SHEET 2</div>
+              <h2>Exception Handling (try-catch), Fields &amp; Constants</h2>
+              <div class="banner-ar">حماية البرنامج من الانهيار بـ try-catch، المتغيرات على مستوى الكلاس (Fields)، الثوابت (const)، والأمثلة 6 و 7 و 8</div>
+            </div>
+
+            <article class="study-section" id="sec-05">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>STATION 05 • EXCEPTION HANDLING (TRY-CATCH)</span></div>
+                <span class="section-chrome-right">SOURCE: CHAPTER 2 — PDF PAGES 53–61</span>
+              </div>
+              <div class="section-inner">
+                <h3 class="section-headline-en">Preventing Crashes with try-catch &amp; Example 6 (Test Average)</h3>
+                <div class="section-headline-ar">كيف تمنع البرنامج من الدخول في Break Mode عند إدخال نص بدل رقم؟</div>
+
+                <div class="micro-unit">
+                  <div class="micro-unit-bar">
+                    <span class="micro-unit-title">5.1 Exception Object, try-catch &amp; Protected Fuel Economy</span>
+                    <span class="source-tag">Chapter 2 — PDF Pages 53–56</span>
+                  </div>
+                  <div class="concept-en">
+                    <span class="block-kicker">ORIGINAL CONCEPT</span>
+                    <ul class="verbatim-list">
+                      <li><strong>Exception:</strong> Unexpected runtime error causing the program to halt (Visual Studio enters <strong>break mode</strong>) — e.g., passing <code>"wxyz"</code> to <code>double.Parse()</code>.</li>
+                      <li><strong><code>try-catch</code>:</strong> Wraps risky statements inside <code>try { ... }</code>; if an exception occurs, jumps directly to <code>catch { ... }</code> or <code>catch (Exception ex) { MessageBox.Show(ex.Message); }</code>.</li>
+                    </ul>
+                  </div>
+                  <div class="micro-ar">
+                    <pre class="vs-code-raw" data-lang="C#" data-file="Fuel Economy with try-catch (PDF Page 56)">private void calculateButton_Click(object sender, EventArgs e)
+{
+    try
+    {
+        double miles;   // To hold miles driven
+        double gallons; // To hold gallons used
+        double mpg;     // To hold MPG
+        miles = double.Parse(milesTextBox.Text);
+        gallons = double.Parse(gallonsTextBox.Text);
+        mpg = miles / gallons;
+        mpgLabel.Text = mpg.ToString();
+    }
+    catch
+    {
+        // Display an error message
+        MessageBox.Show("Invalid data was entered");
+    }
+}</pre>
+                  </div>
+                </div>
+
+                <!-- Example 6 -->
+                <div class="example-card" id="ex2-06">
+                  <div class="example-head">
+                    <span class="example-head-title">Example 6 — Test Average with catch(Exception ex)</span>
+                    <span class="example-badge">CHAPTER 2 (PP. 57–61)</span>
+                  </div>
+                  <div class="example-body">
+                    <figure class="slide-fig">
+                      <img src="assets/lec2/p57_ex6_testavg.png" alt="Example 6 Test Average and Exception Message" loading="lazy" />
+                      <figcaption><span>حساب متوسط 3 درجات بدقة منزلة عشرية واحدة ("n1") وعرض ex.Message عند إدخال خطأ</span><span class="font-meta">PDF P.57</span></figcaption>
+                    </figure>
+                    <pre class="vs-code-raw" data-lang="C#" data-file="Example 6 — Test Average (PDF Pages 60–61)">private void calculateButton_Click(object sender, EventArgs e)
+{
+    try
+    {
+        double test1;   // To hold test score #1
+        double test2;   // To hold test score #2
+        double test3;   // To hold test score #3
+        double average; // To hold the average test score
+
+        // Get the three test scores.
+        test1 = double.Parse(test1TextBox.Text);
+        test2 = double.Parse(test2TextBox.Text);
+        test3 = double.Parse(test3TextBox.Text);
+
+        // Calculate the average test score.
+        average = (test1 + test2 + test3) / 3.0;
+
+        // Display the average test score, rounded to 1 decimal point.
+        averageLabel.Text = average.ToString("n1");
+    }
+    catch (Exception ex)
+    {
+        // Display the default error message.
+        MessageBox.Show(ex.Message);
+    }
+}
+
+private void clearButton_Click(object sender, EventArgs e)
+{
+    test1TextBox.Text = "";
+    test2TextBox.Text = "";
+    test3TextBox.Text = "";
+    averageLabel.Text = "";
+}
+
+private void exitButton_Click(object sender, EventArgs e)
+{
+    this.Close();
+}</pre>
+                    <p style="margin-bottom:0;"><strong>فهم الكود:</strong> هنا استخدمنا <code>catch (Exception ex)</code> لالتقاط كائن الخطأ وعرض رسالته التلقائية <code>ex.Message</code>، واستخدمنا <code>average.ToString("n1")</code> لتقريب المتوسط لرقم عشري واحد فقط.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="study-section" id="sec-06">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>STATION 06 • CLASS FIELDS &amp; CONSTANTS (EX. 7 &amp; 8)</span></div>
+                <span class="section-chrome-right">SOURCE: CHAPTER 2 (p.62–71) + SHEET 2</span>
+              </div>
+              <div class="section-inner">
+                <h3 class="section-headline-en">Declaring Fields, Access Modifiers &amp; Constant Fields</h3>
+                <div class="section-headline-ar">المتغيرات المشتركة داخل الكلاس (Fields) والثوابت (const) + مثال عدّاد الأوراق النقدية</div>
+
+                <div class="micro-unit">
+                  <div class="micro-unit-bar">
+                    <span class="micro-unit-title">6.1 Fields vs Local Variables, private &amp; const</span>
+                    <span class="source-tag">Chapter 2 — PDF Pages 62–67</span>
+                  </div>
+                  <div class="concept-en">
+                    <span class="block-kicker">ORIGINAL CONCEPT</span>
+                    <ul class="verbatim-list">
+                      <li><strong>Field:</strong> A variable declared inside a class (typically at the top, before any methods) — its scope is the <strong>entire class</strong> so ALL event handlers in the Form can share and modify it.</li>
+                      <li><strong><code>private</code> access modifier:</strong> Restricts access to methods inside the class (default if omitted in C#).</li>
+                      <li><strong>Constant Field:</strong> <code>private const decimal interestRate = 0.075m;</code> — cannot be changed by any statement (attempting to change it causes a compiler error).</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- Example 7 -->
+                <div class="example-card">
+                  <div class="example-head">
+                    <span class="example-head-title">Example 7 — Shared Field Across Buttons</span>
+                    <span class="example-badge">CHAPTER 2 (PP. 64–66)</span>
+                  </div>
+                  <div class="example-body">
+                    <figure class="slide-fig">
+                      <img src="assets/lec2/p64_ex7_fields.png" alt="Example 7 Field Application" loading="lazy" />
+                      <figcaption><span>تعديل حقل واحد مشترك (name) من أكثر من زر وعرض قيمته المحدثة من زر Show</span><span class="font-meta">PDF P.64</span></figcaption>
+                    </figure>
+                    <pre class="vs-code-raw" data-lang="C#" data-file="Example 7 — Form13.cs (PDF Page 66)">public partial class Form13 : Form
+{
+    // Declare a private field to hold a name.
+    private string name = "Egypt";
+
+    public Form13()
+    {
+        InitializeComponent();
+    }
+
+    private void showButton_Click(object sender, EventArgs e)
+    {
+        MessageBox.Show(name);
+    }
+
+    private void palestineButton_Click(object sender, EventArgs e)
+    {
+        name = "Palestine";
+    }
+
+    private void SpainButton_Click(object sender, EventArgs e)
+    {
+        name = "Spain";
+    }
+}</pre>
+                    <p style="margin-bottom:0;"><strong>لماذا وضعنا <code>name</code> فوق خارج الدوال؟</strong> لو كان متغير محلي داخل <code>palestineButton_Click</code> مكنش <code>showButton_Click</code> هيقدر يشوفه أبدًا؛ وضعه كـ <strong>Field</strong> خلّى التلات أزرار يشاركوا نفس المتغير.</p>
+                  </div>
+                </div>
+
+                <!-- Example 8: Banknotes Counter (Sheet 2) -->
+                <div class="example-card" id="ex2-08">
+                  <div class="example-head">
+                    <span class="example-head-title">Example 8 — Change Counter (Banknotes Accumulator)</span>
+                    <span class="example-badge">OFFICIAL EXAMPLE + SHEET 2</span>
+                  </div>
+                  <div class="example-body">
+                    <figure class="slide-fig">
+                      <img src="assets/lec2/p68_ex8_banknotes.png" alt="Example 8 Banknotes Change Counter" loading="lazy" />
+                      <figcaption><span>الضغط على كل ورقة نقدية (10, 20, 50, 100) يجمع قيمتها التراكمية على Field اسمه total</span><span class="font-meta">PDF P.68 &amp; SHEET 2</span></figcaption>
+                    </figure>
+                    <pre class="vs-code-raw" data-lang="C#" data-file="Example 8 — Form14.cs (PDF Page 71 &amp; Sheet 2)">public partial class Form14 : Form
+{
+    // Constant fields
+    const decimal TEN_POUNDS_VALUE = 10.0m;
+    const decimal TWENTY_POUNDS_VALUE = 20.0m;
+    const decimal FIFTY_POUNDS_VALUE = 50.0m;
+    const decimal HUNDRED_POUNDS_VALUE = 100.0m;
+
+    // Field variable to hold the total, initialized with 0.
+    private decimal total = 0m;
+
+    public Form14()
+    {
+        InitializeComponent();
+    }
+
+    private void tenPictureBox_Click(object sender, EventArgs e)
+    {
+        total += TEN_POUNDS_VALUE; // Add the value of 10 pounds to the total.
+        totalLabel.Text = total.ToString(); // Display the total.
+    }
+
+    private void twentyPictureBox_Click(object sender, EventArgs e)
+    {
+        total += TWENTY_POUNDS_VALUE; // Add the value of 20 pounds to the total.
+        totalLabel.Text = total.ToString(); // Display the total.
+    }
+
+    private void fiftyPictureBox_Click(object sender, EventArgs e)
+    {
+        total += FIFTY_POUNDS_VALUE; // Add the value of 50 pounds to the total.
+        totalLabel.Text = total.ToString(); // Display the total.
+    }
+
+    private void hundredPictureBox_Click(object sender, EventArgs e)
+    {
+        total += HUNDRED_POUNDS_VALUE; // Add the value of 100 pounds to the total.
+        totalLabel.Text = total.ToString(); // Display the total.
+    }
+
+    private void exitButton_Click(object sender, EventArgs e)
+    {
+        this.Close(); // Close the form.
+    }
+}</pre>
+                    <p style="margin-bottom:0;"><strong>فهم الكود:</strong> عرّفنا قيم الفئات الأربعة كثوابت (<code>const decimal</code>) وعرفنا <code>private decimal total = 0m;</code> كـ Field عشان يحتفظ بالمجموع التراكمي بين كل ضغطة والتانية باستخدام <code>+=</code>.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: MATH CLASS, TAB ORDER, FOCUS, ACCESS KEYS, COLORS, GROUPBOX & PANEL (SLIDES 72–88) -->
+      <section class="view-panel" id="panel-part4">
+        <div class="workspace with-sidebar">
+          <aside class="editorial-sidebar">
+            <div class="sidebar-header"><span>PART 04 • MATH &amp; UI</span><span class="sidebar-dots"><span></span><span></span></span></div>
+            <div class="sidebar-body">
+              <div class="scope-pill">Chapter 2 — PDF Pages 72–88</div>
+              <ul class="toc-list">
+                <li><a class="toc-link" href="#sec-07"><span class="toc-code"><span>07 • MATH</span><span>p.72</span></span><span class="toc-title">دوال كلاس Math التسعة</span></a></li>
+                <li><a class="toc-link" href="#sec-08"><span class="toc-code"><span>08 • UI</span><span>p.73–88</span></span><span class="toc-title">Focus و TabIndex و Colors و Containers</span></a></li>
+              </ul>
+              <div class="progress-box">
+                <div class="progress-label"><span>تطبيقك العملي</span><span class="practice-progress-text" dir="ltr">0%</span></div>
+                <div class="progress-track"><div class="progress-fill practice-progress-fill"></div></div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="reading-column">
+            <div class="chapter-banner">
+              <div class="chapter-banner-meta">PART 04 • CHAPTER 2 (SLIDES 72–88)</div>
+              <h2>Math Class, Focus, Access Keys, Colors &amp; Containers</h2>
+              <div class="banner-ar">دوال Math الرياضية، ترتيب الـ Tab و Focus()، اختصارات Alt (&amp;)، الألوان بالكود، والفرق بين GroupBox و Panel</div>
+            </div>
+
+            <article class="study-section" id="sec-07">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>STATION 07 • MATH CLASS METHODS</span></div>
+                <span class="section-chrome-right">SOURCE: CHAPTER 2 — PDF PAGE 72</span>
+              </div>
+              <div class="section-inner">
+                <h3 class="section-headline-en">Built-in Math Class Methods</h3>
+                <div class="section-headline-ar">جدول دوال Math الجاهزة في C#</div>
+                <div class="table-wrap">
+                  <table class="editorial-table ltr-table">
+                    <thead><tr><th>Method</th><th>Description (PDF p. 72)</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>Math.Abs(x)</code></td><td>Returns the absolute value of <code>x</code>.</td></tr>
+                      <tr><td><code>Math.Sqrt(x)</code></td><td>Returns the square root of <code>x</code> (returns <code>double</code>).</td></tr>
+                      <tr><td><code>Math.Floor(x)</code></td><td>Returns the greatest integer &le; <code>x</code> (<code>decimal</code> or <code>double</code>).</td></tr>
+                      <tr><td><code>Math.Ceiling(x)</code></td><td>Returns the least integer &ge; <code>x</code> (<code>decimal</code> or <code>double</code>).</td></tr>
+                      <tr><td><code>Math.Round(x)</code></td><td>Returns <code>x</code> rounded to the nearest integer (<code>double</code> or <code>decimal</code>).</td></tr>
+                      <tr><td><code>Math.Truncate(x)</code></td><td>Returns the integer part of <code>x</code> (drops fractional part).</td></tr>
+                      <tr><td><code>Math.Max(x, y)</code></td><td>Returns the greater of <code>x</code> and <code>y</code>.</td></tr>
+                      <tr><td><code>Math.Min(x, y)</code></td><td>Returns the lesser of <code>x</code> and <code>y</code>.</td></tr>
+                      <tr><td><code>Math.Pow(x, y)</code></td><td>Returns <code>x</code> raised to the power of <code>y</code> (<code>double</code>).</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </article>
+
+            <article class="study-section" id="sec-08">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>STATION 08 • TAB ORDER, FOCUS, ACCESS KEYS, COLORS &amp; CONTAINERS</span></div>
+                <span class="section-chrome-right">SOURCE: CHAPTER 2 — PDF PAGES 73–88</span>
+              </div>
+              <div class="section-inner">
+                <h3 class="section-headline-en">TabIndex, Focus(), Access Keys (&amp;), Colors, GroupBox &amp; Panel</h3>
+                <div class="section-headline-ar">تحسين تجربة المستخدم: ترتيب Tab، التركيز، اختصارات Alt، الألوان، والحاويات</div>
+
+                <div class="units-stack">
+                  <div class="micro-unit">
+                    <div class="micro-unit-bar">
+                      <span class="micro-unit-title">8.1 Tab Order, Focus() &amp; Keyboard Access Keys (&amp;)</span>
+                      <span class="source-tag">Chapter 2 — PDF Pages 73–79</span>
+                    </div>
+                    <div class="concept-en">
+                      <span class="block-kicker">ORIGINAL CONCEPT</span>
+                      <ul class="verbatim-list">
+                        <li><strong>Focus &amp; Tab Order:</strong> The control with focus receives keyboard input. <code>TabIndex</code> starts at <code>0</code> in creation order; customize visually via <code>View → Tab Order</code>.</li>
+                        <li><strong><code>Focus()</code> Method:</strong> Moves focus in code: <code>nameTextBox.Focus();</code> (ideal inside a Clear button!).</li>
+                        <li><strong>Access Keys (Alt + letter):</strong> Put <code>&amp;</code> before a letter in <code>Text</code> (e.g., <code>E&amp;xit</code> underlines <code>x</code> so <code>Alt+X</code> clicks it). To display a literal <code>&amp;</code>, use double ampersands: <code>Save &amp;&amp; Exit</code>.</li>
+                      </ul>
+                    </div>
+                    <div class="micro-ar">
+                      <pre class="vs-code-raw" data-lang="C#" data-file="Focus &amp; Colors in Code (PDF Pages 76 &amp; 82)">// Move focus back to TextBox after clearing
+nameTextBox.Text = "";
+nameTextBox.Focus();
+
+// BackColor &amp; ForeColor in Code (PDF Page 82)
+messageLabel.BackColor = Color.Black;
+messageLabel.ForeColor = Color.Yellow;</pre>
+                    </div>
+                  </div>
+
+                  <div class="micro-unit">
+                    <div class="micro-unit-bar">
+                      <span class="micro-unit-title">8.2 Colors, BackgroundImageLayout, GroupBox vs Panel</span>
+                      <span class="source-tag">Chapter 2 — PDF Pages 80–88</span>
+                    </div>
+                    <div class="concept-en">
+                      <span class="block-kicker">ORIGINAL CONCEPT</span>
+                      <ul class="verbatim-list">
+                        <li><strong>Colors:</strong> <code>BackColor</code> (background) and <code>ForeColor</code> (text color). Code values: <code>Color.Black</code>, <code>Blue</code>, <code>Cyan</code>, <code>Green</code>, <code>Magenta</code>, <code>Red</code>, <code>White</code>, <code>Yellow</code>.</li>
+                        <li><strong>Form <code>BackgroundImage</code> &amp; <code>BackgroundImageLayout</code>:</strong> <code>Tile</code> (default — repeats), <code>None</code> (upper-left, clipped), <code>Center</code>, <code>Stretch</code>, <code>Zoom</code> (preserves aspect ratio).</li>
+                        <li><strong>GroupBox vs Panel (Containers):</strong>
+                          <strong>GroupBox</strong> has a thin border, optional title via <code>Text</code> property, and its inner controls' <code>TabIndex</code> values are relative to the GroupBox's <code>TabIndex</code>.
+                          <strong>Panel</strong> has <strong>NO title / NO <code>Text</code> property</strong>, and its border is controlled by <code>BorderStyle</code> (<code>None</code> default, <code>FixedSingle</code>, <code>Fixed3D</code>).</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: HANDS-ON PRACTICE ARENA -->
+      <section class="view-panel" id="panel-practice">
+        <div class="workspace">
+          <div class="reading-column">
+            <div class="practice-arena-banner">
+              <div class="chapter-banner-meta">★ ESSENTIAL HANDS-ON LAB • LECTURE 02 + SHEET 2</div>
+              <h2 style="margin:6px 0 4px; font-family:var(--font-en); direction:ltr; text-align:left;">Visual Studio Hands-On Practice Arena</h2>
+              <div class="banner-ar" style="font-size:1.08rem; font-weight:700;">مهام تطبيقية عملية في Visual Studio — بدون أسئلة نظرية أو اختيارات!</div>
+            </div>
+
+            <div class="practice-card" style="margin-top:0;">
+              <div class="practice-head">
+                <span>🛠️ مهام التطبيق العملي لـ Chapter 2 + Sheet 2</span>
+                <span class="font-meta practice-progress-text">0%</span>
+              </div>
+              <div class="progress-track" style="margin-bottom:14px;"><div class="progress-fill practice-progress-fill"></div></div>
+              <ul class="practice-checklist">
+                <li><label><input type="checkbox" data-check-id="l2_1" /><span><strong>تطبيق Sheet 2 — Fuel Economy (Example 4):</strong> نفّذ حساب الـ MPG بـ <code>double.Parse</code> و <code>ToString()</code> ثم جرّب إدخال حروف <code>wxyz</code> وأضف <code>try-catch</code> لمنع الكراش.</span></label></li>
+                <li><label><input type="checkbox" data-check-id="l2_2" /><span><strong>تطبيق Sheet 2 — Sale Price Calculator (Example 5):</strong> استخدم <code>decimal.Parse</code> واعرض النتيجة بـ <code>ToString("c")</code> وجرّب كذلك <code>"n2"</code> و <code>"p"</code>.</span></label></li>
+                <li><label><input type="checkbox" data-check-id="l2_3" /><span><strong>تطبيق Sheet 2 — Banknotes Counter (Example 8):</strong> اعمل 4 ثوابت <code>const decimal</code> وحقل <code>private decimal total = 0m;</code> واختبر الجمع التراكمي <code>+=</code>.</span></label></li>
+                <li><label><input type="checkbox" data-check-id="l2_4" /><span><strong>تجربة Focus و Access Keys و Colors:</strong> أضف زر Clear يستدعي <code>Focus()</code>، وضع <code>E&amp;xit</code> على زر الخروج لتجربة <code>Alt+X</code>، وغيّر <code>BackColor</code> و <code>ForeColor</code> من الكود.</span></label></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="gazette-footer">
+        VISUAL PROGRAMMING MASTER STUDY EDITION • <strong>LECTURE 02 (CHAPTER 2 + SHEET 2)</strong> • ZERO OMISSION + REAL PDF FIGURES + HANDS-ON LAB
+      </footer>
+    </div>
+  </div>
+
+  <script src="shared/gazette-vp.js"></script>
+  <script>
+    window.renderWindingRoadmap("lec2-roadmap-svg", {
+      kicker: "LECTURE 02 • DR. SARA TARIK • CHAPTER 2 + SHEET 2",
+      practiceTitle: "التطبيق العملي",
+      practiceSub: "05 • HANDS-ON LAB ⚡",
+      stations: [
+        { ar: "TextBox والمتغيرات", meta: "01 • STRINGS & CAST (p.2–29)", sub: "TextBox والـ Scope • توافق الأنواع والـ Cast", tab: "part1", sec: "sec-01" },
+        { ar: "Parse و ToString", meta: "02 • NUMERIC & FORMAT (p.30–52)", sub: "التحويل الرقمي Ex. 4 • تنسيق (c, n, f, e, p) و Ex. 5", tab: "part2", sec: "sec-03", practical: true },
+        { ar: "try-catch و Fields", meta: "03 • ERRORS & CONST (p.53–71)", sub: "معالجة الأخطاء Ex. 6 • Fields و Constants و Ex. 7–8", tab: "part3", sec: "sec-05", practical: true },
+        { ar: "Math والـ UI المتقدم", meta: "04 • FOCUS & PANELS (p.72–88)", sub: "دوال Math التسعة • Focus و TabIndex والألوان و Panels", tab: "part4", sec: "sec-07" }
+      ]
+    });
+  </script>
+</body>
+</html>

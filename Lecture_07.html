@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lecture 07 — More About Processing Data (Priority 3) | Visual Programming Gazette</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anaheim:wght@400..800&family=Firjar:wght@100..800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Saira+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=bespoke-serif@400,500,700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="shared/gazette-vp.css" />
+</head>
+<body>
+  <div id="page-root" class="page-root" data-theme="light" data-lecture="lec7">
+
+    <div class="gazette-shell-top">
+      <div class="top-utility-bar">
+        <span>VISUAL PROGRAMMING • LECTURE 07 (CHAPTER 7 + SHEET 7) • ★ PRIORITY 3: STRINGS &amp; SPLIT</span>
+        <div class="lec-switcher" aria-label="التنقل بين المحاضرات">
+          <a class="lec-dot-link" href="index.html" title="الصفحة الرئيسية للكورس">⌂</a>
+          <a class="lec-dot-link" href="Lecture_01.html">L1</a>
+          <a class="lec-dot-link" href="Lecture_02.html">L2</a>
+          <a class="lec-dot-link" href="Lecture_03.html">L3</a>
+          <a class="lec-dot-link" href="Lecture_04.html">L4</a>
+          <a class="lec-dot-link" href="Lecture_05.html">L5</a>
+          <a class="lec-dot-link" href="Lecture_06.html">L6</a>
+          <a class="lec-dot-link active" href="Lecture_07.html">L7</a>
+          <a class="lec-dot-link" href="Lecture_08.html">L8</a>
+        </div>
+        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleTheme(event)">
+          <span id="theme-toggle-icon" data-role="theme-icon">🌙</span>
+          <span id="theme-toggle-label" data-role="theme-label">الوضع الليلي</span>
+        </button>
+      </div>
+    </div>
+
+    <header class="masthead" aria-label="Lecture 7 Hero">
+      <div class="masthead-bg" aria-hidden="true">
+        <img class="masthead-bg-img" src="assets/hero/lec7.png" alt="Lecture 7 — More About Processing Data" loading="eager" decoding="async" />
+      </div>
+      <div class="masthead-overlay">
+        <h1 class="masthead-title">More About Processing Data</h1>
+      </div>
+    </header>
+
+    <div class="gazette-shell">
+
+      <nav class="quick-links-wrap" aria-label="أقسام المحاضرة السابعة">
+        <div class="quick-links-label">
+          <span>LECTURE 07 NAVIGATION • خريطة وأقسام المحاضرة السابعة</span>
+          <span class="font-meta">6 GAZETTE EDITION SECTIONS</span>
+        </div>
+        <div class="quick-links-grid" id="lecture-nav">
+          <button type="button" class="nav-tab active" data-tab="roadmap">
+            <div><span class="tab-title">خريطة المحاضرة</span><span class="tab-sub">00 • ROADMAP ★</span></div>
+            <span class="tab-arrow">★</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="part1">
+            <div><span class="tab-title">char وفحص النصوص</span><span class="tab-sub">01 • CHAR, SEARCH &amp; SUBSTR</span></div>
+            <span class="tab-arrow">↗</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="part2">
+            <div><span class="tab-title">تعديل النصوص و Split ★</span><span class="tab-sub">02 • MODIFY, TOKENS &amp; CSV ★</span></div>
+            <span class="tab-arrow">★</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="part3">
+            <div><span class="tab-title">Structures + Lists ★</span><span class="tab-sub">03 • STRUCT &amp; PHONEBOOK ★</span></div>
+            <span class="tab-arrow">★</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="part4">
+            <div><span class="tab-title">ImageList و Timer</span><span class="tab-sub">04 • CARDS &amp; SLIDESHOW</span></div>
+            <span class="tab-arrow">↗</span>
+          </button>
+          <button type="button" class="nav-tab practice-tab" data-tab="practice">
+            <div><span class="tab-title">التطبيق العملي</span><span class="tab-sub">05 • SHEET 7 TASKS ★</span></div>
+            <span class="tab-arrow">⚡</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- TAB 0: WINDING ROADMAP -->
+      <section class="view-panel active" id="panel-roadmap">
+        <div class="board-roadmap-wrap">
+          <div class="board-chrome">
+            <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>LECTURE 07 ROADMAP • CLICK ANY STATION TO JUMP</span></div>
+            <span class="section-chrome-right">CHAPTER 7 (p.1–128) + SHEET 7 • ★ PRIORITY 3: STRINGS &amp; SPLIT</span>
+          </div>
+          <div class="board-canvas">
+            <div id="lec7-roadmap-svg" style="width:100%; display:flex; justify-content:center;"></div>
+            <div class="board-cta-bar">
+              <button type="button" class="btn-editorial primary" onclick="openLectureTab('part1', 'sec-01')">ابدأ الشرح من المحطة 01 ↗</button>
+              <button type="button" class="btn-editorial" onclick="openLectureTab('part2', 'sec-04')">اذهب مباشرةً لـ Split &amp; CSV (Priority 3) ★</button>
+              <button type="button" class="btn-editorial" onclick="openLectureTab('practice')">انتقل لتطبيقات Sheet 7 العملي ⚡</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 1: CHAR, CHARACTER TESTING & SUBSTRINGS (SLIDES 2–50) -->
+      <section class="view-panel" id="panel-part1">
+        <div class="workspace with-sidebar">
+          <aside class="editorial-sidebar">
+            <div class="sidebar-header"><span>PART 01 • CHAR &amp; SEARCH</span><span class="sidebar-dots"><span></span><span></span></span></div>
+            <div class="sidebar-body">
+              <div class="scope-pill">Chapter 7 — PDF Pages 2–50</div>
+              <ul class="toc-list">
+                <li><a class="toc-link" href="#sec-01"><span class="toc-code"><span>01 • CHAR</span><span>p.2–25</span></span><span class="toc-title">النوع char ودوال الفحص (IsDigit/IsLetter) + Ex. 1–2</span></a></li>
+                <li><a class="toc-link" href="#sec-02"><span class="toc-code"><span>02 • SUBSTR</span><span>p.26–50</span></span><span class="toc-title">Contains / StartsWith / IndexOf / Substring + Ex. 3–5</span></a></li>
+              </ul>
+              <div class="progress-box">
+                <div class="progress-label"><span>تطبيقك العملي</span><span class="practice-progress-text" dir="ltr">0%</span></div>
+                <div class="progress-track"><div class="progress-fill practice-progress-fill"></div></div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="reading-column">
+            <div class="chapter-banner">
+              <div class="chapter-banner-meta">★ PRIORITY 3: STRING PROCESSING • CHAPTER 7 (SLIDES 2–50)</div>
+              <h2><code>char</code> Testing &amp; Searching for Substrings</h2>
+              <div class="banner-ar">معالجة النصوص حرفًا بحرف، التحقق من كلمات المرور، والبحث عن الأجزاء النصية واستخراجها</div>
+            </div>
+
+            <!-- SEC 01 -->
+            <article class="study-section" id="sec-01">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>01 • CHAR TYPE, TESTING METHODS &amp; PASSWORD VALIDATION (EX. 1–2)</span></div>
+                <span class="section-chrome-right">CH.7 SLIDES 2–25</span>
+              </div>
+              <div class="section-inner">
+                <h2>نوع البيانات <code>char</code> وفحص الحروف</h2>
+                <ul class="clean-list">
+                  <li><code>char</code> يخزّن <strong>حرفًا واحدًا فقط</strong> داخل علامتي تنصيص مفردتين: <code>char letter = 'g';</code> (علامتا التنصيص المزدوجتان <code>"g"</code> للـ <code>string</code> وخطأ إسنادها لـ <code>char</code>!).</li>
+                  <li>التحويل: من <code>char</code> لـ <code>string</code> بـ <code>letter.ToString()</code>؛ ومن <code>string</code> من حرف واحد لـ <code>char</code> بـ <code>Convert.ToChar(str)</code> أو <code>char.Parse(str)</code>.</li>
+                  <li>الوصول لحروف النص: <code>name[0]</code> أو <code>foreach (char ch in name)</code> — <strong>للقراءة فقط (Read-Only)</strong>، فلا يمكنك كتابة <code>name[0] = 'B';</code>!</li>
+                </ul>
+
+                <div class="table-wrap">
+                  <table class="editorial-table">
+                    <thead><tr><th>الدالة (Static على <code>char</code>)</th><th>ماذا تفحص / تُرجع؟</th><th>صيغتها</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>char.IsDigit(ch)</code></td><td>هل الحرف رقم من <code>0</code> إلى <code>9</code>؟</td><td>تقبل <code>(ch)</code> أو <code>(str, index)</code></td></tr>
+                      <tr><td><code>char.IsLetter(ch)</code></td><td>هل الحرف أبجدي؟</td><td>تقبل <code>(ch)</code> أو <code>(str, index)</code></td></tr>
+                      <tr><td><code>char.IsLetterOrDigit(ch)</code></td><td>هل الحرف أبجدي أو رقم؟</td><td>تقبل <code>(ch)</code> أو <code>(str, index)</code></td></tr>
+                      <tr><td><code>char.IsLower(ch)</code> / <code>IsUpper(ch)</code></td><td>هل الحرف صغير / كبير؟</td><td>تقبل <code>(ch)</code> أو <code>(str, index)</code></td></tr>
+                      <tr><td><code>char.IsPunctuation(ch)</code></td><td>هل علامة ترقيم (<code>! , . ?</code>)؟</td><td>تقبل <code>(ch)</code> أو <code>(str, index)</code></td></tr>
+                      <tr><td><code>char.IsWhiteSpace(ch)</code></td><td>هل مسافة أو Tab أو سطر جديد؟</td><td>تقبل <code>(ch)</code> أو <code>(str, index)</code></td></tr>
+                      <tr><td><code>char.ToLower(ch)</code> / <code>char.ToUpper(ch)</code></td><td>تحويل الحرف لحالة صغيرة / كبيرة (p.24–25)</td><td>تُرجع <code>char</code> جديدًا</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <h3>Example 1 — عدّ الحروف والأرقام وعلامات الترقيم (p.17–19)</h3>
+                <figure class="slide-fig">
+                  <img src="assets/lec7/p19_ex1_char_count.png" alt="Example 1 Character Count Output" loading="lazy" />
+                  <figcaption><span>ناتج Example 1 بعد تحليل النص وعدّ الحروف والأرقام وعلامات الترقيم</span><span class="font-meta">CH.7 P.19</span></figcaption>
+                </figure>
+                <div class="lab-box">
+                  <div class="lab-head"><span>EXAMPLE 1 • ANALYZE INPUT STRING</span><span class="source-tag">CH.7 P.18</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="CharAnalyzer_Ex1.cs">private void checkButton_Click(object sender, EventArgs e)
+{
+    string input = stringTextBox.Text;
+    if (string.IsNullOrWhiteSpace(input))
+    {
+        outputLabel.Text = "Please enter some text.";
+        return;
+    }
+
+    int letters = 0, digits = 0, punctuation = 0;
+
+    foreach (char ch in input)
+    {
+        if (char.IsLetter(ch)) letters++;
+        else if (char.IsDigit(ch)) digits++;
+        else if (char.IsPunctuation(ch)) punctuation++;
+    }
+
+    outputLabel.Text = $"Letters: {letters}, Digits: {digits}, Punctuation: {punctuation}";
+}</pre>
+                  <p style="margin:0;"><strong>شرح الكود:</strong> فحصنا أولاً إن النص ليس فارغًا بـ <code>string.IsNullOrWhiteSpace</code>، ثم مررنا على كل <code>char</code> بـ <code>foreach</code> وزوّدنا العداد المناسب.</p>
+                </div>
+
+                <h3>Example 2 — التحقق من قوة كلمة المرور Password Validation (p.20–23)</h3>
+                <figure class="slide-fig">
+                  <img src="assets/lec7/p20_ex2_password.png" alt="Password Validation UI" loading="lazy" />
+                  <figcaption><span>واجهة Example 2: فحص الطول (8+)، حرف كبير، حرف صغير، ورقم واحد على الأقل</span><span class="font-meta">CH.7 P.20</span></figcaption>
+                </figure>
+                <div class="lab-box">
+                  <div class="lab-head"><span>EXAMPLE 2 • NUMBERUPPERCASE / NUMBERLOWERCASE / NUMBERDIGITS</span><span class="source-tag">CH.7 P.21–23</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="PasswordValidation_Ex2.cs">private int NumberUpperCase(string str)
+{
+    int upperCase = 0;
+    foreach (char ch in str)
+        if (char.IsUpper(ch)) upperCase++;
+    return upperCase;
+}
+
+private int NumberLowerCase(string str)
+{
+    int lowerCase = 0;
+    foreach (char ch in str)
+        if (char.IsLower(ch)) lowerCase++;
+    return lowerCase;
+}
+
+private int NumberDigits(string str)
+{
+    int digits = 0;
+    foreach (char ch in str)
+        if (char.IsDigit(ch)) digits++;
+    return digits;
+}
+
+private void checkPasswordButton_Click(object sender, EventArgs e)
+{
+    const int MIN_LENGTH = 8;
+    string password = passwordTextBox.Text;
+
+    if (password.Length &gt;= MIN_LENGTH &amp;&amp;
+        NumberUpperCase(password) &gt;= 1 &amp;&amp;
+        NumberLowerCase(password) &gt;= 1 &amp;&amp;
+        NumberDigits(password) &gt;= 1)
+    {
+        MessageBox.Show("The password is valid.");
+    }
+    else
+    {
+        MessageBox.Show("The password does not meet the requirements.");
+    }
+}</pre>
+                  <p style="margin:0;"><strong>شرح الكود:</strong> تقسيم نظيف إلى 3 دوال مساعدة كل واحدة تعدّ فئة معينة، ثم دمج الشروط الأربعة بـ <code>&amp;&amp;</code> داخل حدث الزر.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- SEC 02 -->
+            <article class="study-section" id="sec-02">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>02 • SUBSTRING SEARCHING (CONTAINS / INDEXOF / SUBSTRING) — EX. 3–5</span></div>
+                <span class="section-chrome-right">CH.7 SLIDES 26–50</span>
+              </div>
+              <div class="section-inner">
+                <h2>دوال البحث واستخراج الأجزاء النصية (Substrings)</h2>
+                <div class="table-wrap">
+                  <table class="editorial-table">
+                    <thead><tr><th>الدالة</th><th>النوع المُرجع</th><th>الوظيفة ومثال سريع</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>Contains(sub)</code> / <code>Contains(ch)</code></td><td><code>bool</code></td><td>هل النص يحتوي على <code>sub</code>؟ مثلاً <code>"chocolate ice cream".Contains("ice")</code> ← <code>true</code>.</td></tr>
+                      <tr><td><code>StartsWith(sub)</code> / <code>EndsWith(sub)</code></td><td><code>bool</code></td><td>هل يبدأ أو ينتهي بـ <code>sub</code>؟ (حساسة لحالة الأحرف Case-Sensitive).</td></tr>
+                      <tr><td><code>IndexOf(sub)</code> / <code>IndexOf(sub, start)</code></td><td><code>int</code></td><td>موضع <strong>أول</strong> ظهور (أو <code>-1</code> لو غير موجود). تقبل <code>(sub, start, count)</code>.</td></tr>
+                      <tr><td><code>LastIndexOf(sub)</code></td><td><code>int</code></td><td>موضع <strong>آخر</strong> ظهور من اليمين لليسار (أو <code>-1</code>).</td></tr>
+                      <tr><td><code>Substring(start)</code></td><td><code>string</code></td><td>يستخرج من <code>start</code> حتى نهاية النص: <code>"cocoa beans".Substring(6)</code> ← <code>"beans"</code>.</td></tr>
+                      <tr><td><code>Substring(start, count)</code></td><td><code>string</code></td><td>يستخرج <code>count</code> حرفًا بدءًا من <code>start</code>: <code>"cocoa beans".Substring(0, 5)</code> ← <code>"cocoa"</code>.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <h3>Examples 3, 4 &amp; 5 — تطبيقات <code>Contains/StartsWith/EndsWith</code> و <code>Substring</code> (p.29–50)</h3>
+                <div class="slide-fig-grid cols-2">
+                  <figure class="slide-fig">
+                    <img src="assets/lec7/p30_ex3_substrings.png" alt="Example 3 Contains StartsWith EndsWith UI" loading="lazy" />
+                    <figcaption><span>Ex. 3: فحص Contains و StartsWith و EndsWith</span><span class="font-meta">CH.7 P.30</span></figcaption>
+                  </figure>
+                  <figure class="slide-fig">
+                    <img src="assets/lec7/p49_ex5_substring.png" alt="Example 5 Substring Extractor UI" loading="lazy" />
+                    <figcaption><span>Ex. 5: استخراج جزء نصي بـ Substring(start, length)</span><span class="font-meta">CH.7 P.49</span></figcaption>
+                  </figure>
+                </div>
+                <div class="lab-box">
+                  <div class="lab-head"><span>EXAMPLES 3, 4 &amp; 5 • SEARCH &amp; SUBSTRING EXTRACTION</span><span class="source-tag">CH.7 P.31, P.33, P.50</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="Substrings_Ex3_4_5.cs">// Example 3: Contains / StartsWith / EndsWith (p.31)
+string sentence = textBoxSentence.Text;
+string word = textBoxWord.Text;
+string result = "";
+result += sentence.Contains(word)   ? $"Sentence contains '{word}'.\n"    : $"Sentence does not contain '{word}'.\n";
+result += sentence.StartsWith(word) ? $"Sentence starts with '{word}'.\n" : $"Sentence does not start with '{word}'.\n";
+result += sentence.EndsWith(word)   ? $"Sentence ends with '{word}'."     : $"Sentence does not end with '{word}'.";
+labelResult.Text = result;
+
+// Example 4: Password contains '@', starts with Upper, ends with Digit (p.33)
+// Set textBoxPassword.UseSystemPasswordChar = true; to mask as ****
+if (password.Contains("@")) { /* ok */ }
+if (password.StartsWith(password[0].ToString().ToUpper())) { /* ok */ }
+if (char.IsDigit(password[password.Length - 1])) { /* ok */ }
+
+// Example 5: Safe Substring(start, length) (p.50)
+int start = int.Parse(textBoxStart.Text);
+int length = int.Parse(textBoxLength.Text);
+if (start &lt; 0 || length &lt; 0 || start + length &gt; password.Length)
+{
+    labelResult.Text = "Invalid range for substring.";
+    return;
+}
+string part = password.Substring(start, length);
+labelResult.Text = $"Extracted Substring: {part}";</pre>
+                  <p style="margin:0;"><strong>نقطة أمان مهمة في Example 5:</strong> شرط <code>start &lt; 0 || length &lt; 0 || start + length &gt; password.Length</code> ضروري قبل استدعاء <code>Substring</code> عشان مايطلعش <code>ArgumentOutOfRangeException</code>!</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: MODIFYING STRINGS, TOKENIZING & CSV READER — PRIORITY 3!! (SLIDES 51–85) -->
+      <section class="view-panel" id="panel-part2">
+        <div class="workspace with-sidebar">
+          <aside class="editorial-sidebar">
+            <div class="sidebar-header"><span>PART 02 • SPLIT &amp; CSV ★</span><span class="sidebar-dots"><span></span><span></span></span></div>
+            <div class="sidebar-body">
+              <div class="scope-pill">★ Priority 3 — Ch.7 Pages 51–85</div>
+              <ul class="toc-list">
+                <li><a class="toc-link" href="#sec-03"><span class="toc-code"><span>03 • MODIFY</span><span>p.51–69</span></span><span class="toc-title">Insert / Remove / Trim / ToLower + Ex. 6, 7, 8 (Telephone)</span></a></li>
+                <li><a class="toc-link" href="#sec-04"><span class="toc-code"><span>04 • SPLIT ★</span><span>p.70–85</span></span><span class="toc-title">Tokenizing و Split() و Trim + Ex. 9 (CSV Reader ★)</span></a></li>
+              </ul>
+              <div class="progress-box">
+                <div class="progress-label"><span>تطبيقك العملي</span><span class="practice-progress-text" dir="ltr">0%</span></div>
+                <div class="progress-track"><div class="progress-fill practice-progress-fill"></div></div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="reading-column">
+            <div class="chapter-banner">
+              <div class="chapter-banner-meta">★ PRIORITY 3 FOR PRACTICAL QUIZ • CHAPTER 7 (SLIDES 51–85)</div>
+              <h2>Modifying Strings, Tokenizing (<code>Split</code>) &amp; CSV Files</h2>
+              <div class="banner-ar">أهم تقنية لمعالجة البيانات المفصولة بفواصل: Insert/Remove/Trim وتقطيع النصوص بـ Split وقراءة ملفات CSV</div>
+            </div>
+
+            <!-- SEC 03 -->
+            <article class="study-section" id="sec-03">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>03 • MODIFYING STRINGS &amp; TELEPHONE FORMAT / UNFORMAT (EX. 6–8)</span></div>
+                <span class="section-chrome-right">CH.7 SLIDES 51–69</span>
+              </div>
+              <div class="section-inner">
+                <h2>دوال تعديل النصوص (كلها تُرجع نسخة جديدة!)</h2>
+                <div class="callout-box warning">
+                  <div class="callout-label">⚠️ النصوص في C# غير قابلة للتعديل (Immutable)</div>
+                  <p style="margin:0;">دوال <code>Insert</code> و <code>Remove</code> و <code>Trim</code> و <code>ToLower</code> و <code>ToUpper</code> <strong>لا تعدّل</strong> النص الأصلي؛ بل تُرجع <strong>نسخة جديدة معدّلة</strong> — لازم تستقبلها في متغير: <code>str = str.Trim();</code>!</p>
+                </div>
+                <div class="table-wrap">
+                  <table class="editorial-table">
+                    <thead><tr><th>الدالة</th><th>مثال وناتجه</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>Insert(start, strItem)</code></td><td><code>"New City".Insert(4, "York ")</code> ← <code>"New York City"</code></td></tr>
+                      <tr><td><code>Remove(start)</code></td><td><code>"blueberry".Remove(4)</code> ← <code>"blue"</code> (يحذف من 4 للنهاية)</td></tr>
+                      <tr><td><code>Remove(start, count)</code></td><td><code>"jelly filled doughnuts".Remove(6, 7)</code> ← <code>"jelly doughnuts"</code></td></tr>
+                      <tr><td><code>ToLower()</code> / <code>ToUpper()</code></td><td>تحويل كل الحروف لصغيرة أو كبيرة (Ex. 6 p.59–61)</td></tr>
+                      <tr><td><code>Trim()</code> / <code>TrimStart()</code> / <code>TrimEnd()</code></td><td>حذف المسافات الزائدة من الطرفين / البداية فقط / النهاية فقط</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <h3>Example 7 (Telephone Format) &amp; Example 8 (Telephone Unformat) (p.62–69)</h3>
+                <div class="slide-fig-grid cols-2">
+                  <figure class="slide-fig">
+                    <img src="assets/lec7/p63_ex7_tel_format.png" alt="Telephone Format UI" loading="lazy" />
+                    <figcaption><span>Ex. 7: تحويل 9195551212 إلى (919)555-1212 بـ Insert</span><span class="font-meta">CH.7 P.63</span></figcaption>
+                  </figure>
+                  <figure class="slide-fig">
+                    <img src="assets/lec7/p66_ex8_tel_unformat.png" alt="Telephone Unformat UI" loading="lazy" />
+                    <figcaption><span>Ex. 8: إزالة الأقواس والشرطة بـ Remove</span><span class="font-meta">CH.7 P.66</span></figcaption>
+                  </figure>
+                </div>
+                <div class="lab-box">
+                  <div class="lab-head"><span>EXAMPLES 7 &amp; 8 • INSERT &amp; REMOVE WITH REF STRING</span><span class="source-tag">CH.7 P.64–69</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="TelephoneFormatUnformat_Ex7_8.cs">// Example 7: Validate 10 digits, then Format via Insert
+private bool IsValidNumber(string str)
+{
+    const int VALID_LENGTH = 10;
+    bool valid = true;
+    if (str.Length == VALID_LENGTH)
+    {
+        foreach (char ch in str)
+            if (!char.IsDigit(ch)) valid = false;
+    }
+    else valid = false;
+    return valid;
+}
+
+private void TelephoneFormat(ref string str)
+{
+    str = str.Insert(0, "("); // "(9195551212"
+    str = str.Insert(4, ")"); // "(919)5551212"
+    str = str.Insert(8, "-"); // "(919)555-1212"
+}
+
+// Example 8: Validate (XXX)XXX-XXXX (13 chars), then Unformat via Remove
+private bool IsValidFormat(string str)
+{
+    const int VALID_LENGTH = 13;
+    return (str.Length == VALID_LENGTH &amp;&amp;
+            str[0] == '(' &amp;&amp; str[4] == ')' &amp;&amp; str[8] == '-');
+}
+
+private void Unformat(ref string str)
+{
+    str = str.Remove(0, 1); // delete '(' -&gt; ')' shifts from index 4 to 3!
+    str = str.Remove(3, 1); // delete ')' -&gt; '-' shifts from index 8 to 6!
+    str = str.Remove(6, 1); // delete '-' -&gt; "9195551212"
+}</pre>
+                  <p style="margin:0;"><strong>فكرة عبقرية في <code>Unformat</code>:</strong> لاحظ إننا لما حذفنا <code>(</code> في موقع 0، باقي الحروف اتزحزحت شمال بمقدار 1، فعشان كده حذفنا <code>)</code> من موقع <code>3</code> (بدل 4) ثم <code>-</code> من موقع <code>6</code> (بدل 8)! وملحوظة: الشريحة p.67 كتبت في التعليق مسافة <code>(XXX) XXX-XXXX</code> بينما الكود الفعلي <code>VALID_LENGTH = 13</code> يفحص <code>(XXX)XXX-XXXX</code> بدون مسافة (مطابق لناتج Ex. 7).</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- SEC 04 -->
+            <article class="study-section" id="sec-04">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>04 • TOKENIZING STRINGS (SPLIT) &amp; EXAMPLE 9 (CSV READER ★)</span></div>
+                <span class="section-chrome-right">CH.7 SLIDES 70–85</span>
+              </div>
+              <div class="section-inner">
+                <h2>تقطيع النصوص (Tokenizing) بدالة <code>Split()</code> ★</h2>
+                <ul class="clean-list">
+                  <li><strong>Tokens:</strong> الأجزاء/الكلمات المفصولة داخل النص (مثلاً <code>17</code>، <code>92</code>، <code>81</code>).</li>
+                  <li><strong>Delimiter:</strong> الفاصل بين الـ Tokens (مثل مسافة، <code>,</code>، <code>;</code>، <code>-</code>، أو أكثر من فاصل مثل <code>'@'</code> و <code>'.'</code>).</li>
+                  <li><strong><code>Split()</code> ترجع دائمًا <code>string[]</code></strong> تحتوي كل الـ Tokens.</li>
+                  <li><strong>قاعدة ذهبية (p.77–79):</strong> لو بتستخدم فاصل غير المسافة (زي <code>,</code> أو <code>;</code>)، اعمل <code>str = str.Trim();</code> <strong>قبل</strong> <code>Split()</code> عشان المسافات في أول وآخر النص ما تلزقش في أول وآخر Token!</li>
+                </ul>
+                <pre class="vs-code-raw" data-lang="C#" data-file="SplitPatterns.cs">// 1) Split by whitespace using null (p.73)
+string str1 = "one two three four";
+string[] tokens1 = str1.Split(null); // "one", "two", "three", "four"
+
+// 2) Split by a single delimiter using char[] (p.74)
+string str2 = "one;two;three;four";
+char[] delim2 = { ';' };
+string[] tokens2 = str2.Split(delim2);
+
+// 3) Split by MULTIPLE delimiters (p.76)
+string email = "joe@gaddisbooks.com";
+char[] delim3 = { '@', '.' };
+string[] parts = email.Split(delim3); // "joe", "gaddisbooks", "com"
+
+// 4) ALWAYS Trim() before Split() when delimiter is not whitespace (p.79)
+string messy = "   one;two;three   ";
+messy = messy.Trim();
+string[] cleanTokens = messy.Split(new char[] { ';' });</pre>
+
+                <h3>Example 9 — قارئ ملفات CSV لحساب متوسط كل طالب (p.80–85 ★)</h3>
+                <figure class="slide-fig">
+                  <img src="assets/lec7/p81_ex9_csv_reader.png" alt="CSV Reader Application UI" loading="lazy" />
+                  <figcaption><span>واجهة Example 9: قراءة Grades.csv وتقطيع كل سطر بـ Split(',') وحساب المتوسط</span><span class="font-meta">CH.7 P.81</span></figcaption>
+                </figure>
+                <div class="lab-box">
+                  <div class="lab-head"><span>EXAMPLE 9 • FILE + SPLIT(',') + PARSE + AVERAGE (QUIZ GOLD ★)</span><span class="source-tag">CH.7 P.84–85</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="CSVReader_Ex9.cs">private void getScoresButton_Click(object sender, EventArgs e)
+{
+    try
+    {
+        StreamReader inputFile;
+        string line;
+        int count = 0;      // Student counter
+        int total;          // Accumulator (reset per student!)
+        double average;
+
+        char[] delim = { ',' };
+        inputFile = File.OpenText("Grades.csv");
+
+        while (!inputFile.EndOfStream)
+        {
+            count++;
+            line = inputFile.ReadLine();
+
+            // Get the test scores as tokens.
+            string[] tokens = line.Split(delim);
+
+            // Reset accumulator for this student!
+            total = 0;
+            foreach (string str in tokens)
+            {
+                total += int.Parse(str);
+            }
+
+            average = (double)total / tokens.Length;
+            averagesListBox.Items.Add("The average for student " +
+                count + " is " + average.ToString("n1"));
+        }
+
+        inputFile.Close();
+    }
+    catch (Exception ex)
+    {
+        MessageBox.Show(ex.Message);
+    }
+}</pre>
+                  <p style="margin:0;"><strong>خط السير الذهبي (File → Line → Split → Parse):</strong> كل سطر في <code>Grades.csv</code> (مثل <code>87,79,91,82,94</code>) يمثل طالبًا واحدًا. لاحظ إننا بنصفر <code>total = 0;</code> <strong>داخل</strong> حلقة الـ <code>while</code> مع كل طالب جديد، ونقسم على <code>tokens.Length</code>، ونستخدم <code>(double)total</code>.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: STRUCTURES + LIST<STRUCT> + PHONEBOOK (SLIDES 86–114) -->
+      <section class="view-panel" id="panel-part3">
+        <div class="workspace with-sidebar">
+          <aside class="editorial-sidebar">
+            <div class="sidebar-header"><span>PART 03 • STRUCT + LIST ★</span><span class="sidebar-dots"><span></span><span></span></span></div>
+            <div class="sidebar-body">
+              <div class="scope-pill">★ All 3 Priorities — Ch.7 Pages 86–114</div>
+              <ul class="toc-list">
+                <li><a class="toc-link" href="#sec-05"><span class="toc-code"><span>05 • STRUCT</span><span>p.86–109</span></span><span class="toc-title">Structures + List&lt;Automobile&gt; + Ex. 10 (Car List)</span></a></li>
+                <li><a class="toc-link" href="#sec-06"><span class="toc-code"><span>06 • PHONE ★</span><span>p.110–114</span></span><span class="toc-title">Ex. 11 (Phonebook: File + Split + struct + List&lt;T&gt;) ★</span></a></li>
+              </ul>
+              <div class="progress-box">
+                <div class="progress-label"><span>تطبيقك العملي</span><span class="practice-progress-text" dir="ltr">0%</span></div>
+                <div class="progress-track"><div class="progress-fill practice-progress-fill"></div></div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="reading-column">
+            <div class="chapter-banner">
+              <div class="chapter-banner-meta">★ COMBINES PRIORITIES 1 + 2 + 3 • CHAPTER 7 (SLIDES 86–114)</div>
+              <h2>Structures (<code>struct</code>) &amp; <code>List&lt;Struct&gt;</code></h2>
+              <div class="banner-ar">تجميع بيانات مترابطة من أنواع مختلفة في Struct واحد وتخزينها في List وملفات نصية</div>
+            </div>
+
+            <!-- SEC 05 -->
+            <article class="study-section" id="sec-05">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>05 • STRUCTURES FUNDAMENTALS &amp; EXAMPLE 10 (CAR LIST)</span></div>
+                <span class="section-chrome-right">CH.7 SLIDES 86–109 + SHEET 7_3</span>
+              </div>
+              <div class="section-inner">
+                <h2>مفهوم الـ <code>struct</code> وقواعده الأساسية</h2>
+                <ul class="clean-list">
+                  <li><strong>Structure:</strong> نوع بيانات مخصص يجمع عدة متغيرات مترابطة (Fields) حتى لو كانت من <strong>أنواع مختلفة</strong> (مثل <code>string make</code> + <code>int year</code> + <code>double mileage</code>).</li>
+                  <li><strong>مكان التعريف:</strong> نكتب تعريف الـ <code>struct</code> داخل الـ <code>namespace</code> ولكن <strong>خارج</strong> كلاس <code>Form1</code>، وتكون الحقول <code>public</code>.</li>
+                  <li><strong>الإنشاء بـ <code>new</code>:</strong> الـ <code>struct</code> نوع قيمة (Value Type)، ويُفضل إنشاؤه بـ <code>Automobile car = new Automobile();</code> لأنه يصفر الحقول افتراضيًا.</li>
+                  <li><strong>النسخ والمقارنة:</strong> <code>car2 = car1;</code> ينسخ كل الحقول، لكن <code>if (sportsCar == raceCar)</code> <strong>خطأ Compiler Error!</strong> يجب مقارنة كل حقل على حدة (<code>sportsCar.make == raceCar.make &amp;&amp; ...</code>).</li>
+                  <li><strong>تمرير <code>struct</code> لدالة للتعديل:</strong> لأنه Value Type، لو عايز دالة تعدّل حقوله (مثل <code>GetData</code> في Ex. 10) لازم تمرّره بـ <code>ref</code>!</li>
+                </ul>
+
+                <h3>Example 10 — تطبيق <code>Car List</code> (<code>struct Automobile</code> + <code>List&lt;Automobile&gt;</code> — p.104–109 &amp; Sheet 7_3)</h3>
+                <figure class="slide-fig">
+                  <img src="assets/lec7/p105_ex10_car_list.png" alt="Car List Application UI" loading="lazy" />
+                  <figcaption><span>واجهة Example 10: إضافة كائنات Automobile إلى List&lt;Automobile&gt; وعرضها</span><span class="font-meta">CH.7 P.105</span></figcaption>
+                </figure>
+                <div class="lab-box">
+                  <div class="lab-head"><span>EXAMPLE 10 • STRUCT AUTOMOBILE + LIST&lt;AUTOMOBILE&gt; + REF</span><span class="source-tag">CH.7 P.106–109 + SHEET 7_3</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="CarList_Ex10.cs">namespace Car_List
+{
+    struct Automobile
+    {
+        public string make;
+        public int year;
+        public double mileage;
+    }
+
+    public partial class Form1 : Form
+    {
+        // Create a List as a class-level field.
+        private List&lt;Automobile&gt; carList = new List&lt;Automobile&gt;();
+
+        private void GetData(ref Automobile auto)
+        {
+            try
+            {
+                auto.make = makeTextBox.Text;
+                auto.year = int.Parse(yearTextBox.Text);
+                auto.mileage = double.Parse(mileageTextBox.Text);
+            }
+            catch (Exception ex) { MessageBox.Show(ex.Message); }
+        }
+
+        private void addButton_Click(object sender, EventArgs e)
+        {
+            Automobile car = new Automobile();
+            GetData(ref car);
+            carList.Add(car);
+
+            makeTextBox.Clear();
+            yearTextBox.Clear();
+            mileageTextBox.Clear();
+            makeTextBox.Focus();
+        }
+
+        private void displayButton_Click(object sender, EventArgs e)
+        {
+            string output;
+            carListBox.Items.Clear();
+
+            foreach (Automobile aCar in carList)
+            {
+                output = aCar.year + " " + aCar.make +
+                    " with " + aCar.mileage + " miles.";
+                carListBox.Items.Add(output);
+            }
+        }
+    }
+}</pre>
+                  <p style="margin:0;"><strong>شرح الكود:</strong> عرّفنا <code>carList</code> على مستوى الكلاس (Field) عشان تفضل محتفظة بالسيارات مع كل ضغطة على زر Add، واستخدمنا <code>ref Automobile auto</code> في <code>GetData</code> عشان التعديلات ترجع لكائن <code>car</code> الأصلي قبل إضافته بـ <code>carList.Add(car)</code>.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- SEC 06 -->
+            <article class="study-section" id="sec-06">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>06 • EXAMPLE 11 — PHONEBOOK (THE ULTIMATE QUIZ MASTERPIECE ★)</span></div>
+                <span class="section-chrome-right">CH.7 SLIDES 110–114 + SHEET 7</span>
+              </div>
+              <div class="section-inner">
+                <h2>Example 11 — تطبيق <code>Phonebook</code> (يجمع أولويات الامتحان الثلاثة معًا! ★)</h2>
+                <p>ده أهم مثال تطبيقي في الكورس كله للـ Practical Quiz لأنه يربط: <strong>(1) <code>List&lt;PhoneBookEntry&gt;</code></strong> + <strong>(2) قراءة ملف <code>PhoneList.txt</code></strong> + <strong>(3) تقطيع السطر بـ <code>Split(',')</code></strong> + <strong><code>Form1_Load</code></strong> + <strong><code>SelectedIndexChanged</code></strong>!</p>
+                <div class="slide-fig-grid cols-2">
+                  <figure class="slide-fig">
+                    <img src="assets/lec7/p110_ex11_phonebook.png" alt="Phonebook Application UI" loading="lazy" />
+                    <figcaption><span>واجهة Example 11: اختيار اسم من ListBox يعرض رقمه فورًا</span><span class="font-meta">CH.7 P.110</span></figcaption>
+                  </figure>
+                  <figure class="slide-fig">
+                    <img src="assets/lec7/p111_phonelist_txt.png" alt="PhoneList.txt File Format" loading="lazy" />
+                    <figcaption><span>محتوى ملف PhoneList.txt (كل سطر: Name,Phone)</span><span class="font-meta">CH.7 P.111</span></figcaption>
+                  </figure>
+                </div>
+                <div class="lab-box">
+                  <div class="lab-head"><span>EXAMPLE 11 • FILE → SPLIT → STRUCT → LIST → LISTBOX</span><span class="source-tag">CH.7 P.112–114 + SHEET 7</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="Phonebook_Ex11.cs">using System.IO;
+
+namespace Phonebook
+{
+    struct PhoneBookEntry
+    {
+        public string name;
+        public string phone;
+    }
+
+    public partial class Form1 : Form
+    {
+        private List&lt;PhoneBookEntry&gt; phoneList = new List&lt;PhoneBookEntry&gt;();
+
+        private void ReadFile()
+        {
+            try
+            {
+                StreamReader inputFile;
+                string line;
+                PhoneBookEntry entry = new PhoneBookEntry();
+                char[] delim = { ',' };
+
+                inputFile = File.OpenText("PhoneList.txt");
+                while (!inputFile.EndOfStream)
+                {
+                    line = inputFile.ReadLine();
+                    string[] tokens = line.Split(delim);
+
+                    entry.name = tokens[0];
+                    entry.phone = tokens[1];
+                    phoneList.Add(entry);
+                }
+                inputFile.Close(); // أفضل ممارسة (غير مكتوب في شريحة p.113 لكن مهم جدًا)
+            }
+            catch (Exception ex) { MessageBox.Show(ex.Message); }
+        }
+
+        private void DisplayNames()
+        {
+            foreach (PhoneBookEntry entry in phoneList)
+                nameListBox.Items.Add(entry.name);
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            ReadFile();
+            DisplayNames();
+        }
+
+        private void nameListBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            int index = nameListBox.SelectedIndex;
+            phoneLabel.Text = phoneList[index].phone;
+        }
+    }
+}</pre>
+                  <p style="margin:0;"><strong>شرح الفكرة الذكية في آخر دالة:</strong> لأننا أضفنا الأسماء في <code>nameListBox</code> <strong>بنفس الترتيب</strong> الموجود في <code>phoneList</code>، فالمؤشر <code>index = nameListBox.SelectedIndex</code> يطابق نفس الشخص في <code>phoneList[index].phone</code> مباشرة بدون بحث!</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: IMAGELIST & TIMER CONTROLS (SLIDES 115–128) -->
+      <section class="view-panel" id="panel-part4">
+        <div class="workspace with-sidebar">
+          <aside class="editorial-sidebar">
+            <div class="sidebar-header"><span>PART 04 • IMAGELIST &amp; TIMER</span><span class="sidebar-dots"><span></span><span></span></span></div>
+            <div class="sidebar-body">
+              <div class="scope-pill">Chapter 7 — PDF Pages 115–128</div>
+              <ul class="toc-list">
+                <li><a class="toc-link" href="#sec-07"><span class="toc-code"><span>07 • IMAGES</span><span>p.115–124</span></span><span class="toc-title">أداة ImageList + Ex. 12 (Random Card) + Ex. 13 (Slideshow)</span></a></li>
+                <li><a class="toc-link" href="#sec-08"><span class="toc-code"><span>08 • TIMER</span><span>p.125–128</span></span><span class="toc-title">أداة Timer (Interval, Tick, Start/Stop) + Ex. 14</span></a></li>
+              </ul>
+              <div class="progress-box">
+                <div class="progress-label"><span>تطبيقك العملي</span><span class="practice-progress-text" dir="ltr">0%</span></div>
+                <div class="progress-track"><div class="progress-fill practice-progress-fill"></div></div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="reading-column">
+            <div class="chapter-banner">
+              <div class="chapter-banner-meta">PART 04 • CHAPTER 7 (SLIDES 115–128)</div>
+              <h2><code>ImageList</code> &amp; <code>Timer</code> Controls</h2>
+              <div class="banner-ar">تخزين مجموعة صور داخل ImageList وعرضها عشوائيًا أو كـ Slideshow يدوي وتلقائي بالـ Timer</div>
+            </div>
+
+            <!-- SEC 07 -->
+            <article class="study-section" id="sec-07">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>07 • IMAGELIST CONTROL — EXAMPLES 12 &amp; 13</span></div>
+                <span class="section-chrome-right">CH.7 SLIDES 115–124</span>
+              </div>
+              <div class="section-inner">
+                <h2>أداة <code>ImageList</code> (في قسم Components ← تظهر في Component Tray)</h2>
+                <ul class="clean-list">
+                  <li><strong>القواعد:</strong> كل الصور يفضّل تكون بنفس الحجم ونفس الصيغة، والحد الأقصى لـ <code>ImageSize</code> هو <code>256, 256</code> بكسل (الافتراضي <code>16, 16</code> — لو ما كبرتوش الصور هتظهر مشوّهة!).</li>
+                  <li><strong>استرجاع صورة برقمها:</strong> <code>myPictureBox.Image = myImageList.Images[5];</code></li>
+                  <li><strong>عدد الصور:</strong> <code>myImageList.Images.Count</code>.</li>
+                </ul>
+                <div class="slide-fig-grid cols-2">
+                  <figure class="slide-fig">
+                    <img src="assets/lec7/p121_ex12_random_card.png" alt="Random Card Application UI" loading="lazy" />
+                    <figcaption><span>Ex. 12: عرض كارت عشوائي من ImageList</span><span class="font-meta">CH.7 P.121</span></figcaption>
+                  </figure>
+                  <figure class="slide-fig">
+                    <img src="assets/lec7/p123_ex13_slideshow.png" alt="Slideshow Application UI" loading="lazy" />
+                    <figcaption><span>Ex. 13: عرض شرائح Next / Previous</span><span class="font-meta">CH.7 P.123</span></figcaption>
+                  </figure>
+                </div>
+                <div class="lab-box">
+                  <div class="lab-head"><span>EXAMPLES 12 &amp; 13 • RANDOM CARD &amp; NEXT/PREV SLIDESHOW</span><span class="source-tag">CH.7 P.122 &amp; P.124</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="ImageList_Ex12_13.cs">// Example 12: Random Card (p.122)
+private void getCardButton_Click(object sender, EventArgs e)
+{
+    Random rand = new Random();
+    int index = rand.Next(cardImageList.Images.Count);
+    cardPictureBox.Image = cardImageList.Images[index];
+}
+
+// Example 13: Manual Slideshow (p.124)
+int index = 0; // class-level field
+
+private void Form1_Load(object sender, EventArgs e)
+{
+    pictureBox1.Image = imageList1.Images[index];
+}
+
+private void NextButton_Click(object sender, EventArgs e)
+{
+    if (index &lt; imageList1.Images.Count - 1)
+        index++;
+    else
+        index = 0; // wrap around to first image
+    pictureBox1.Image = imageList1.Images[index];
+}
+
+private void PreviousButton_Click(object sender, EventArgs e)
+{
+    if (index &gt; 0)
+        index--;
+    else
+        index = imageList1.Images.Count - 1; // wrap around to last image
+    pictureBox1.Image = imageList1.Images[index];
+}</pre>
+                  <p style="margin:0;"><strong>شرح الكود:</strong> في Slideshow، نستخدم متغير <code>index</code> على مستوى الكلاس؛ زر Next يزوده ولو وصل لآخر صورة يرجعه لـ <code>0</code>، وزر Previous ينقصه ولو وصل لـ <code>0</code> يرجعه لآخر صورة (<code>Count - 1</code>).</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- SEC 08 -->
+            <article class="study-section" id="sec-08">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>08 • TIMER CONTROL &amp; EXAMPLE 14 (AUTO SLIDESHOW)</span></div>
+                <span class="section-chrome-right">CH.7 SLIDES 125–128</span>
+              </div>
+              <div class="section-inner">
+                <h2>أداة <code>Timer</code> والحدث الدوري <code>Tick</code></h2>
+                <p>أداة <code>Timer</code> (من قسم Components) تُطلق الحدث <code>Tick</code> تلقائيًا كل فترة زمنية محددة بخاصية <code>Interval</code> (بالملي ثانية: <code>1000</code> = ثانية واحدة). نبدأه بـ <code>timer1.Start();</code> ونوقفه بـ <code>timer1.Stop();</code>.</p>
+                <div class="lab-box">
+                  <div class="lab-head"><span>EXAMPLE 14 • AUTO IMAGE SLIDESHOW WITH TIMER</span><span class="source-tag">CH.7 P.127</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="AutoSlideshow_Ex14.cs">int index = 0;
+
+private void Form1_Load(object sender, EventArgs e)
+{
+    timer1.Start(); // Interval = 1000 (1 second)
+}
+
+private void timer1_Tick(object sender, EventArgs e)
+{
+    pictureBox1.Image = imageList1.Images[index];
+    index++;
+
+    if (index &gt;= imageList1.Images.Count)
+        index = 0;
+}
+
+private void stopButton_Click(object sender, EventArgs e)
+{
+    timer1.Stop();
+}</pre>
+                  <p style="margin:0;"><strong>شرح الكود:</strong> عند فتح الفورم يبدأ التايمر؛ وكل ثانية يتنفذ <code>timer1_Tick</code> فيعرض الصورة الحالية ويزود <code>index</code>، ولو وصل لعدد الصور يصفره ليبدأ من جديد تلقائيًا حتى يضغط المستخدم Stop.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: HANDS-ON PRACTICE ARENA + SHEET 7 ASSIGNMENTS -->
+      <section class="view-panel" id="panel-practice">
+        <div class="workspace">
+          <div class="reading-column">
+            <div class="practice-arena-banner">
+              <div class="chapter-banner-meta">★ ESSENTIAL HANDS-ON LAB • PRIORITY 3 (STRINGS &amp; SPLIT) + SHEET 7</div>
+              <h2 style="margin:6px 0 4px; font-family:var(--font-en); direction:ltr; text-align:left;">Hands-On Practice &amp; Sheet 7 Deliveries</h2>
+              <div class="banner-ar" style="font-size:1.08rem; font-weight:700;">مطلوب تسليمات Sheet 7 (فكرة المطلوب فقط بدون حل جاهز) + خطة تطبيق عملي</div>
+            </div>
+
+            <article class="study-section">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>SECTION ASSIGNMENTS • تسليمات Sheet 7 (فكرة المطلوب فقط)</span></div>
+                <span class="section-chrome-right">SHEET 7 (FILES 1–3)</span>
+              </div>
+              <div class="section-inner">
+                <div class="assignment-card">
+                  <div class="assignment-head"><span>📌 تسليمة 1 — Sum of Numbers in a String (Sheet 7_1, 7_2, 7_3)</span><span class="source-tag">ASSIGNMENT • PRIORITY 3 ★</span></div>
+                  <p style="margin:0;"><strong>المطلوب في التسليمة:</strong> المستخدم يدخل نصًا يحتوي أرقامًا مفصولة بفواصل مثل <code>7,9,10,2,18,6</code>، والبرنامج يقطع النص بـ <code>Split</code> ويحسب ويعرض مجموع جميع الأرقام.</p>
+                </div>
+
+                <div class="assignment-card">
+                  <div class="assignment-head"><span>📌 تسليمة 2 — Pig Latin Converter (Sheet 7_1)</span><span class="source-tag">ASSIGNMENT</span></div>
+                  <p style="margin:0;"><strong>المطلوب في التسليمة:</strong> قبول جملة من المستخدم وتحويل كل كلمة فيها إلى Pig Latin: نقل أول حرف في الكلمة إلى آخرها ثم إضافة <code>"AY"</code> في النهاية (مثال: <code>I SLEPT MOST OF THE NIGHT</code> ← <code>IAY LEPTSAY OSTMAY FOAY HETAY IGHTNAY</code>).</p>
+                </div>
+
+                <div class="assignment-card" style="margin-bottom:0;">
+                  <div class="assignment-head"><span>📌 تسليمة 3 — Sentence Capitalizer Method (Sheet 7_2, 7_3)</span><span class="source-tag">ASSIGNMENT</span></div>
+                  <p style="margin:0;"><strong>المطلوب في التسليمة:</strong> كتابة دالة تستقبل <code>string</code> وتُرجع نسخة منه مع تحويل <strong>أول حرف في كل جملة</strong> إلى Capital Letter (مثال: <code>"hello. my name is Joe. what is your name?"</code> ← <code>"Hello. My name is Joe. What is your name?"</code>).</p>
+                </div>
+              </div>
+            </article>
+
+            <div class="practice-card">
+              <div class="practice-head"><span>🛠️ متابعة تنفيذك العملي للمحاضرة السابعة (★ Priorities 1 + 2 + 3)</span><span class="font-meta practice-progress-text">0%</span></div>
+              <div class="progress-track" style="margin-bottom:14px;"><div class="progress-fill practice-progress-fill"></div></div>
+              <ul class="practice-checklist">
+                <li><label><input type="checkbox" data-check-id="l7_1" /><span>طبّقت <code>Example 9 (CSV Reader: Grades.csv → Split → Average)</code> بالكامل في Visual Studio.</span></label></li>
+                <li><label><input type="checkbox" data-check-id="l7_2" /><span>طبّقت <code>Example 11 (Phonebook: PhoneList.txt → Split → struct → List&lt;T&gt; → ListBox)</code> بالكامل.</span></label></li>
+                <li><label><input type="checkbox" data-check-id="l7_3" /><span>طبّقت <code>Example 2 (Password Validation)</code> و <code>Example 7/8 (Telephone Format/Unformat)</code>.</span></label></li>
+                <li><label><input type="checkbox" data-check-id="l7_4" /><span>بدأت حل تسليمات <strong>Sheet 7</strong> الثلاثة (Sum of Comma Numbers + Pig Latin + Sentence Capitalizer) بنفسي.</span></label></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="gazette-footer">
+        VISUAL PROGRAMMING MASTER STUDY EDITION • <strong>LECTURE 07 (CHAPTER 7 + SHEET 7)</strong> • ★ PRIORITY 3: STRINGS &amp; SPLIT • ZERO OMISSION + REAL PDF FIGURES
+      </footer>
+    </div>
+  </div>
+
+  <script src="shared/gazette-vp.js"></script>
+  <script>
+    window.renderWindingRoadmap("lec7-roadmap-svg", {
+      kicker: "LECTURE 07 • DR. SARA TARIK • CHAPTER 7 + SHEET 7",
+      practiceTitle: "التطبيق العملي",
+      practiceSub: "05 • SHEET 7 TASKS ⚡",
+      stations: [
+        { ar: "char وفحص النصوص", meta: "01 • CHAR, SEARCH & SUBSTR (p.2–50)", sub: "IsDigit/IsLetter (Ex. 1–2) • Contains/IndexOf/Substring", tab: "part1", sec: "sec-01", practical: true },
+        { ar: "تعديل النصوص و Split ★", meta: "02 • MODIFY, TOKENS & CSV ★ (p.51–85)", sub: "★ Priority 3 • Insert/Remove/Trim و Split و CSV (Ex. 9)", tab: "part2", sec: "sec-03", practical: true },
+        { ar: "Structures + Lists ★", meta: "03 • STRUCT & PHONEBOOK ★ (p.86–114)", sub: "★ Car List (Ex. 10) • Phonebook: File+Split+Struct+List", tab: "part3", sec: "sec-05", practical: true },
+        { ar: "ImageList و Timer", meta: "04 • CARDS & SLIDESHOW (p.115–128)", sub: "ImageList (Ex. 12–13) • Timer و Auto Slideshow (Ex. 14)", tab: "part4", sec: "sec-07", practical: true }
+      ]
+    });
+  </script>
+</body>
+</html>

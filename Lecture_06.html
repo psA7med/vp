@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lecture 06 — Arrays &amp; Lists (Priority 1) | Visual Programming Gazette</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anaheim:wght@400..800&family=Firjar:wght@100..800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Saira+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=bespoke-serif@400,500,700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="shared/gazette-vp.css" />
+</head>
+<body>
+  <div id="page-root" class="page-root" data-theme="light" data-lecture="lec6">
+
+    <div class="gazette-shell-top">
+      <div class="top-utility-bar">
+        <span>VISUAL PROGRAMMING • LECTURE 06 (CHAPTER 6 + SHEET 5 &amp; 6) • ★ PRIORITY 1: LISTS</span>
+        <div class="lec-switcher" aria-label="التنقل بين المحاضرات">
+          <a class="lec-dot-link" href="index.html" title="الصفحة الرئيسية للكورس">⌂</a>
+          <a class="lec-dot-link" href="Lecture_01.html">L1</a>
+          <a class="lec-dot-link" href="Lecture_02.html">L2</a>
+          <a class="lec-dot-link" href="Lecture_03.html">L3</a>
+          <a class="lec-dot-link" href="Lecture_04.html">L4</a>
+          <a class="lec-dot-link" href="Lecture_05.html">L5</a>
+          <a class="lec-dot-link active" href="Lecture_06.html">L6</a>
+          <a class="lec-dot-link" href="Lecture_07.html">L7</a>
+          <a class="lec-dot-link" href="Lecture_08.html">L8</a>
+        </div>
+        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleTheme(event)">
+          <span id="theme-toggle-icon" data-role="theme-icon">🌙</span>
+          <span id="theme-toggle-label" data-role="theme-label">الوضع الليلي</span>
+        </button>
+      </div>
+    </div>
+
+    <header class="masthead" aria-label="Lecture 6 Hero">
+      <div class="masthead-bg" aria-hidden="true">
+        <img class="masthead-bg-img" src="assets/hero/lec6.png" alt="Lecture 6 — Arrays and Lists" loading="eager" decoding="async" />
+      </div>
+      <div class="masthead-overlay">
+        <h1 class="masthead-title">Arrays &amp; Lists</h1>
+      </div>
+    </header>
+
+    <div class="gazette-shell">
+
+      <nav class="quick-links-wrap" aria-label="أقسام المحاضرة السادسة">
+        <div class="quick-links-label">
+          <span>LECTURE 06 NAVIGATION • خريطة وأقسام المحاضرة السادسة</span>
+          <span class="font-meta">6 GAZETTE EDITION SECTIONS</span>
+        </div>
+        <div class="quick-links-grid" id="lecture-nav">
+          <button type="button" class="nav-tab active" data-tab="roadmap">
+            <div><span class="tab-title">خريطة المحاضرة</span><span class="tab-sub">00 • ROADMAP ★</span></div>
+            <span class="tab-arrow">★</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="part1">
+            <div><span class="tab-title">أساسيات 1D Arrays</span><span class="tab-sub">01 • BASICS, FOREACH &amp; IO</span></div>
+            <span class="tab-arrow">↗</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="part2">
+            <div><span class="tab-title">البحث والترتيب والمقارنة</span><span class="tab-sub">02 • REF, SEARCH &amp; SORT</span></div>
+            <span class="tab-arrow">↗</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="part3">
+            <div><span class="tab-title">2D و Jagged Arrays</span><span class="tab-sub">03 • 2D, USING IO &amp; JAGGED</span></div>
+            <span class="tab-arrow">↗</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="part4">
+            <div><span class="tab-title">List&lt;T&gt; ★ Priority 1</span><span class="tab-sub">04 • LIST COLLECTION &amp; QUIZ</span></div>
+            <span class="tab-arrow">★</span>
+          </button>
+          <button type="button" class="nav-tab practice-tab" data-tab="practice">
+            <div><span class="tab-title">التطبيق العملي</span><span class="tab-sub">05 • SHEET 5 &amp; 6 TASKS ★</span></div>
+            <span class="tab-arrow">⚡</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- TAB 0: WINDING ROADMAP -->
+      <section class="view-panel active" id="panel-roadmap">
+        <div class="board-roadmap-wrap">
+          <div class="board-chrome">
+            <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>LECTURE 06 ROADMAP • CLICK ANY STATION TO JUMP</span></div>
+            <span class="section-chrome-right">CHAPTER 6 (p.1–93) + SHEET 5 &amp; 6 • ★ PRIORITY 1: LISTS</span>
+          </div>
+          <div class="board-canvas">
+            <div id="lec6-roadmap-svg" style="width:100%; display:flex; justify-content:center;"></div>
+            <div class="board-cta-bar">
+              <button type="button" class="btn-editorial primary" onclick="openLectureTab('part1', 'sec-01')">ابدأ الشرح من المحطة 01 ↗</button>
+              <button type="button" class="btn-editorial" onclick="openLectureTab('part4', 'sec-07')">اذهب مباشرةً لـ List&lt;T&gt; (Priority 1) ★</button>
+              <button type="button" class="btn-editorial" onclick="openLectureTab('practice')">انتقل لتطبيقات Sheet 5 &amp; 6 العملي ⚡</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 1: 1D ARRAYS, FOREACH & FILES (SLIDES 2–19) -->
+      <section class="view-panel" id="panel-part1">
+        <div class="workspace with-sidebar">
+          <aside class="editorial-sidebar">
+            <div class="sidebar-header"><span>PART 01 • 1D ARRAYS</span><span class="sidebar-dots"><span></span><span></span></span></div>
+            <div class="sidebar-body">
+              <div class="scope-pill">Chapter 6 — PDF Pages 2–19</div>
+              <ul class="toc-list">
+                <li><a class="toc-link" href="#sec-01"><span class="toc-code"><span>01 • BASICS</span><span>p.2–14</span></span><span class="toc-title">تعريف وتهيئة المصفوفات و Length و foreach + Ex. 1–2</span></a></li>
+                <li><a class="toc-link" href="#sec-02"><span class="toc-code"><span>02 • IO</span><span>p.15–19</span></span><span class="toc-title">حفظ مصفوفة في ملف وقراءة ملف لمصفوفة</span></a></li>
+              </ul>
+              <div class="progress-box">
+                <div class="progress-label"><span>تطبيقك العملي</span><span class="practice-progress-text" dir="ltr">0%</span></div>
+                <div class="progress-track"><div class="progress-fill practice-progress-fill"></div></div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="reading-column">
+            <div class="chapter-banner">
+              <div class="chapter-banner-meta">PART 01 • CHAPTER 6 (SLIDES 2–19)</div>
+              <h2>1D Arrays, <code>Length</code>, <code>foreach</code> &amp; File I/O</h2>
+              <div class="banner-ar">تخزين مجموعات من نفس النوع في الذاكرة والمرور عليها وربطها بالملفات النصية</div>
+            </div>
+
+            <!-- SEC 01 -->
+            <article class="study-section" id="sec-01">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>01 • ARRAY BASICS, INITIALIZATION, LENGTH &amp; FOREACH</span></div>
+                <span class="section-chrome-right">CH.6 SLIDES 2–14</span>
+              </div>
+              <div class="section-inner">
+                <h2>تعريف المصفوفة (1D Array) وتهيئتها</h2>
+                <p>المصفوفة (<strong>Array</strong>) تخزّن مجموعة عناصر من <strong>نفس النوع</strong> متجاورة في الذاكرة بحجم ثابت. المؤشر (Subscript/Index) يبدأ دائمًا من <code>0</code> وينتهي عند <code>Length - 1</code>. ويفضل استخدام ثابت <code>const int SIZE</code> كـ Size Declarator.</p>
+                <pre class="vs-code-raw" data-lang="C#" data-file="ArrayBasics.cs">// 1) Declaration + creation with const size
+const int SIZE = 6;
+int[] numbersArray = new int[SIZE];
+
+// 2) Initialization list (3 equivalent forms)
+string[] days1 = new string[7] { "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday" };
+string[] days2 = new string[] { "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday" };
+string[] days3 = { "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday" };
+
+// 3) Length property
+double[] temperatures = new double[25];
+MessageBox.Show("The temperatures array has " + temperatures.Length + " elements.");
+
+// 4) Reading from TextBoxes into a decimal array (p.6)
+const int AMT_SIZE = 3;
+decimal[] amounts = new decimal[AMT_SIZE];
+amounts[0] = decimal.Parse(amount1TextBox.Text);
+amounts[1] = decimal.Parse(amount2TextBox.Text);
+amounts[2] = decimal.Parse(amount3TextBox.Text);</pre>
+
+                <h3>Example 1 — قراءة 3 أسماء وعرضها (p.7–8)</h3>
+                <figure class="slide-fig">
+                  <img src="assets/lec6/p07_ex1_names.png" alt="Display Elements Application UI" loading="lazy" />
+                  <figcaption><span>واجهة Example 1 لتخزين 3 أسماء في string[] وعرضها</span><span class="font-meta">CH.6 P.7</span></figcaption>
+                </figure>
+                <div class="lab-box">
+                  <div class="lab-head"><span>EXAMPLE 1 • STRING[] NAMES</span><span class="source-tag">CH.6 P.8</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="DisplayNames_Ex1.cs">private void getNamesButton_Click(object sender, EventArgs e)
+{
+    const int SIZE = 3;
+    string[] names = new string[SIZE];
+
+    names[0] = name1TextBox.Text;
+    names[1] = name2TextBox.Text;
+    names[2] = name3TextBox.Text;
+
+    MessageBox.Show(names[0]);
+    MessageBox.Show(names[1]);
+    MessageBox.Show(names[2]);
+}</pre>
+                  <p style="margin:0;"><strong>شرح الكود:</strong> أنشأنا مصفوفة نصوص حجمها 3 (مواقع <code>0, 1, 2</code>)، عبيناها من مربعات النص الثلاثة، وعرضنا كل عنصر عبر المؤشر الخاص به.</p>
+                </div>
+
+                <h3>Example 2 — توليد 5 أرقام عشوائية في مصفوفة (p.11–12)</h3>
+                <figure class="slide-fig">
+                  <img src="assets/lec6/p11_ex2_lottery.png" alt="Lottery Numbers Application UI" loading="lazy" />
+                  <figcaption><span>واجهة Example 2 لعرض 5 أرقام عشوائية مولّدة داخل مصفوفة</span><span class="font-meta">CH.6 P.11</span></figcaption>
+                </figure>
+                <div class="lab-box">
+                  <div class="lab-head"><span>EXAMPLE 2 • RANDOM + FOR + LENGTH</span><span class="source-tag">CH.6 P.12</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="LotteryNumbers_Ex2.cs">private void generateButton_Click(object sender, EventArgs e)
+{
+    const int SIZE = 5;
+    int[] lotteryNumbers = new int[SIZE];
+    Random rand = new Random();
+
+    for (int index = 0; index &lt; lotteryNumbers.Length; index++)
+    {
+        lotteryNumbers[index] = rand.Next(100);
+    }
+
+    firstLabel.Text = lotteryNumbers[0].ToString();
+    secondLabel.Text = lotteryNumbers[1].ToString();
+    thirdLabel.Text = lotteryNumbers[2].ToString();
+    fourthLabel.Text = lotteryNumbers[3].ToString();
+    fifthLabel.Text = lotteryNumbers[4].ToString();
+}</pre>
+                  <p style="margin:0;"><strong>شرح الكود:</strong> لاحظ شرط الحلقة <code>index &lt; lotteryNumbers.Length</code> (أصغر من، مش <code>&lt;=</code>!) عشان آخر موقع هو <code>4</code>. استخدام <code>Length</code> يمنع أخطاء <code>IndexOutOfRangeException</code>.</p>
+                </div>
+
+                <h3>حلقة <code>foreach</code> مع المصفوفات (p.13–14)</h3>
+                <pre class="vs-code-raw" data-lang="C#" data-file="ForeachArray.cs">int[] numbers = { 3, 6, 9 };
+foreach (int val in numbers)
+{
+    MessageBox.Show(val.ToString());
+}</pre>
+                <p><strong>متى تستخدم <code>foreach</code> ومتى <code>for</code>؟</strong> حلقة <code>foreach</code> أسهل وأنظف للقراءة فقط (Read-Only) بدون عدّاد؛ لكن لو محتاج <strong>تعدّل</strong> عناصر المصفوفة أو محتاج رقم الـ <code>index</code> لازم تستخدم <code>for</code>.</p>
+              </div>
+            </article>
+
+            <!-- SEC 02 -->
+            <article class="study-section" id="sec-02">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>02 • WORKING WITH FILES AND ARRAYS ★</span></div>
+                <span class="section-chrome-right">CH.6 SLIDES 15–19</span>
+              </div>
+              <div class="section-inner">
+                <h2>كتابة مصفوفة إلى ملف وقراءة ملف داخل مصفوفة (Priority 2 ★)</h2>
+                <figure class="slide-fig">
+                  <img src="assets/lec6/p19_read_array_file.png" alt="Reading Values from File into Array UI" loading="lazy" />
+                  <figcaption><span>عرض محتويات Values.txt بعد قراءتها في مصفوفة ثم إضافتها لـ ListBox</span><span class="font-meta">CH.6 P.19</span></figcaption>
+                </figure>
+                <div class="lab-box">
+                  <div class="lab-head"><span>WRITE ARRAY TO FILE &amp; READ FILE INTO ARRAY</span><span class="source-tag">CH.6 P.16 &amp; P.18</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="ArrayFileIO.cs">// 1) Writing an array to Values.txt (p.16)
+private void okButton_Click(object sender, EventArgs e)
+{
+    try
+    {
+        int[] numbers = { 10, 20, 30, 40, 50 };
+        StreamWriter outputFile;
+        outputFile = File.CreateText("Values.txt");
+
+        for (int index = 0; index &lt; numbers.Length; index++)
+        {
+            outputFile.WriteLine(numbers[index]);
+        }
+
+        outputFile.Close();
+        MessageBox.Show("Done");
+    }
+    catch (Exception ex)
+    {
+        MessageBox.Show(ex.Message);
+    }
+}
+
+// 2) Reading Values.txt into an array safely (p.18)
+private void getValuesButton_Click(object sender, EventArgs e)
+{
+    try
+    {
+        const int SIZE = 5;
+        int[] numbers = new int[SIZE];
+        int index = 0;
+
+        StreamReader inputFile;
+        inputFile = File.OpenText("Values.txt");
+
+        while (index &lt; numbers.Length &amp;&amp; !inputFile.EndOfStream)
+        {
+            numbers[index] = int.Parse(inputFile.ReadLine());
+            index++;
+        }
+
+        inputFile.Close();
+
+        foreach (int value in numbers)
+        {
+            outputListBox.Items.Add(value);
+        }
+    }
+    catch (Exception ex)
+    {
+        MessageBox.Show(ex.Message);
+    }
+}</pre>
+                  <p style="margin:0;"><strong>نقطة امتحان ذهبية:</strong> بص على الشرط المزدوج <code>while (index &lt; numbers.Length &amp;&amp; !inputFile.EndOfStream)</code>! ليه الشرطين مع بعض؟ عشان لو الملف فيه سطور أكتر من حجم المصفوفة مايطلعش <code>IndexOutOfRangeException</code>، ولو فيه سطور أقل مايقرأش بعد نهاية الملف!</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: PASSING ARRAYS, SEARCH, COMPARE, STATS & SORT (SLIDES 20–48) -->
+      <section class="view-panel" id="panel-part2">
+        <div class="workspace with-sidebar">
+          <aside class="editorial-sidebar">
+            <div class="sidebar-header"><span>PART 02 • ALGORITHMS</span><span class="sidebar-dots"><span></span><span></span></span></div>
+            <div class="sidebar-body">
+              <div class="scope-pill">Chapter 6 — PDF Pages 20–48</div>
+              <ul class="toc-list">
+                <li><a class="toc-link" href="#sec-03"><span class="toc-code"><span>03 • METHODS</span><span>p.20–30</span></span><span class="toc-title">تمرير المصفوفات للدوال (By Ref + ref/out) — Ex. 3, 4, 5</span></a></li>
+                <li><a class="toc-link" href="#sec-04"><span class="toc-code"><span>04 • ALGOS</span><span>p.31–48</span></span><span class="toc-title">Sequential Search + المقارنة + Test Avg + Selection Sort</span></a></li>
+              </ul>
+              <div class="progress-box">
+                <div class="progress-label"><span>تطبيقك العملي</span><span class="practice-progress-text" dir="ltr">0%</span></div>
+                <div class="progress-track"><div class="progress-fill practice-progress-fill"></div></div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="reading-column">
+            <div class="chapter-banner">
+              <div class="chapter-banner-meta">PART 02 • CHAPTER 6 (SLIDES 20–48)</div>
+              <h2>Passing Arrays, Searching, Comparing &amp; Selection Sort</h2>
+              <div class="banner-ar">تمرير المصفوفات للدوال، البحث الخطي، مقارنة مصفوفتين، حساب المتوسط/الأكبر/الأصغر، والترتيب بالاختيار</div>
+            </div>
+
+            <!-- SEC 03 -->
+            <article class="study-section" id="sec-03">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>03 • PASSING ARRAYS TO METHODS (EX. 3, 4, 5 + SHEET 5 &amp; 6)</span></div>
+                <span class="section-chrome-right">CH.6 SLIDES 20–30</span>
+              </div>
+              <div class="section-inner">
+                <h2>تمرير المصفوفة للدالة: القاعدة الجوهرية</h2>
+                <div class="callout-box practical">
+                  <div class="callout-label">⚡ فرق حاسم بين Example 3 و Example 4 و Example 5</div>
+                  <ul class="clean-list" style="margin:4px 0 0;">
+                    <li><strong>Example 3 (تعديل العناصر بدون <code>ref</code>):</strong> المصفوفات تُمرّر دائمًا كمرجع للـ Object، فلو عدّلت <strong>عناصرها</strong> (<code>iArray[index] = 0;</code>) المصفوفة الأصلية <strong>بتتعدل فعليًا</strong>! (ده نفس سؤال Sheet 5&amp;6_3).</li>
+                    <li><strong>Example 4 (توجيه الباراميتر لمصفوفة <code>new</code> بدون <code>ref</code>):</strong> لو عملت <code>iArray = new int[5];</code> بدون <code>ref</code>، الباراميتر بس هو اللي بيشاور على المصفوفة الجديدة، بينما <code>numbers</code> الأصلية بتفضل <code>{1, 2, 3}</code> كما هي!</li>
+                    <li><strong>Example 5 (استخدام <code>ref int[] iArray</code>):</strong> مع <code>ref</code>، جملة <code>iArray = new int[5];</code> بتغيّر المتغير الأصلي <code>numbers</code> نفسه فيشاور على المصفوفة الجديدة ذات الخمس عناصر (<code>99</code>).</li>
+                  </ul>
+                </div>
+                <div class="slide-fig-grid cols-2">
+                  <figure class="slide-fig">
+                    <img src="assets/lec6/p22_ex3_array_arg.png" alt="Example 3 Array Argument UI" loading="lazy" />
+                    <figcaption><span>Ex. 3: عناصر المصفوفة الأصلية أصبحت 0</span><span class="font-meta">CH.6 P.22</span></figcaption>
+                  </figure>
+                  <figure class="slide-fig">
+                    <img src="assets/lec6/p28_ex5_ref_array.png" alt="Example 5 ChangeArray with ref UI" loading="lazy" />
+                    <figcaption><span>Ex. 5: مع ref أصبحت 5 عناصر بقيمة 99</span><span class="font-meta">CH.6 P.28</span></figcaption>
+                  </figure>
+                </div>
+                <div class="lab-box">
+                  <div class="lab-head"><span>EXAMPLES 3, 4 &amp; 5 • SETTOZERO vs CHANGEARRAY (REF)</span><span class="source-tag">CH.6 P.23, P.26, P.29</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="PassingArrays_Ex3_4_5.cs">// Example 3: Modifies elements directly (original array becomes 0, 0, 0)
+private void SetToZero(int[] iArray)
+{
+    for (int index = 0; index &lt; iArray.Length; index++)
+    {
+        iArray[index] = 0;
+    }
+}
+
+// Example 4: Reassigns local parameter ONLY (caller's numbers stays {1, 2, 3})
+private void ChangeArray(int[] iArray)
+{
+    const int NEW_SIZE = 5;
+    iArray = new int[NEW_SIZE];
+    for (int index = 0; index &lt; iArray.Length; index++)
+        iArray[index] = 99;
+}
+
+// Example 5: With 'ref', caller's numbers points to the NEW 5-element array!
+// Call with: ChangeArray(ref numbers);
+private void ChangeArray(ref int[] iArray)
+{
+    const int NEW_SIZE = 5;
+    iArray = new int[NEW_SIZE];
+    for (int index = 0; index &lt; iArray.Length; index++)
+        iArray[index] = 99;
+}</pre>
+                  <p style="margin:0;"><strong>شرح مختصر:</strong> بدون <code>ref</code> يمكنك تغيير <em>محتوى</em> المصفوفة، لكن لاستبدال المصفوفة نفسها بمصفوفة جديدة (<code>new</code>) يجب استخدام <code>ref</code> في التعريف والاستدعاء.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- SEC 04 -->
+            <article class="study-section" id="sec-04">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>04 • SEQUENTIAL SEARCH, COMPARE, TEST AVERAGE &amp; SELECTION SORT</span></div>
+                <span class="section-chrome-right">CH.6 SLIDES 31–48</span>
+              </div>
+              <div class="section-inner">
+                <h2>Example 6 — خوارزمية البحث الخطي <code>SequentialSearch</code> (p.31–34 &amp; Sheet 5&amp;6)</h2>
+                <figure class="slide-fig">
+                  <img src="assets/lec6/p32_ex6_colonies.png" alt="American Colonies Sequential Search UI" loading="lazy" />
+                  <figcaption><span>واجهة Example 6: البحث عن الولاية المختارة داخل مصفوفة المستعمرات</span><span class="font-meta">CH.6 P.32</span></figcaption>
+                </figure>
+                <div class="lab-box">
+                  <div class="lab-head"><span>EXAMPLE 6 • SEQUENTIALSEARCH(STRING[] SARRAY, STRING VALUE)</span><span class="source-tag">CH.6 P.33–34 + SHEET 5&amp;6</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="SequentialSearch_Ex6.cs">private int SequentialSearch(string[] sArray, string value)
+{
+    bool found = false;   // Flag indicating search results
+    int index = 0;        // Used to step through the array
+    int position = -1;    // Position of value, if found
+
+    while (!found &amp;&amp; index &lt; sArray.Length)
+    {
+        if (sArray[index] == value)
+        {
+            found = true;
+            position = index;
+        }
+        index++;
+    }
+    return position;
+}
+
+private void okButton_Click(object sender, EventArgs e)
+{
+    string selection;
+    string[] colonies = { "Delaware", "Pennsylvania", "New Jersey",
+                          "Georgia", "Connecticut", "Massachusetts",
+                          "Maryland", "South Carolina", "New Hampshire",
+                          "Virginia", "New York", "North Carolina",
+                          "Rhode Island" };
+
+    if (selectionListBox.SelectedIndex != -1)
+    {
+        selection = selectionListBox.SelectedItem.ToString();
+        if (SequentialSearch(colonies, selection) != -1)
+            MessageBox.Show("Yes, that was one of the colonies.");
+        else
+            MessageBox.Show("No, that was not one of the colonies.");
+    }
+}</pre>
+                  <p style="margin:0;"><strong>شرح الكود:</strong> الدالة بتلف عنصر بعنصر؛ أول ما تلاقي القيمة بتحط <code>found = true</code> و <code>position = index</code> فتتوقف الحلقة فورًا وترجع الموقع؛ ولو وصلت لآخر المصفوفة بدون نتيجة ترجع <code>-1</code>.</p>
+                </div>
+
+                <h3>مقارنة مصفوفتين (Comparing Arrays — p.35–36)</h3>
+                <p><strong>تحذير:</strong> كتابة <code>if (firstArray == secondArray)</code> <strong>خطأ</strong>! لأن <code>==</code> تقارن <em>العناوين في الذاكرة</em> مش القيم! المقارنة الصحيحة بتفحص أولاً تساوي الأطوال، ثم تقارن كل عنصرين في نفس الموقع:</p>
+                <pre class="vs-code-raw" data-lang="C#" data-file="CompareArrays.cs">int[] firstArray = { 2, 4, 6, 8, 10 };
+int[] secondArray = { 2, 4, 6, 8, 10 };
+bool arraysEqual = true; // (الشريحة كتبتها سهوًا boolean / .length بصيغة Java)
+int index = 0;
+
+if (firstArray.Length != secondArray.Length)
+    arraysEqual = false;
+
+while (arraysEqual &amp;&amp; index &lt; firstArray.Length)
+{
+    if (firstArray[index] != secondArray[index])
+        arraysEqual = false;
+    index++;
+}
+
+MessageBox.Show(arraysEqual ? "The arrays are equal." : "The arrays are not equal.");</pre>
+
+                <h3>Example 7 — تطبيق Test Average (ملف + مصفوفة + Average / Highest / Lowest — p.37–41 &amp; Sheet 5&amp;6)</h3>
+                <figure class="slide-fig">
+                  <img src="assets/lec6/p38_ex7_test_avg.png" alt="Test Average Application UI" loading="lazy" />
+                  <figcaption><span>واجهة Example 7 لقراءة 5 درجات وحساب الأعلى والأدنى والمتوسط</span><span class="font-meta">CH.6 P.38</span></figcaption>
+                </figure>
+                <div class="lab-box">
+                  <div class="lab-head"><span>EXAMPLE 7 • AVERAGE, HIGHEST &amp; LOWEST FROM FILE</span><span class="source-tag">CH.6 P.39–41 + SHEET 5&amp;6</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="TestAverage_Ex7.cs">private double Average(int[] iArray)
+{
+    int total = 0;
+    for (int index = 0; index &lt; iArray.Length; index++)
+        total += iArray[index];
+    return (double)total / iArray.Length;
+}
+
+private int Highest(int[] iArray)
+{
+    int highest = iArray[0];
+    for (int index = 1; index &lt; iArray.Length; index++)
+    {
+        if (iArray[index] &gt; highest)
+            highest = iArray[index];
+    }
+    return highest;
+}
+
+private int Lowest(int[] iArray)
+{
+    int lowest = iArray[0];
+    for (int index = 1; index &lt; iArray.Length; index++)
+    {
+        if (iArray[index] &lt; lowest)
+            lowest = iArray[index];
+    }
+    return lowest;
+}
+
+private void getScoresButton_Click(object sender, EventArgs e)
+{
+    try
+    {
+        const int SIZE = 5;
+        int[] scores = new int[SIZE];
+        int index = 0;
+
+        StreamReader inputFile = File.OpenText("TestScores.txt");
+        while (!inputFile.EndOfStream &amp;&amp; index &lt; scores.Length)
+        {
+            scores[index] = int.Parse(inputFile.ReadLine());
+            index++;
+        }
+        inputFile.Close();
+
+        foreach (int value in scores)
+            testScoresListBox.Items.Add(value);
+
+        highScoreLabel.Text = Highest(scores).ToString();
+        lowScoreLabel.Text = Lowest(scores).ToString();
+        averageScoreLabel.Text = Average(scores).ToString("n1");
+    }
+    catch (Exception ex)
+    {
+        MessageBox.Show(ex.Message);
+    }
+}</pre>
+                  <p style="margin:0;"><strong>شرح الكود:</strong> لاحظ نقطتين مهمين: (1) في <code>Average</code> استخدمنا <code>(double)total</code> عشان نمنع القسمة الصحيحة Integer Division، (2) في <code>Highest</code> و <code>Lowest</code> نبدأ القيمة المبدئية بـ <code>iArray[0]</code> (مش <code>0</code>!) ونبدأ الحلقة من <code>index = 1</code>.</p>
+                </div>
+
+                <h3>Example 8 — خوارزمية الترتيب بالاختيار <code>SelectionSort</code> + <code>Swap</code> (p.42–48)</h3>
+                <figure class="slide-fig">
+                  <img src="assets/lec6/p46_ex8_selection_sort.png" alt="Selection Sort Application UI" loading="lazy" />
+                  <figcaption><span>واجهة Example 8: عرض المصفوفة قبل وبعد Selection Sort</span><span class="font-meta">CH.6 P.46</span></figcaption>
+                </figure>
+                <div class="lab-box">
+                  <div class="lab-head"><span>EXAMPLE 8 • SELECTIONSORT + SWAP(REF INT, REF INT)</span><span class="source-tag">CH.6 P.47–48</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="SelectionSort_Ex8.cs">private void SelectionSort(int[] iArray)
+{
+    int minIndex;
+    int minValue;
+
+    for (int startScan = 0; startScan &lt; iArray.Length - 1; startScan++)
+    {
+        minIndex = startScan;
+        minValue = iArray[startScan];
+
+        for (int index = startScan + 1; index &lt; iArray.Length; index++)
+        {
+            if (iArray[index] &lt; minValue)
+            {
+                minValue = iArray[index];
+                minIndex = index;
+            }
+        }
+
+        Swap(ref iArray[minIndex], ref iArray[startScan]);
+    }
+}
+
+private void Swap(ref int a, ref int b)
+{
+    int temp = a;
+    a = b;
+    b = temp;
+}</pre>
+                  <p style="margin:0;"><strong>شرح الخوارزمية:</strong> في كل لفة خارجية <code>startScan</code>، بتبحث الحلقة الداخلية عن <strong>أصغر عنصر</strong> في الجزء غير المرتب وتبدّله بـ <code>Swap(ref ..., ref ...)</code> مع الموقع <code>startScan</code> حتى تترتب المصفوفة تصاعديًا بالكامل.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: 2D ARRAYS, USING STREAMWRITER & JAGGED ARRAYS (SLIDES 49–67) -->
+      <section class="view-panel" id="panel-part3">
+        <div class="workspace with-sidebar">
+          <aside class="editorial-sidebar">
+            <div class="sidebar-header"><span>PART 03 • 2D &amp; JAGGED</span><span class="sidebar-dots"><span></span><span></span></span></div>
+            <div class="sidebar-body">
+              <div class="scope-pill">Chapter 6 — PDF Pages 49–67</div>
+              <ul class="toc-list">
+                <li><a class="toc-link" href="#sec-05"><span class="toc-code"><span>05 • 2D</span><span>p.49–55</span></span><span class="toc-title">المصفوفات ثنائية الأبعاد + Ex. 9 (Seating Chart)</span></a></li>
+                <li><a class="toc-link" href="#sec-06"><span class="toc-code"><span>06 • IO+JAG</span><span>p.56–67</span></span><span class="toc-title">using (StreamWriter) + Ex. 10 (2D+File) + Jagged Ex. 11</span></a></li>
+              </ul>
+              <div class="progress-box">
+                <div class="progress-label"><span>تطبيقك العملي</span><span class="practice-progress-text" dir="ltr">0%</span></div>
+                <div class="progress-track"><div class="progress-fill practice-progress-fill"></div></div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="reading-column">
+            <div class="chapter-banner">
+              <div class="chapter-banner-meta">PART 03 • CHAPTER 6 (SLIDES 49–67)</div>
+              <h2>2D Arrays, <code>using</code> File Handling &amp; Jagged Arrays</h2>
+              <div class="banner-ar">الجداول ثنائية الأبعاد [صف, عمود]، استخدام using للإغلاق التلقائي للملفات، والمصفوفات المتعرجة</div>
+            </div>
+
+            <!-- SEC 05 -->
+            <article class="study-section" id="sec-05">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>05 • TWO-DIMENSIONAL ARRAYS &amp; EXAMPLE 9 (SEATING CHART)</span></div>
+                <span class="section-chrome-right">CH.6 SLIDES 49–55</span>
+              </div>
+              <div class="section-inner">
+                <h2>المصفوفة ثنائية الأبعاد (<code>type[,]</code>)</h2>
+                <p>نكتب فاصلة داخل الأقواس <code>[,]</code>، والرقم الأول دائمًا عدد <strong>الصفوف (Rows)</strong> والثاني عدد <strong>الأعمدة (Cols)</strong>. نستخدم <code>GetLength(0)</code> لعدد الصفوف و <code>GetLength(1)</code> لعدد الأعمدة، وحلقتين متداخلتين للمرور عليها.</p>
+
+                <h3>Example 9 — تطبيق حجز مقاعد الطائرة <code>Seating Chart</code> (p.52–55 &amp; Sheet 5&amp;6)</h3>
+                <figure class="slide-fig">
+                  <img src="assets/lec6/p53_ex9_seating_chart.png" alt="Seating Chart Application UI" loading="lazy" />
+                  <figcaption><span>واجهة Example 9: اختيار رقم الصف والعمود لمعرفة سعر المقعد</span><span class="font-meta">CH.6 P.53</span></figcaption>
+                </figure>
+                <div class="lab-box">
+                  <div class="lab-head"><span>EXAMPLE 9 • 2D DECIMAL[,] PRICES + RANGE VALIDATION</span><span class="source-tag">CH.6 P.54–55 + SHEET 5&amp;6</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="SeatingChart_Ex9.cs">private void displayPriceButton_Click(object sender, EventArgs e)
+{
+    int row, col;
+    const int MAX_ROW = 5;
+    const int MAX_COL = 3;
+
+    decimal[,] prices = {
+        { 450m, 450m, 450m, 450m },
+        { 425m, 425m, 425m, 425m },
+        { 400m, 400m, 400m, 400m },
+        { 375m, 375m, 375m, 375m },
+        { 375m, 375m, 375m, 375m },
+        { 350m, 350m, 350m, 350m }
+    };
+
+    if (int.TryParse(rowTextBox.Text, out row))
+    {
+        if (int.TryParse(colTextBox.Text, out col))
+        {
+            if (row &gt;= 0 &amp;&amp; row &lt;= MAX_ROW)
+            {
+                if (col &gt;= 0 &amp;&amp; col &lt;= MAX_COL)
+                    priceLabel.Text = prices[row, col].ToString("c");
+                else
+                    MessageBox.Show("Column must be 0 through " + MAX_COL);
+            }
+            else
+                MessageBox.Show("Row must be 0 through " + MAX_ROW);
+        }
+        else
+            MessageBox.Show("Enter an integer for the column.");
+    }
+    else
+        MessageBox.Show("Enter an integer for the row.");
+}</pre>
+                  <p style="margin:0;"><strong>شرح الكود:</strong> مصفوفة <code>6×4</code> (صفوف من 0 إلى 5 وأعمدة من 0 إلى 3)؛ نتحقق بـ <code>TryParse</code> أن المدخلين أرقام صحيحة، ثم نتحقق أنهما داخل الحدود قبل الوصول لـ <code>prices[row, col]</code> لمنع أي Crash.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- SEC 06 -->
+            <article class="study-section" id="sec-06">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>06 • USING (STREAMWRITER), EX. 10 (2D+FILE) &amp; JAGGED EX. 11</span></div>
+                <span class="section-chrome-right">CH.6 SLIDES 56–67</span>
+              </div>
+              <div class="section-inner">
+                <h2>كتلة <code>using (StreamWriter ...)</code> والإغلاق التلقائي للملف (p.56–57 ★)</h2>
+                <p>بدل ما ننده <code>writer.Close()</code> يدويًا، نقدر نستخدم <code>using (StreamWriter writer = new StreamWriter(filePath))</code> — وبمجرد الخروج من الأقواس <code>{ }</code>، بيتم إغلاق الملف تلقائيًا حتى لو حصل Exception! وللإضافة بدون مسح نمرر <code>append: true</code>: <code>new StreamWriter(filePath, append: true)</code>.</p>
+
+                <h3>Example 10 — مصفوفة درجات 2D + حفظ وتحميل من ملف (p.58–62 ★)</h3>
+                <figure class="slide-fig">
+                  <img src="assets/lec6/p58_ex10_2d_file.png" alt="2D Array and File Handling UI" loading="lazy" />
+                  <figcaption><span>واجهة Example 10: عرض الدرجات والمتوسطات، حفظها بـ commas، وتحميلها بـ File.ReadAllLines</span><span class="font-meta">CH.6 P.58</span></figcaption>
+                </figure>
+                <div class="lab-box">
+                  <div class="lab-head"><span>EXAMPLE 10 • 2D MARKS + GETLENGTH + USING STREAMWRITER + READALLLINES</span><span class="source-tag">CH.6 P.59–62</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="StudentMarks2D_Ex10.cs">int[,] marks = {
+    { 85, 90, 78 }, // Student 1
+    { 92, 88, 95 }, // Student 2
+    { 70, 80, 65 }, // Student 3
+    { 88, 76, 91 }  // Student 4
+};
+string filePath = "student_marks.txt";
+
+// 1) Show 2D Array &amp; Averages
+private void btnShowArray_Click(object sender, EventArgs e)
+{
+    lstOutput.Items.Clear();
+    lstOutput.Items.Add("=== Student Marks ===");
+    for (int i = 0; i &lt; marks.GetLength(0); i++)
+    {
+        string line = $"Student {i + 1}: ";
+        int total = 0;
+        for (int j = 0; j &lt; marks.GetLength(1); j++)
+        {
+            line += marks[i, j] + " ";
+            total += marks[i, j];
+        }
+        double average = (double)total / marks.GetLength(1);
+        lstOutput.Items.Add($"{line}| Average = {average:F2}");
+    }
+    lstOutput.Items.Add("========================");
+}
+
+// 2) Save 2D Array to CSV-like text file
+private void btnSaveToFile_Click(object sender, EventArgs e)
+{
+    try
+    {
+        using (StreamWriter writer = new StreamWriter(filePath))
+        {
+            for (int i = 0; i &lt; marks.GetLength(0); i++)
+            {
+                for (int j = 0; j &lt; marks.GetLength(1); j++)
+                {
+                    writer.Write(marks[i, j]);
+                    if (j &lt; marks.GetLength(1) - 1)
+                        writer.Write(","); // separate marks with commas
+                }
+                writer.WriteLine(); // new line for next student
+            }
+        }
+        MessageBox.Show("Data saved successfully to file!");
+    }
+    catch (Exception ex) { MessageBox.Show("Error saving file: " + ex.Message); }
+}
+
+// 3) Load from file using File.Exists &amp; File.ReadAllLines
+private void btnLoadFromFile_Click(object sender, EventArgs e)
+{
+    if (!File.Exists(filePath))
+    {
+        MessageBox.Show("File not found!");
+        return;
+    }
+    lstOutput.Items.Clear();
+    lstOutput.Items.Add("=== Loaded Data from File ===");
+    try
+    {
+        string[] lines = File.ReadAllLines(filePath);
+        for (int i = 0; i &lt; lines.Length; i++)
+            lstOutput.Items.Add($"Student {i + 1}: {lines[i]}");
+    }
+    catch (Exception ex) { MessageBox.Show("Error reading file: " + ex.Message); }
+}</pre>
+                  <p style="margin:0;"><strong>شرح الكود:</strong> مثال ممتاز يجمع 3 أدوات قوية: <code>marks.GetLength(0/1)</code> لأبعاد الـ 2D، وكتلة <code>using (StreamWriter ...)</code> مع كتابة فواصل <code>,</code> بين الأعمدة ماعدا العمود الأخير، و <code>File.Exists</code> + <code>File.ReadAllLines</code> لقراءة كل السطور دفعة واحدة في مصفوفة <code>string[]</code>.</p>
+                </div>
+
+                <h2>المصفوفة المتعرجة (Jagged Array: <code>int[][]</code> — p.63–67)</h2>
+                <p>المصفوفة المتعرجة هي <strong>مصفوفة من مصفوفات</strong> حيث يمكن لكل صف أن يكون له <strong>طول مختلف</strong>! نستخدم <code>jagged.Length</code> لعدد الصفوف، و <code>jagged[i].Length</code> لعدد أعمدة الصف <code>i</code>، والوصول يكون بقوسين منفصلين <code>jagged[row][col]</code>.</p>
+                <figure class="slide-fig">
+                  <img src="assets/lec6/p66_ex11_jagged.png" alt="Jagged Array Demo UI" loading="lazy" />
+                  <figcaption><span>واجهة Example 11: طلاب بعدد مواد مختلف لكل طالب في Jagged Array</span><span class="font-meta">CH.6 P.66</span></figcaption>
+                </figure>
+                <div class="lab-box">
+                  <div class="lab-head"><span>EXAMPLE 11 • JAGGED ARRAY DEMO</span><span class="source-tag">CH.6 P.67</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="JaggedArray_Ex11.cs">private void btnShow_Click(object sender, EventArgs e)
+{
+    int[][] studentMarks = new int[3][];
+    studentMarks[0] = new int[] { 85, 92, 78 };       // 3 marks
+    studentMarks[1] = new int[] { 90, 88 };           // 2 marks
+    studentMarks[2] = new int[] { 76, 81, 90, 95 };   // 4 marks
+
+    lstOutput.Items.Clear();
+    for (int i = 0; i &lt; studentMarks.Length; i++)
+    {
+        string line = $"Student {i + 1}: ";
+        for (int j = 0; j &lt; studentMarks[i].Length; j++)
+            line += studentMarks[i][j] + " ";
+        lstOutput.Items.Add(line);
+    }
+}</pre>
+                  <p style="margin:0;"><strong>الفرق عن 2D:</strong> في 2D كل الصفوف نفس الطول (<code>[,]</code>)، أما في Jagged Array (<code>[][]</code>) كل صف يُنشأ بـ <code>new int[]</code> مستقل وبطول خاص به.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: LIST<T> COLLECTION — PRIORITY 1!! (SLIDES 68–93) -->
+      <section class="view-panel" id="panel-part4">
+        <div class="workspace with-sidebar">
+          <aside class="editorial-sidebar">
+            <div class="sidebar-header"><span>PART 04 • LIST&lt;T&gt; ★</span><span class="sidebar-dots"><span></span><span></span></span></div>
+            <div class="sidebar-body">
+              <div class="scope-pill">★ Priority 1 — Ch.6 Pages 68–93</div>
+              <ul class="toc-list">
+                <li><a class="toc-link" href="#sec-07"><span class="toc-code"><span>07 • LIST&lt;T&gt;</span><span>p.68–77</span></span><span class="toc-title">List&lt;T&gt; (Add, Count, Remove, RemoveAt, IndexOf) + مقارنة ListBox</span></a></li>
+                <li><a class="toc-link" href="#sec-08"><span class="toc-code"><span>08 • EX 12–13</span><span>p.78–93</span></span><span class="toc-title">Ex. 12 (Test Score List + File) و Ex. 13 (Quiz App)</span></a></li>
+              </ul>
+              <div class="progress-box">
+                <div class="progress-label"><span>تطبيقك العملي</span><span class="practice-progress-text" dir="ltr">0%</span></div>
+                <div class="progress-track"><div class="progress-fill practice-progress-fill"></div></div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="reading-column">
+            <div class="chapter-banner">
+              <div class="chapter-banner-meta">★ PRIORITY 1 FOR PRACTICAL QUIZ • CHAPTER 6 (SLIDES 68–93)</div>
+              <h2>The <code>List&lt;T&gt;</code> Collection &amp; Quiz Application</h2>
+              <div class="banner-ar">أهم موضوع في الامتحان العملي: القوائم الديناميكية List&lt;T&gt; وعملياتها الكاملة وربطها بالملفات و ListBox</div>
+            </div>
+
+            <!-- SEC 07 -->
+            <article class="study-section" id="sec-07">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>07 • LIST&lt;T&gt; COLLECTION OPERATIONS (PRIORITY 1 ★)</span></div>
+                <span class="section-chrome-right">CH.6 SLIDES 68–77</span>
+              </div>
+              <div class="section-inner">
+                <h2>لماذا <code>List&lt;T&gt;</code> أقوى من Array؟</h2>
+                <ul class="clean-list">
+                  <li>مش محتاج تعرف عدد العناصر مسبقًا وقت الإنشاء.</li>
+                  <li><strong>تتمدد تلقائيًا (Automatically Expands)</strong> عند إضافة عناصر بـ <code>Add()</code>.</li>
+                  <li>يمكن حذف عناصر منها، و<strong>تنكمش تلقائيًا (Automatically Shrinks)</strong> عند الحذف بـ <code>Remove()</code> أو <code>RemoveAt()</code>.</li>
+                  <li>تحتاج <code>using System.Collections.Generic;</code> (موجودة افتراضيًا في WinForms).</li>
+                </ul>
+
+                <div class="callout-box practical">
+                  <div class="callout-label">★ انتبه للفرق بين <code>List&lt;T&gt;</code> و <code>ListBox</code> (مطب امتحان شهير!)</div>
+                  <div class="table-wrap" style="margin-top:8px;">
+                    <table class="editorial-table">
+                      <thead><tr><th>وجه المقارنة</th><th><code>List&lt;T&gt;</code> (Collection في الذاكرة)</th><th><code>ListBox</code> (أداة واجهة UI)</th></tr></thead>
+                      <tbody>
+                        <tr><td>التعريف</td><td><code>List&lt;string&gt; nameList = new List&lt;string&gt;();</code></td><td>تُسحب من الـ Toolbox على الـ Form</td></tr>
+                        <tr><td>عدد العناصر</td><td><code>nameList.Count</code> (بدون <code>Items</code>)</td><td><code>myListBox.Items.Count</code></td></tr>
+                        <tr><td>إضافة عنصر</td><td><code>nameList.Add("Chris");</code></td><td><code>myListBox.Items.Add("Chris");</code></td></tr>
+                        <tr><td>الوصول لعنصر</td><td><code>nameList[0]</code> (نوعه <code>T</code> مباشرة)</td><td><code>myListBox.Items[0]</code> أو <code>SelectedItem</code></td></tr>
+                        <tr><td>الحذف</td><td><code>Remove(value)</code> أو <code>RemoveAt(index)</code></td><td><code>Items.Remove(...)</code> / <code>Items.RemoveAt(...)</code></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <h3>جميع عمليات <code>List&lt;T&gt;</code> الأساسية (p.69–77)</h3>
+                <div class="lab-box">
+                  <div class="lab-head"><span>LIST&lt;T&gt; COMPLETE CHEATSHEET CODE</span><span class="source-tag">CH.6 P.69–77</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="ListOperations.cs">// 1) Create &amp; Initialize
+List&lt;string&gt; nameList = new List&lt;string&gt;();
+List&lt;int&gt; numberList = new List&lt;int&gt;() { 1, 2, 3 };
+List&lt;string&gt; friends = new List&lt;string&gt;() { "Chris", "Kathryn", "Bill" };
+
+// 2) Add items
+nameList.Add("Chris");
+nameList.Add("Kathryn");
+nameList.Add("Bill");
+
+// 3) Count &amp; Subscript access
+MessageBox.Show("The List has " + nameList.Count + " objects stored in it.");
+for (int index = 0; index &lt; nameList.Count; index++)
+    MessageBox.Show(nameList[index]);
+
+// 4) RemoveAt(index) vs Remove(value) -&gt; bool
+friends.RemoveAt(0);          // removes "Chris"
+friends.Remove("Bill");       // removes "Bill"
+if (!friends.Remove("Susan")) // returns false if not found
+    MessageBox.Show("Susan was not found.");
+
+// 5) IndexOf: returns index if found, or -1 if not found
+int position = nameList.IndexOf("Kathryn");
+if (position != -1)
+    MessageBox.Show("Kathryn was found at index " + position);
+else
+    MessageBox.Show("Kathryn was not found.");
+
+// Overloads of IndexOf (p.76-77):
+int p1 = nameList.IndexOf("Diane", 2);    // search from index 2 to end
+int p2 = nameList.IndexOf("Diane", 2, 5); // search range starting at index 2</pre>
+                  <p style="margin:0;"><strong>ملحوظة دقة على p.77:</strong> الشريحة وصفت الوسيط الثالث <code>5</code> في <code>IndexOf("Diane", 2, 5)</code> كـ ending index، لكن في مكتبة .NET الفعلية الوسيط الثالث هو <code>count</code> (عدد العناصر المفحوصة بدءًا من index 2). وفي كل الأحوال تمرير index خارج النطاق يرمي Exception.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- SEC 08 -->
+            <article class="study-section" id="sec-08">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>08 • EX. 12 (TEST SCORE LIST ★) &amp; EX. 13 (QUIZ APP)</span></div>
+                <span class="section-chrome-right">CH.6 SLIDES 78–93</span>
+              </div>
+              <div class="section-inner">
+                <h2>Example 12 — تطبيق <code>Test Score List</code> (أهم مثال عملي: File + <code>List&lt;int&gt;</code> + Methods ★)</h2>
+                <figure class="slide-fig">
+                  <img src="assets/lec6/p79_ex12_test_list.png" alt="Test Score List Application UI" loading="lazy" />
+                  <figcaption><span>واجهة Example 12: قراءة عدد غير محدد من الدرجات من ملف إلى List&lt;int&gt; وتحليلها</span><span class="font-meta">CH.6 P.79</span></figcaption>
+                </figure>
+                <div class="lab-box">
+                  <div class="lab-head"><span>EXAMPLE 12 • PRIORITY 1 (LIST) + PRIORITY 2 (FILE) MASTERPIECE</span><span class="source-tag">CH.6 P.80–84</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="TestScoreList_Ex12.cs">private void ReadScores(List&lt;int&gt; scoresList)
+{
+    try
+    {
+        StreamReader inputFile = File.OpenText("TestScores.txt");
+        while (!inputFile.EndOfStream)
+        {
+            scoresList.Add(int.Parse(inputFile.ReadLine()));
+        }
+        inputFile.Close();
+    }
+    catch (Exception ex) { MessageBox.Show(ex.Message); }
+}
+
+private void DisplayScores(List&lt;int&gt; scoresList)
+{
+    foreach (int score in scoresList)
+        testScoresListBox.Items.Add(score);
+}
+
+private double Average(List&lt;int&gt; scoresList)
+{
+    int total = 0;
+    foreach (int score in scoresList)
+        total += score;
+    return (double)total / scoresList.Count;
+}
+
+private int AboveAverage(List&lt;int&gt; scoresList)
+{
+    int numAbove = 0;
+    double avg = Average(scoresList);
+    foreach (int score in scoresList)
+        if (score &gt; avg) numAbove++;
+    return numAbove;
+}
+
+private int BelowAverage(List&lt;int&gt; scoresList)
+{
+    int numBelow = 0;
+    double avg = Average(scoresList);
+    foreach (int score in scoresList)
+        if (score &lt; avg) numBelow++;
+    return numBelow;
+}
+
+private void getScoresButton_Click(object sender, EventArgs e)
+{
+    List&lt;int&gt; scoresList = new List&lt;int&gt;();
+    ReadScores(scoresList);
+    DisplayScores(scoresList);
+
+    averageLabel.Text = Average(scoresList).ToString("n1");
+    aboveAverageLabel.Text = AboveAverage(scoresList).ToString();
+    belowAverageLabel.Text = BelowAverage(scoresList).ToString();
+}</pre>
+                  <p style="margin:0;"><strong>ليه المثال ده ذهب للامتحان؟</strong> عكس Example 7 اللي كان مقيد بـ <code>SIZE = 5</code> في Array، هنا <code>List&lt;int&gt;</code> بتقرأ <strong>أي عدد</strong> من الدرجات من الملف بـ <code>scoresList.Add(...)</code>، وبتمرّر الـ <code>List&lt;int&gt;</code> كباراميتر للدوال بالمرجع تلقائيًا، وتستخدم <code>scoresList.Count</code> لحساب المتوسط وعدد الدرجات أعلى وأقل من المتوسط.</p>
+                </div>
+
+                <h2>Example 13 — تطبيق الاختبارات <code>Quiz Application</code> (p.85–92 &amp; Sheet 5&amp;6)</h2>
+                <figure class="slide-fig">
+                  <img src="assets/lec6/p86_ex13_quiz.png" alt="Quiz Application UI" loading="lazy" />
+                  <figcaption><span>واجهة Example 13: أسئلة في 1D Array + اختيارات في 2D Array + إجابات صحيحة في int[]</span><span class="font-meta">CH.6 P.86</span></figcaption>
+                </figure>
+                <div class="lab-box">
+                  <div class="lab-head"><span>EXAMPLE 13 • PARALLEL 1D &amp; 2D ARRAYS QUIZ APP</span><span class="source-tag">CH.6 P.89–92 + SHEET 5&amp;6</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="QuizApp_Ex13.cs">string[] questions = {
+    "What is the default value of an int array in C#?",
+    "Which method is used to sort an array in C#?",
+    "What is the index of the first element in an array?",
+    "How do you declare a single-dimensional array in C#?"
+};
+
+string[,] options = {
+    { "0", "null", "-1", "Depends on the compiler" },
+    { "Array.Reverse", "Array.Sort", "Array.Clear", "Array.Copy" },
+    { "-1", "1", "0", "It varies" },
+    { "int[] arr = new int[5];", "int arr = new int[5];", "int[] arr;", "Array arr= new Array(5);" }
+};
+
+int[] correctAnswers = { 0, 1, 2, 0 }; // Indices of the correct options
+int currentQuestionIndex = 0;
+
+public Form1()
+{
+    InitializeComponent();
+    LoadQuestion(currentQuestionIndex);
+}
+
+private void LoadQuestion(int questionIndex)
+{
+    lblQuestion.Text = questions[questionIndex];
+    rbOption1.Text = options[questionIndex, 0];
+    rbOption2.Text = options[questionIndex, 1];
+    rbOption3.Text = options[questionIndex, 2];
+    rbOption4.Text = options[questionIndex, 3];
+    lblFeedback.Text = "";
+    ClearSelection();
+}
+
+private void ClearSelection()
+{
+    rbOption1.Checked = false; rbOption2.Checked = false;
+    rbOption3.Checked = false; rbOption4.Checked = false;
+}
+
+private void btnSubmit_Click(object sender, EventArgs e)
+{
+    int selectedAnswer = -1;
+    if (rbOption1.Checked) selectedAnswer = 0;
+    else if (rbOption2.Checked) selectedAnswer = 1;
+    else if (rbOption3.Checked) selectedAnswer = 2;
+    else if (rbOption4.Checked) selectedAnswer = 3;
+
+    if (selectedAnswer == -1)
+        lblFeedback.Text = "Please select an option!";
+    else if (selectedAnswer == correctAnswers[currentQuestionIndex])
+    {
+        lblFeedback.Text = "Correct!";
+        lblFeedback.ForeColor = System.Drawing.Color.Green;
+    }
+    else
+    {
+        lblFeedback.Text = "Incorrect!";
+        lblFeedback.ForeColor = System.Drawing.Color.Red;
+    }
+}
+
+private void btnNext_Click(object sender, EventArgs e)
+{
+    currentQuestionIndex++;
+    if (currentQuestionIndex &lt; questions.Length)
+        LoadQuestion(currentQuestionIndex);
+    else
+    {
+        lblQuestion.Text = "You have completed the quiz!";
+        rbOption1.Visible = false; rbOption2.Visible = false;
+        rbOption3.Visible = false; rbOption4.Visible = false;
+        btnSubmit.Enabled = false;
+        btnNext.Enabled = false;
+    }
+}</pre>
+                  <p style="margin:0;"><strong>شرح الفكرة:</strong> 3 مصفوفات متوازية مرتبطة بنفس المؤشر <code>currentQuestionIndex</code>: نص السؤال في <code>questions[i]</code>، اختياراته الأربعة في صف <code>options[i, 0..3]</code>، ورقم الاختيار الصحيح في <code>correctAnswers[i]</code>. ولما تخلص الأسئلة، نخفي الـ RadioButtons ونعطّل الأزرار بـ <code>Enabled = false</code>.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: HANDS-ON PRACTICE ARENA + SHEET 5 & 6 ASSIGNMENTS -->
+      <section class="view-panel" id="panel-practice">
+        <div class="workspace">
+          <div class="reading-column">
+            <div class="practice-arena-banner">
+              <div class="chapter-banner-meta">★ ESSENTIAL HANDS-ON LAB • PRIORITY 1 (LISTS) + SHEET 5 &amp; 6</div>
+              <h2 style="margin:6px 0 4px; font-family:var(--font-en); direction:ltr; text-align:left;">Hands-On Practice &amp; Sheet 5 &amp; 6 Deliveries</h2>
+              <div class="banner-ar" style="font-size:1.08rem; font-weight:700;">مطلوب تسليمات Sheet 5 &amp; 6 (فكرة المطلوب فقط بدون حل جاهز) + خطة تطبيق عملي</div>
+            </div>
+
+            <article class="study-section">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>SECTION ASSIGNMENTS • تسليمات Sheet 5 &amp; 6 (فكرة المطلوب فقط)</span></div>
+                <span class="section-chrome-right">SHEET 5 &amp; 6 (FILES 1–4)</span>
+              </div>
+              <div class="section-inner">
+                <div class="assignment-card">
+                  <div class="assignment-head"><span>📌 تسليمة 1 — Total Sales from Sales.txt into Array (Sheet 5&amp;6_1 #1)</span><span class="source-tag">ASSIGNMENT</span></div>
+                  <p style="margin:0;"><strong>المطلوب في التسليمة:</strong> قراءة قيم المبيعات من ملف <code>Sales.txt</code> وتخزينها في Array، ثم عرض عناصر المصفوفة داخل <code>ListBox</code>، وحساب وعرض إجمالي (Total) المبيعات.</p>
+                </div>
+
+                <div class="assignment-card">
+                  <div class="assignment-head"><span>📌 تسليمة 2 — Sales Analysis Extension (Sheet 5&amp;6_1 #2)</span><span class="source-tag">ASSIGNMENT</span></div>
+                  <p style="margin:0;"><strong>المطلوب في التسليمة:</strong> تطوير التسليمة السابقة لعرض 3 إحصائيات إضافية للمصفوفة: <strong>المتوسط (Average)</strong>، <strong>أكبر قيمة (Largest)</strong>، و<strong>أصغر قيمة (Smallest)</strong>.</p>
+                </div>
+
+                <div class="assignment-card" style="margin-bottom:0;">
+                  <div class="assignment-head"><span>📌 تسليمة 3 — تطبيقات Sheet 5&amp;6 (2–4): Seating Chart, Colonies, Reset Array, Test Average &amp; Quiz</span><span class="source-tag">SHEET LABS</span></div>
+                  <p style="margin:0;"><strong>المطلوب عمليًا:</strong> تنفيذ تطبيقات الشيت بنفسك في Visual Studio (خريطة المقاعد 2D، البحث الخطي <code>sequentialSearch</code>، تمرير 1D Array لتصفيرها وشرح السبب، متوسط الدرجات من ملف، وتطبيق Quiz بنسخة Sheet 5&amp;6_1).</p>
+                </div>
+              </div>
+            </article>
+
+            <div class="practice-card">
+              <div class="practice-head"><span>🛠️ متابعة تنفيذك العملي للمحاضرة السادسة (★ Priority 1: Lists)</span><span class="font-meta practice-progress-text">0%</span></div>
+              <div class="progress-track" style="margin-bottom:14px;"><div class="progress-fill practice-progress-fill"></div></div>
+              <ul class="practice-checklist">
+                <li><label><input type="checkbox" data-check-id="l6_1" /><span>طبّقت <code>Example 12 (Test Score List: File → List&lt;int&gt; → ListBox + Average/Above/Below)</code> بالكامل بيدي.</span></label></li>
+                <li><label><input type="checkbox" data-check-id="l6_2" /><span>جرّبت عمليات <code>List&lt;T&gt;</code> الخمسة: <code>Add</code>, <code>Count</code>, <code>Remove</code>, <code>RemoveAt</code>, <code>IndexOf</code> وميّزتها عن <code>ListBox</code>.</span></label></li>
+                <li><label><input type="checkbox" data-check-id="l6_3" /><span>طبّقت <code>Example 10 (2D Marks + using StreamWriter + File.ReadAllLines)</code> و <code>Example 8 (SelectionSort)</code>.</span></label></li>
+                <li><label><input type="checkbox" data-check-id="l6_4" /><span>بدأت حل تسليمتي <strong>Total Sales</strong> و <strong>Sales Analysis</strong> من Sheet 5 &amp; 6 بنفسي.</span></label></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="gazette-footer">
+        VISUAL PROGRAMMING MASTER STUDY EDITION • <strong>LECTURE 06 (CHAPTER 6 + SHEET 5 &amp; 6)</strong> • ★ PRIORITY 1: LISTS • ZERO OMISSION + REAL PDF FIGURES
+      </footer>
+    </div>
+  </div>
+
+  <script src="shared/gazette-vp.js"></script>
+  <script>
+    window.renderWindingRoadmap("lec6-roadmap-svg", {
+      kicker: "LECTURE 06 • DR. SARA TARIK • CHAPTER 6 + SHEET 5 & 6",
+      practiceTitle: "التطبيق العملي",
+      practiceSub: "05 • SHEET 5 & 6 TASKS ⚡",
+      stations: [
+        { ar: "أساسيات 1D Arrays", meta: "01 • BASICS, FOREACH & IO (p.2–19)", sub: "التعريف و Length و foreach • ربط المصفوفات بالملفات", tab: "part1", sec: "sec-01", practical: true },
+        { ar: "البحث والترتيب والمقارنة", meta: "02 • REF, SEARCH & SORT (p.20–48)", sub: "تمرير Arrays و ref • البحث والمقارنة و SelectionSort", tab: "part2", sec: "sec-03", practical: true },
+        { ar: "2D و Jagged Arrays", meta: "03 • 2D, USING IO & JAGGED (p.49–67)", sub: "Seating Chart (Ex. 9) • using IO و Jagged (Ex. 10–11)", tab: "part3", sec: "sec-05", practical: true },
+        { ar: "List<T> ★ Priority 1", meta: "04 • LIST COLLECTION & QUIZ (p.68–93)", sub: "★ Add/Remove/IndexOf • Test Score List و Quiz App", tab: "part4", sec: "sec-07", practical: true }
+      ]
+    });
+  </script>
+</body>
+</html>

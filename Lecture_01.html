@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lecture 01 — Introduction to Visual C# | Visual Programming Gazette</title>
+
+  <!-- Locked Editorial Typography (Separate <link> Requests) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anaheim:wght@400..800&family=Firjar:wght@100..800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Saira+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=bespoke-serif@400,500,700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="shared/gazette-vp.css" />
+</head>
+<body>
+  <div id="page-root" class="page-root" data-theme="light" data-lecture="lec1">
+
+    <!-- TOP UTILITY BAR -->
+    <div class="gazette-shell-top">
+      <div class="top-utility-bar">
+        <span>VISUAL PROGRAMMING • LECTURE 01 (CHAPTER 1 + SHEET 1)</span>
+        <div class="lec-switcher" aria-label="التنقل بين المحاضرات">
+          <a class="lec-dot-link" href="index.html" title="الصفحة الرئيسية للكورس">⌂</a>
+          <a class="lec-dot-link active" href="Lecture_01.html">L1</a>
+          <a class="lec-dot-link" href="Lecture_02.html">L2</a>
+          <a class="lec-dot-link" href="Lecture_03.html">L3</a>
+          <a class="lec-dot-link" href="Lecture_04.html">L4</a>
+          <a class="lec-dot-link" href="Lecture_05.html">L5</a>
+          <a class="lec-dot-link" href="Lecture_06.html">L6</a>
+          <a class="lec-dot-link" href="Lecture_07.html">L7</a>
+          <a class="lec-dot-link" href="Lecture_08.html">L8</a>
+        </div>
+        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleTheme(event)" aria-label="تبديل الوضع الليلي والنهاري">
+          <span id="theme-toggle-icon" data-role="theme-icon">🌙</span>
+          <span id="theme-toggle-label" data-role="theme-label">الوضع الليلي</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- SECTION 1: COMPACT MINIMAL HERO MASTHEAD -->
+    <header class="masthead" aria-label="Lecture 1 Hero">
+      <div class="masthead-bg" aria-hidden="true">
+        <img class="masthead-bg-img" src="assets/hero/lec1.png" alt="Lecture 1 — Introduction to Visual C#" loading="eager" decoding="async" />
+      </div>
+      <div class="masthead-overlay">
+        <h1 class="masthead-title">Introduction to Visual C#</h1>
+      </div>
+    </header>
+
+    <div class="gazette-shell">
+
+      <!-- LECTURE 6-TAB QUICK NAVIGATION -->
+      <nav class="quick-links-wrap" aria-label="أقسام المحاضرة الأولى">
+        <div class="quick-links-label">
+          <span>LECTURE 01 NAVIGATION • خريطة وأقسام المحاضرة الأولى</span>
+          <span class="font-meta">6 GAZETTE EDITION SECTIONS</span>
+        </div>
+        <div class="quick-links-grid" id="lecture-nav">
+          <button type="button" class="nav-tab active" data-tab="roadmap">
+            <div><span class="tab-title">خريطة المحاضرة</span><span class="tab-sub">00 • ROADMAP ★</span></div>
+            <span class="tab-arrow">★</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="part1">
+            <div><span class="tab-title">البيئة والنماذج</span><span class="tab-sub">01 • IDE &amp; FORMS</span></div>
+            <span class="tab-arrow">↗</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="part2">
+            <div><span class="tab-title">الأدوات والكود</span><span class="tab-sub">02 • BUTTON &amp; C#</span></div>
+            <span class="tab-arrow">↗</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="part3">
+            <div><span class="tab-title">Hello World + Label</span><span class="tab-sub">03 • APP 1 &amp; EX.1</span></div>
+            <span class="tab-arrow">↗</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="part4">
+            <div><span class="tab-title">PictureBox و Close</span><span class="tab-sub">04 • EX.2–4 &amp; END</span></div>
+            <span class="tab-arrow">↗</span>
+          </button>
+          <button type="button" class="nav-tab practice-tab" data-tab="practice">
+            <div><span class="tab-title">التطبيق العملي</span><span class="tab-sub">05 • HANDS-ON LAB ★</span></div>
+            <span class="tab-arrow">⚡</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- ====================================================================
+           TAB 0 (DEFAULT VIEW): DEDICATED WINDING BOARD-GAME ROADMAP
+           ==================================================================== -->
+      <section class="view-panel active" id="panel-roadmap" aria-label="خريطة المحاضرة الأولى">
+        <div class="board-roadmap-wrap">
+          <div class="board-chrome">
+            <div class="section-chrome-left">
+              <span class="sidebar-dots" aria-hidden="true"><span></span><span></span></span>
+              <span>LECTURE 01 ROADMAP • CLICK ANY STATION TO JUMP</span>
+            </div>
+            <span class="section-chrome-right">CHAPTER 1 (SLIDES 1–104) + SHEET 1</span>
+          </div>
+
+          <div class="board-canvas">
+            <div id="lec1-roadmap-svg" style="width:100%; display:flex; justify-content:center;"></div>
+            <div class="board-cta-bar">
+              <button type="button" class="btn-editorial primary" onclick="openLectureTab('part1', 'sec-01')">ابدأ الشرح من المحطة 01 ↗</button>
+              <button type="button" class="btn-editorial" onclick="openLectureTab('practice')">انتقل للتطبيق العملي باليد ⚡</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TAB 1 (PART 1): VISUAL STUDIO IDE & FORMS (SLIDES 2–26)
+           ==================================================================== -->
+      <section class="view-panel" id="panel-part1">
+        <div class="workspace with-sidebar">
+          <aside class="editorial-sidebar" aria-label="فهرس القسم الأول">
+            <div class="sidebar-header">
+              <span>PART 01 • IDE &amp; FORMS</span>
+              <span class="sidebar-dots" aria-hidden="true"><span></span><span></span></span>
+            </div>
+            <div class="sidebar-body">
+              <div class="scope-pill">Chapter 1 — PDF Pages 2–26</div>
+              <ul class="toc-list">
+                <li><a class="toc-link" href="#sec-01"><span class="toc-code"><span>01 • IDE</span><span>p.2–19</span></span><span class="toc-title">Visual Studio والمشاريع والنوافذ</span></a></li>
+                <li><a class="toc-link" href="#sec-02"><span class="toc-code"><span>02 • FORMS</span><span>p.20–26</span></span><span class="toc-title">النماذج والخصائص (Name vs Text)</span></a></li>
+                <li><a class="toc-link" href="#" onclick="openLectureTab('part2','sec-03');return false;"><span class="toc-code"><span>NEXT ➔</span><span>PART 02</span></span><span class="toc-title">انتقل للأدوات وبنية كود C#</span></a></li>
+              </ul>
+              <div class="progress-box">
+                <div class="progress-label"><span>تطبيقك العملي</span><span class="practice-progress-text" dir="ltr">0 / 10 (0%)</span></div>
+                <div class="progress-track"><div class="progress-fill practice-progress-fill"></div></div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="reading-column">
+            <div class="chapter-banner">
+              <div class="chapter-banner-meta">PART 01 • CHAPTER 1 (SLIDES 2–26)</div>
+              <h2>Visual Studio IDE, Projects &amp; Forms</h2>
+              <div class="banner-ar">البيئة التطويرية Visual Studio، إنشاء مشروعك الأول، النوافذ الأساسية، وخصائص النموذج Form1</div>
+            </div>
+
+            <!-- SECTION 01 -->
+            <article class="study-section" id="sec-01">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>STATION 01 • VISUAL STUDIO IDE</span></div>
+                <span class="section-chrome-right">SOURCE: CHAPTER 1 — PDF PAGES 2–19</span>
+              </div>
+              <div class="section-inner">
+                <h3 class="section-headline-en">Getting Started with Visual Studio &amp; New Projects</h3>
+                <div class="section-headline-ar">التعرف على Visual Studio وإنشاء مشروع Windows Forms جديد</div>
+
+                <div class="units-stack">
+                  <div class="micro-unit">
+                    <div class="micro-unit-bar">
+                      <span class="micro-unit-title">1.1 Visual Studio IDE &amp; Creating a New Project</span>
+                      <span class="source-tag">Chapter 1 — PDF Pages 2–7</span>
+                    </div>
+                    <div class="concept-en">
+                      <span class="block-kicker">ORIGINAL CONCEPT</span>
+                      <ul class="verbatim-list">
+                        <li><strong>Visual Studio</strong> provides a collection of tools to build Visual C# applications. It is a professional <strong>integrated development environment (IDE)</strong> providing tools for <strong>creating, testing, and debugging</strong> software (also supports <strong>Visual Basic</strong> and <strong>C++</strong>).</li>
+                        <li><strong>Steps:</strong> (1) Open Visual Studio → select <code>Create a new project</code>. (2) Select <code>Windows Forms Application</code> + <code>Visual C#</code> → click <code>Next</code>. (3) Default name is <code>WindowsFormsApp1</code>; set <code>Project Name</code> (e.g., <code>MyFirstProject</code>), <code>Location</code>, and keep <code>Solution name</code> equal to project name. (4) Click <code>Create</code>; <code>"MyFirstProject"</code> appears in the title bar.</li>
+                      </ul>
+                    </div>
+                    <div class="micro-ar">
+                      <div class="ar-block">
+                        <div class="ar-block-title">💡 افهم الفكرة قبل ما تضغط</div>
+                        <div class="ar-block-content">
+                          بدل ما تستخدم كذا برنامج منفصل، <strong>Visual Studio (IDE)</strong> بيجمعلك كل حاجة في شاشة واحدة: تصميم الواجهة (Creating)، التجربة (Testing)، واكتشاف الأخطاء (Debugging). شوف بالصور الحقيقية من المحاضرة خطوات إنشاء أول مشروع:
+                        </div>
+                      </div>
+
+                      <div class="slide-fig-grid cols-2">
+                        <figure class="slide-fig">
+                          <img src="assets/lec1/p03_new_project.png" alt="Create a new project in Visual Studio" loading="lazy" />
+                          <figcaption><span>1) اختيار Create a new project</span><span class="font-meta">PDF P.3</span></figcaption>
+                        </figure>
+                        <figure class="slide-fig">
+                          <img src="assets/lec1/p04_winforms_template.png" alt="Select Windows Forms Application Visual C#" loading="lazy" />
+                          <figcaption><span>2) اختيار Windows Forms App (Visual C#)</span><span class="font-meta">PDF P.4</span></figcaption>
+                        </figure>
+                        <figure class="slide-fig">
+                          <img src="assets/lec1/p05_project_name.png" alt="Project Name MyFirstProject and Location" loading="lazy" />
+                          <figcaption><span>3) تسمية المشروع MyFirstProject والـ Solution</span><span class="font-meta">PDF P.5</span></figcaption>
+                        </figure>
+                        <figure class="slide-fig">
+                          <img src="assets/lec1/p07_vs_created.png" alt="Visual Studio opened with MyFirstProject" loading="lazy" />
+                          <figcaption><span>4) فتح البيئة وظهور اسم المشروع في الشريط العلوي</span><span class="font-meta">PDF P.7</span></figcaption>
+                        </figure>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="micro-unit">
+                    <div class="micro-unit-bar">
+                      <span class="micro-unit-title">1.2 Visual Studio Windows, Auto Hide, Toolbox, ToolTips &amp; Designer</span>
+                      <span class="source-tag">Chapter 1 — PDF Pages 8–19</span>
+                    </div>
+                    <div class="concept-en">
+                      <span class="block-kicker">ORIGINAL CONCEPT</span>
+                      <ul class="verbatim-list">
+                        <li><strong>3 Core Windows:</strong> <code>Designer window</code>, <code>Solution Explorer window</code>, and <code>Properties window</code>. Restore hidden ones via <code>View → Solution Explorer</code> or <code>View → Properties</code>.</li>
+                        <li><strong>Auto Hide:</strong> Controlled by the <strong>pushpin icon</strong> in a window's title bar; collapses windows into edge tabs (e.g., right edge) to give more room for forms and code.</li>
+                        <li><strong>Toolbox:</strong> Typically on the left side; lets you pick GUI controls (<code>Button</code>, <code>Label</code>, <code>TextBox</code>...).</li>
+                        <li><strong>ToolTips:</strong> Small box popping up when hovering over a button for a few seconds describing its function (e.g., <code>Save All</code>).</li>
+                        <li><strong>Projects &amp; Solutions (p. 6 &amp; 17):</strong> A <strong>Project</strong> is a single Visual C# application (code + images). A <strong>Solution</strong> is a container holding one or more projects (large orgs may group related projects; here each project has its own solution with the same name).</li>
+                        <li><strong>Displaying the Designer (p. 18–19):</strong> If an opened project shows no form, right-click <code>Form1.cs</code> in Solution Explorer → click <code>View Designer</code>.</li>
+                      </ul>
+                    </div>
+                    <div class="micro-ar">
+                      <figure class="slide-fig">
+                        <img src="assets/lec1/p08_vs_windows.png" alt="Visual Studio Environment Windows" loading="lazy" />
+                        <figcaption><span>النوافذ الثلاثة الأساسية: Designer في المنتصف، و Solution Explorer و Properties على اليمين</span><span class="font-meta">PDF P.8</span></figcaption>
+                      </figure>
+
+                      <div class="slide-fig-grid cols-2">
+                        <figure class="slide-fig">
+                          <img src="assets/lec1/p11_autohide_tabs.png" alt="Auto Hide tabs along right edge" loading="lazy" />
+                          <figcaption><span>ميزة Auto Hide: النوافذ تتحول لتبويبات جانبية لتوسيع المساحة</span><span class="font-meta">PDF P.11</span></figcaption>
+                        </figure>
+                        <figure class="slide-fig">
+                          <img src="assets/lec1/p15_toolbox_open.png" alt="Toolbox opened on the left" loading="lazy" />
+                          <figcaption><span>صندوق الأدوات Toolbox مفتوحًا على اليسار</span><span class="font-meta">PDF P.15</span></figcaption>
+                        </figure>
+                        <figure class="slide-fig">
+                          <img src="assets/lec1/p16_tooltip.png" alt="ToolTip on Save All button" loading="lazy" />
+                          <figcaption><span>ToolTip: مربع وصف يظهر عند الوقوف بالماوس على أي زر</span><span class="font-meta">PDF P.16</span></figcaption>
+                        </figure>
+                        <figure class="slide-fig">
+                          <img src="assets/lec1/p19_view_designer.png" alt="Right-click Form1.cs then View Designer" loading="lazy" />
+                          <figcaption><span>إظهار المصمم: كليك يمين على Form1.cs ← View Designer</span><span class="font-meta">PDF P.19</span></figcaption>
+                        </figure>
+                      </div>
+
+                      <figure class="slide-fig">
+                        <img src="assets/lec1/p12_toolbar.jpeg" alt="Visual Studio Standard Toolbar" loading="lazy" />
+                        <figcaption><span>شريط القوائم (Menu Bar) وشريط الأدوات القياسي (Standard Toolbar)</span><span class="font-meta">PDF P.12</span></figcaption>
+                      </figure>
+
+                      <div class="table-wrap">
+                        <table class="editorial-table">
+                          <thead>
+                            <tr><th>Toolbar Button</th><th>Original Description (PDF p. 13)</th><th>الوظيفة</th></tr>
+                          </thead>
+                          <tbody>
+                            <tr><td class="font-en"><strong>Navigate Backward</strong></td><td class="font-en">Moves to the previously active tab in the <em>Designer</em> window</td><td>الرجوع للتبويب السابق</td></tr>
+                            <tr><td class="font-en"><strong>Navigate Forward</strong></td><td class="font-en">Moves to the next active tab in the <em>Designer</em> window</td><td>الانتقال للتبويب التالي</td></tr>
+                            <tr><td class="font-en"><strong>New Project</strong></td><td class="font-en">Starts a new project</td><td>إنشاء مشروع جديد</td></tr>
+                            <tr><td class="font-en"><strong>Open File</strong></td><td class="font-en">Opens an existing file</td><td>فتح ملف موجود</td></tr>
+                            <tr><td class="font-en"><strong>Save</strong></td><td class="font-en">Saves the file named by <em>filename</em></td><td>حفظ الملف المفتوح فقط</td></tr>
+                            <tr><td class="font-en"><strong>Save All</strong></td><td class="font-en">Saves all the files in the current project</td><td>حفظ كل ملفات المشروع</td></tr>
+                            <tr><td class="font-en"><strong>Undo</strong></td><td class="font-en">Undoes the most recent operation</td><td>تراجع عن آخر خطوة</td></tr>
+                            <tr><td class="font-en"><strong>Redo</strong></td><td class="font-en">Redoes the most recently undone operation</td><td>إعادة الخطوة المتراجع عنها</td></tr>
+                            <tr><td class="font-en"><strong>Solution Configurations</strong></td><td class="font-en">Configures your project's executable code</td><td>ضبط إعدادات بناء الكود</td></tr>
+                            <tr><td class="font-en"><strong>Solution Platform</strong></td><td class="font-en">Lets you select the platform on which the application will run</td><td>تحديد منصة التشغيل</td></tr>
+                            <tr><td class="font-en"><strong>Start Debugging</strong></td><td class="font-en">Starts debugging (running) your program</td><td>تشغيل البرنامج (<code>F5</code>)</td></tr>
+                            <tr><td class="font-en"><strong>Find</strong></td><td class="font-en">Searches for text in your application code</td><td>البحث داخل الكود</td></tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- SECTION 02 -->
+            <article class="study-section" id="sec-02">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>STATION 02 • FORMS &amp; PROPERTIES WINDOW</span></div>
+                <span class="section-chrome-right">SOURCE: CHAPTER 1 — PDF PAGES 20–26</span>
+              </div>
+              <div class="section-inner">
+                <h3 class="section-headline-en">Forms, Bounding Box, Sizing Handles &amp; Properties</h3>
+                <div class="section-headline-ar">النموذج Form1، إطار التحديد Bounding Box، نافذة الخصائص، والفرق بين Name و Text</div>
+
+                <div class="micro-unit">
+                  <div class="micro-unit-bar">
+                    <span class="micro-unit-title">2.1 Form1, Bounding Box, Size &amp; Text vs Name</span>
+                    <span class="source-tag">Chapter 1 — PDF Pages 20–26</span>
+                  </div>
+                  <div class="concept-en">
+                    <span class="block-kicker">ORIGINAL CONCEPT</span>
+                    <ul class="verbatim-list">
+                      <li>A new project starts with a blank form named <code>Form1</code> (initial size: <code>300</code> pixels wide by <code>300</code> pixels high).</li>
+                      <li><strong>Bounding box:</strong> Thin dotted line indicating the object is selected and ready for editing, with <strong>sizing handles</strong> on the right edge, bottom edge, and lower-right corner.</li>
+                      <li><strong>Properties window:</strong> Top shows selected object's name (<code>Form1</code>); scrollable 2-column list (left = property name, right = value).</li>
+                      <li><strong><code>Text</code> vs <code>Name</code>:</strong> <code>Text</code> determines the form's title bar text. Changing <code>Text</code> to <code>MyFirstProgram</code> <strong>does NOT change the form's name</strong> (still <code>Form1</code>).</li>
+                      <li><strong>Resizing via <code>Size</code> property (p. 26):</strong> Select <code>Form1</code> → locate <code>Size</code> → delete current value → type <code>400, 100</code> and press Enter.</li>
+                    </ul>
+                  </div>
+                  <div class="micro-ar">
+                    <div class="slide-fig-grid cols-2">
+                      <figure class="slide-fig">
+                        <img src="assets/lec1/p21_bounding_box.png" alt="Form bounding box and sizing handles" loading="lazy" />
+                        <figcaption><span>إطار التحديد (Bounding Box) ومقابض التحجيم (Sizing Handles)</span><span class="font-meta">PDF P.21</span></figcaption>
+                      </figure>
+                      <figure class="slide-fig">
+                        <img src="assets/lec1/p23_properties_window.png" alt="Properties window showing Form1" loading="lazy" />
+                        <figcaption><span>نافذة Properties: عمود اسم الخاصية يسارًا وقيمتها يمينًا</span><span class="font-meta">PDF P.23</span></figcaption>
+                      </figure>
+                    </div>
+                    <figure class="slide-fig">
+                      <img src="assets/lec1/p25_form_text_changed.png" alt="Form Text changed to MyFirstProgram while Name stays Form1" loading="lazy" />
+                      <figcaption><span>لاحظ: تغيّر العنوان في الشريط إلى MyFirstProgram بينما الاسم البرمجي ما زال Form1!</span><span class="font-meta">PDF P.25</span></figcaption>
+                    </figure>
+
+                    <div class="callout-box warning" style="margin-bottom:0;">
+                      <span class="callout-label">SOURCE DISCREPANCY NOTE (PDF P. 26)</span><br />
+                      في الصفحة 26 الأصلية: ذكرت المقدمة <em>"400 pixels wide by 200 pixels high"</em> بينما ذكرت الخطوة (3) كتابة <code>400, 100</code> — تم توثيق النصين كما وردا بالمصدر.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- HANDS-ON PRACTICE BOX 1 -->
+                <div class="practice-card">
+                  <div class="practice-head">
+                    <span>🛠️ طبّق بإيدك دلوقتي في Visual Studio (مهمة الجزء الأول)</span>
+                    <span class="font-meta">TRY IT NOW</span>
+                  </div>
+                  <ul class="practice-checklist">
+                    <li><label><input type="checkbox" data-check-id="p1_1" /><span>افتح Visual Studio وأنشئ مشروع Windows Forms جديد باسم <code>MyFirstProject</code> وتأكد من ظهوره في الـ Title Bar.</span></label></li>
+                    <li><label><input type="checkbox" data-check-id="p1_2" /><span>جرّب الضغط على أيقونة الدبوس (Auto Hide) لـ Solution Explorer وارجع ثبّتها تاني، ثم غيّر <code>Form1.Text</code> إلى <code>MyFirstProgram</code> وغيّر <code>Size</code> إلى <code>400, 200</code>.</span></label></li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TAB 2 (PART 2): CONTROLS, NAMING RULES & C# CODE (SLIDES 27–51)
+           ==================================================================== -->
+      <section class="view-panel" id="panel-part2">
+        <div class="workspace with-sidebar">
+          <aside class="editorial-sidebar" aria-label="فهرس القسم الثاني">
+            <div class="sidebar-header">
+              <span>PART 02 • CONTROLS &amp; C#</span>
+              <span class="sidebar-dots" aria-hidden="true"><span></span><span></span></span>
+            </div>
+            <div class="sidebar-body">
+              <div class="scope-pill">Chapter 1 — PDF Pages 27–51</div>
+              <ul class="toc-list">
+                <li><a class="toc-link" href="#sec-03"><span class="toc-code"><span>03 • BUTTON</span><span>p.27–36</span></span><span class="toc-title">الأدوات، Button، وقواعد التسمية</span></a></li>
+                <li><a class="toc-link" href="#sec-04"><span class="toc-code"><span>04 • C# CODE</span><span>p.37–51</span></span><span class="toc-title">بنية Form1.cs والـ Event Handler</span></a></li>
+                <li><a class="toc-link" href="#" onclick="openLectureTab('part3','sec-05');return false;"><span class="toc-code"><span>NEXT ➔</span><span>PART 03</span></span><span class="toc-title">انتقل لتطبيق Hello World و Label</span></a></li>
+              </ul>
+              <div class="progress-box">
+                <div class="progress-label"><span>تطبيقك العملي</span><span class="practice-progress-text" dir="ltr">0 / 10 (0%)</span></div>
+                <div class="progress-track"><div class="progress-fill practice-progress-fill"></div></div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="reading-column">
+            <div class="chapter-banner">
+              <div class="chapter-banner-meta">PART 02 • CHAPTER 1 (SLIDES 27–51)</div>
+              <h2>Controls, C# Naming Rules &amp; Event Handlers</h2>
+              <div class="banner-ar">إضافة الأزرار، قواعد أسماء الأدوات (Identifiers &amp; camelCase)، ملفات .cs، وأول Event Handler</div>
+            </div>
+
+            <!-- SECTION 03 -->
+            <article class="study-section" id="sec-03">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>STATION 03 • BUTTON CONTROL &amp; NAMING RULES</span></div>
+                <span class="section-chrome-right">SOURCE: CHAPTER 1 — PDF PAGES 27–36</span>
+              </div>
+              <div class="section-inner">
+                <h3 class="section-headline-en">Adding Controls, Button Naming &amp; camelCase</h3>
+                <div class="section-headline-ar">إضافة وتحريك وحذف الأدوات، تسمية الـ Button، وقواعد الـ Identifiers في C#</div>
+
+                <div class="units-stack">
+                  <div class="micro-unit">
+                    <div class="micro-unit-bar">
+                      <span class="micro-unit-title">3.1 Adding, Moving, Deleting &amp; Renaming Button Controls</span>
+                      <span class="source-tag">Chapter 1 — PDF Pages 27–33</span>
+                    </div>
+                    <div class="concept-en">
+                      <span class="block-kicker">ORIGINAL CONCEPT</span>
+                      <ul class="verbatim-list">
+                        <li><strong>Add:</strong> Double-click control in Toolbox OR click and drag onto form.</li>
+                        <li><strong>Move:</strong> Hover inside control until cursor becomes a <strong>four-headed arrow</strong>, then click and drag. <strong>Delete:</strong> Select control and press <code>Delete</code>.</li>
+                        <li><strong>Button Control:</strong> Default names <code>button1</code>, <code>button2</code>, <code>button3</code>; initially <code>Text</code> equals <code>Name</code>. Always rename <code>Name</code> at the top of Properties window to reflect purpose (e.g., <code>calculateTaxButton</code>).</li>
+                      </ul>
+                    </div>
+                    <div class="micro-ar">
+                      <div class="slide-fig-grid cols-2">
+                        <figure class="slide-fig">
+                          <img src="assets/lec1/p28_add_button.png" alt="Adding a Button from Toolbox" loading="lazy" />
+                          <figcaption><span>إضافة زر Button من الـ Toolbox إلى النموذج</span><span class="font-meta">PDF P.28</span></figcaption>
+                        </figure>
+                        <figure class="slide-fig">
+                          <img src="assets/lec1/p30_three_buttons.png" alt="Default button1, button2, button3" loading="lazy" />
+                          <figcaption><span>الأسماء الافتراضية button1, button2, button3</span><span class="font-meta">PDF P.30</span></figcaption>
+                        </figure>
+                        <figure class="slide-fig">
+                          <img src="assets/lec1/p31_button_text.png" alt="Changing Button Text property" loading="lazy" />
+                          <figcaption><span>تغيير خاصية Text لتحديث النص الظاهر على الزر</span><span class="font-meta">PDF P.31</span></figcaption>
+                        </figure>
+                        <figure class="slide-fig">
+                          <img src="assets/lec1/p33_button_name.png" alt="Renaming Button Name to calculateTaxButton" loading="lazy" />
+                          <figcaption><span>تغيير خاصية Name إلى calculateTaxButton</span><span class="font-meta">PDF P.33</span></figcaption>
+                        </figure>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="micro-unit">
+                    <div class="micro-unit-bar">
+                      <span class="micro-unit-title">3.2 C# Identifier Rules &amp; camelCase Convention</span>
+                      <span class="source-tag">Chapter 1 — PDF Pages 34–36</span>
+                    </div>
+                    <div class="concept-en">
+                      <span class="block-kicker">ORIGINAL CONCEPT</span>
+                      <ul class="verbatim-list">
+                        <li><strong>3 C# Identifier Rules:</strong> (1) First char must be <code>a–z</code>, <code>A–Z</code>, or <code>_</code>. (2) Subsequent chars may be <code>a–z</code>, <code>A–Z</code>, <code>0–9</code>, or <code>_</code>. (3) Cannot contain spaces.</li>
+                        <li><strong>camelCase:</strong> Start lowercase; capitalize first letter of 2nd and subsequent words: <code>calculatetaxbutton</code> → <code>calculateTaxButton</code>, <code>printreportbutton</code> → <code>printReportButton</code>, <code>displayanimationbutton</code> → <code>displayAnimationButton</code>.</li>
+                      </ul>
+                    </div>
+                    <div class="micro-ar">
+                      <div class="table-wrap">
+                        <table class="editorial-table ltr-table">
+                          <thead><tr><th>Identifier</th><th>Legal or Illegal? (PDF p. 34)</th><th style="text-align:right; direction:rtl;">السبب</th></tr></thead>
+                          <tbody>
+                            <tr><td><code>showDayOfWeekButton</code></td><td><span class="status-legal">Legal</span></td><td style="text-align:right; direction:rtl;">صحيح ومطابق لقواعد C# و camelCase</td></tr>
+                            <tr><td><code>3rdQuarterButton</code></td><td><span class="status-illegal">Illegal</span> — cannot begin with a digit.</td><td style="text-align:right; direction:rtl;">ممنوع يبدأ برقم (<code>3</code>)</td></tr>
+                            <tr><td><code>change*color*Button</code></td><td><span class="status-illegal">Illegal</span> — <code>*</code> is not allowed.</td><td style="text-align:right; direction:rtl;">الرمز <code>*</code> غير مسموح</td></tr>
+                            <tr><td><code>displayTotalButton</code></td><td><span class="status-legal">Legal</span></td><td style="text-align:right; direction:rtl;">صحيح 100%</td></tr>
+                            <tr><td><code>calculate Tax Button</code></td><td><span class="status-illegal">Illegal</span> — cannot contain spaces.</td><td style="text-align:right; direction:rtl;">يحتوي على مسافات ممنوعة</td></tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- SECTION 04 -->
+            <article class="study-section" id="sec-04">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>STATION 04 • C# CODE &amp; EVENT HANDLERS</span></div>
+                <span class="section-chrome-right">SOURCE: CHAPTER 1 — PDF PAGES 37–51</span>
+              </div>
+              <div class="section-inner">
+                <h3 class="section-headline-en">Source Files, Form1.cs Structure &amp; Click Event Handlers</h3>
+                <div class="section-headline-ar">ملفات .cs، بنية الكود (Namespace → Class → Method)، وكتابة أول Event Handler</div>
+
+                <div class="units-stack">
+                  <div class="micro-unit">
+                    <div class="micro-unit-bar">
+                      <span class="micro-unit-title">4.1 Program.cs, Form1.cs &amp; Code Hierarchy</span>
+                      <span class="source-tag">Chapter 1 — PDF Pages 37–47</span>
+                    </div>
+                    <div class="concept-en">
+                      <span class="block-kicker">ORIGINAL CONCEPT</span>
+                      <ul class="verbatim-list">
+                        <li>C# source code files end with <code>.cs</code>. Auto-created files: <code>Program.cs</code> (start-up initialization — <strong>do NOT modify</strong>) and <code>Form1.cs</code> (code for <code>Form1</code> — open via right-click → <code>View Code</code>).</li>
+                        <li><strong>Hierarchy:</strong> Methods inside Classes inside Namespaces. <code>using</code> directives at top identify <code>.NET Framework</code> namespaces (e.g., <code>using System;</code> for predefined <code>Console</code> class).</li>
+                        <li><strong>Switching Editor &amp; Designer (p. 45–47):</strong> Leftmost tab <code>Form1.cs</code> (Code Editor), rightmost tab <code>Form1.cs [Design]</code> (Designer). Drag tab to detach and view both together; right-click tab → <code>Move to Main Document Group</code> to dock back.</li>
+                      </ul>
+                    </div>
+                    <div class="micro-ar">
+                      <pre class="vs-code-raw" data-lang="C#" data-file="Form1.cs (PDF Pages 41–44)">using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace MyFirstProject
+{
+    public partial class Form1 : Form
+    {
+        public Form1()
+        {
+            InitializeComponent();
+        }
+    }
+}</pre>
+                      <figure class="slide-fig">
+                        <img src="assets/lec1/p45_editor_designer_tabs.png" alt="Switching between Code Editor and Designer tabs" loading="lazy" />
+                        <figcaption><span>التبديل السريع بين تبويب الكود Form1.cs وتبويب التصميم Form1.cs [Design]</span><span class="font-meta">PDF P.45</span></figcaption>
+                      </figure>
+                    </div>
+                  </div>
+
+                  <div class="micro-unit">
+                    <div class="micro-unit-bar">
+                      <span class="micro-unit-title">4.2 Event Handlers &amp; MessageBox.Show()</span>
+                      <span class="source-tag">Chapter 1 — PDF Pages 48–51</span>
+                    </div>
+                    <div class="concept-en">
+                      <span class="block-kicker">ORIGINAL CONCEPT</span>
+                      <ul class="verbatim-list">
+                        <li><strong>Event Handler:</strong> A method that executes when a specific event takes place while an app is running.</li>
+                        <li>Double-clicking <code>displayButton</code> creates an empty container <code>displayButton_Click(object sender, EventArgs e)</code> between braces <code>{ }</code>.</li>
+                        <li><code>MessageBox.Show("...")</code> displays a string inside parentheses in a small pop-up window.</li>
+                      </ul>
+                    </div>
+                    <div class="micro-ar">
+                      <div class="slide-fig-grid cols-2">
+                        <figure class="slide-fig">
+                          <img src="assets/lec1/p48_button_click_popup.png" alt="Clicking button opens MessageBox popup" loading="lazy" />
+                          <figcaption><span>النتيجة عند الضغط على الزر: ظهور نافذة MessageBox</span><span class="font-meta">PDF P.48</span></figcaption>
+                        </figure>
+                        <div class="ar-block how-it-works">
+                          <div class="ar-block-title">⚙️ إزاي نفهم اسم الدالة displayButton_Click؟</div>
+                          <div class="ar-block-content">
+                            الاسم دايمًا مقسوم نصين بينهم <code>_</code>:
+                            <ul>
+                              <li><code>displayButton</code> = اسم الأداة اللي هيحصل عليها الحدث.</li>
+                              <li><code>Click</code> = نوع الحدث (النقر بالماوس).</li>
+                            </ul>
+                            وأي كود تكتبه جوه القوسين <code>{ }</code> هيتنفذ لحظة الضغط على الزر!
+                          </div>
+                        </div>
+                      </div>
+                      <pre class="vs-code-raw" data-lang="C#" data-file="Form1.cs — displayButton_Click (PDF Pages 49–51)" data-start="11">namespace MyFirstProject
+{
+    public partial class Form1 : Form
+    {
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        private void displayButton_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("Thanks for clicking the button!");
+        }
+    }
+}</pre>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- HANDS-ON PRACTICE BOX 2 -->
+                <div class="practice-card">
+                  <div class="practice-head">
+                    <span>🛠️ طبّق بإيدك دلوقتي في Visual Studio (مهمة الجزء الثاني)</span>
+                    <span class="font-meta">TRY IT NOW</span>
+                  </div>
+                  <ul class="practice-checklist">
+                    <li><label><input type="checkbox" data-check-id="p2_1" /><span>أضف Button على النموذج، غيّر <code>Name</code> إلى <code>displayButton</code> و <code>Text</code> إلى <code>Click Me</code>.</span></label></li>
+                    <li><label><input type="checkbox" data-check-id="p2_2" /><span>اضغط Double-Click عليه واكتب <code>MessageBox.Show("Thanks for clicking the button!");</code> ثم شغّل بـ <code>F5</code> وجرّب الضغط عليه!</span></label></li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TAB 3 (PART 3): HELLO WORLD APP, LABEL & EXAMPLE 1 (SLIDES 52–83)
+           ==================================================================== -->
+      <section class="view-panel" id="panel-part3">
+        <div class="workspace with-sidebar">
+          <aside class="editorial-sidebar" aria-label="فهرس القسم الثالث">
+            <div class="sidebar-header">
+              <span>PART 03 • APP 1 &amp; LABEL</span>
+              <span class="sidebar-dots" aria-hidden="true"><span></span><span></span></span>
+            </div>
+            <div class="sidebar-body">
+              <div class="scope-pill">Chapter 1 (p.52–83) + Sheet 1 (p.1–4)</div>
+              <ul class="toc-list">
+                <li><a class="toc-link" href="#sec-05"><span class="toc-code"><span>05 • APP 1</span><span>p.52–65</span></span><span class="toc-title">تطبيق Hello World الكامل</span></a></li>
+                <li><a class="toc-link" href="#sec-06"><span class="toc-code"><span>06 • LABEL</span><span>p.66–83</span></span><span class="toc-title">أداة Label + Example 1 (Sheet 1)</span></a></li>
+                <li><a class="toc-link" href="#" onclick="openLectureTab('part4','sec-07');return false;"><span class="toc-code"><span>NEXT ➔</span><span>PART 04</span></span><span class="toc-title">انتقل لـ PictureBox والأمثلة 2–4</span></a></li>
+              </ul>
+              <div class="progress-box">
+                <div class="progress-label"><span>تطبيقك العملي</span><span class="practice-progress-text" dir="ltr">0 / 10 (0%)</span></div>
+                <div class="progress-track"><div class="progress-fill practice-progress-fill"></div></div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="reading-column">
+            <div class="chapter-banner">
+              <div class="chapter-banner-meta">PART 03 • CHAPTER 1 (SLIDES 52–83) + SHEET 1 (PP. 1–4)</div>
+              <h2>Hello World App, Label Control &amp; Example 1</h2>
+              <div class="banner-ar">بناء تطبيق Hello World بالكامل، خصائص Label، قاعدة النصوص، والمثال الأول (Course Name)</div>
+            </div>
+
+            <!-- SECTION 05: HELLO WORLD -->
+            <article class="study-section" id="sec-05">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>STATION 05 • FIRST HELLO WORLD APPLICATION</span></div>
+                <span class="section-chrome-right">SOURCE: CHAPTER 1 — PDF PAGES 52–65</span>
+              </div>
+              <div class="section-inner">
+                <h3 class="section-headline-en">Creating &amp; Coding the Hello World Application</h3>
+                <div class="section-headline-ar">بناء تطبيق HelloWorldApp بالكامل (الواجهة + الكود + التشغيل بـ F5)</div>
+
+                <figure class="slide-fig">
+                  <img src="assets/lec1/p52_hello_both.png" alt="Hello World application running preview" loading="lazy" />
+                  <figcaption><span>شكل التطبيق النهائي عند التشغيل: الضغط على Display Message يفتح رسالة Hello World</span><span class="font-meta">PDF P.52</span></figcaption>
+                </figure>
+
+                <div class="ar-blocks">
+                  <div class="ar-block">
+                    <div class="ar-block-title">الجزء الأول — بناء الواجهة (PDF Pages 53–62)</div>
+                    <div class="ar-block-content">
+                      <ol>
+                        <li>افتح Visual Studio ← <code>File → New Project...</code> ← تحت <code>Installed &gt; Templates</code> اختار <code>Visual C#</code> ثم <code>Windows Forms Application</code> وسمّ المشروع <code>HelloWorldApp</code>.</li>
+                        <li>تأكد من ظهور Toolbox و Solution Explorer و Properties بدون Auto Hide.</li>
+                        <li>غيّر <code>Form1.Text</code> إلى <code>My First Program</code> وصغّر حجم الـ Form بالماوس.</li>
+                        <li>أضف <code>Button</code> من الـ Toolbox ووسّطه، غيّر <code>Text</code> إلى <code>Display Message</code>، كبّر حجمه ليتسع للنص، وغيّر <code>Name</code> إلى <code>messageButton</code>.</li>
+                        <li>احفظ بـ <code>File → Save All</code> وشغّل بـ <code>F5</code> (لن يحدث شيء عند الضغط بعد لأن الكود لم يُكتب)، ثم أغلق التطبيق بزر <code>X</code>.</li>
+                      </ol>
+                    </div>
+                  </div>
+                </div>
+
+                <pre class="vs-code-raw" data-lang="C#" data-file="HelloWorldApp / Form1.cs (PDF Pages 63–65)" data-start="11">namespace HelloWorldApp
+{
+    public partial class Form1 : Form
+    {
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        private void messageButton_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("Hello World");
+        }
+    }
+}</pre>
+              </div>
+            </article>
+
+            <!-- SECTION 06: LABEL & EXAMPLE 1 -->
+            <article class="study-section" id="sec-06">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>STATION 06 • LABEL CONTROL &amp; EXAMPLE 1</span></div>
+                <span class="section-chrome-right">SOURCE: CHAPTER 1 (p.66–83) + SHEET 1 (p.1–4)</span>
+              </div>
+              <div class="section-inner">
+                <h3 class="section-headline-en">Label Control Properties &amp; Displaying Output</h3>
+                <div class="section-headline-ar">أداة Label وخصائصها (Font, BorderStyle, AutoSize, TextAlign, Text) + Example 1</div>
+
+                <div class="units-stack">
+                  <div class="micro-unit">
+                    <div class="micro-unit-bar">
+                      <span class="micro-unit-title">6.1 Label Control: Font, BorderStyle, AutoSize &amp; TextAlign</span>
+                      <span class="source-tag">Chapter 1 — PDF Pages 66–77</span>
+                    </div>
+                    <div class="concept-en">
+                      <span class="block-kicker">ORIGINAL CONCEPT</span>
+                      <ul class="verbatim-list">
+                        <li><strong>Label Control:</strong> Displays unchanging text or program output on a form (<code>Common Controls</code> in Toolbox).</li>
+                        <li><strong><code>Font</code>:</strong> Click ellipses (<code>...</code>) to open Font dialog box (font, style, size).</li>
+                        <li><strong><code>BorderStyle</code>:</strong> <code>None</code> (default), <code>FixedSingle</code> (thin border), <code>Fixed3D</code> (recessed 3D appearance).</li>
+                        <li><strong><code>AutoSize</code> (Boolean):</strong> Default <code>True</code> (auto-fits text; cannot resize manually). Set to <code>False</code> to enable sizing handles and manual resizing.</li>
+                        <li><strong><code>TextAlign</code> (9 values):</strong> Default top-left; <code>TopLeft</code>, <code>TopCenter</code>, <code>TopRight</code>, <code>MiddleLeft</code>, <code>MiddleCenter</code>, <code>MiddleRight</code>, <code>BottomLeft</code>, <code>BottomCenter</code>, <code>BottomRight</code>.</li>
+                      </ul>
+                    </div>
+                    <div class="micro-ar">
+                      <div class="slide-fig-grid cols-2">
+                        <figure class="slide-fig">
+                          <img src="assets/lec1/p66_label_controls.png" alt="Example form with two Label controls" loading="lazy" />
+                          <figcaption><span>أدوات Label لعرض النصوص والمخرجات على النموذج</span><span class="font-meta">PDF P.66</span></figcaption>
+                        </figure>
+                        <figure class="slide-fig">
+                          <img src="assets/lec1/p69_font_dialog.jpeg" alt="Font dialog box in Visual Studio" loading="lazy" />
+                          <figcaption><span>نافذة Font Dialog لضبط الخط والحجم والستايل</span><span class="font-meta">PDF P.69</span></figcaption>
+                        </figure>
+                        <figure class="slide-fig">
+                          <img src="assets/lec1/p72_borderstyle_compare.jpeg" alt="BorderStyle None, FixedSingle, Fixed3D comparison" loading="lazy" />
+                          <figcaption><span>الفرق البصري بين None و FixedSingle و Fixed3D (تصميم وتشغيل)</span><span class="font-meta">PDF P.72</span></figcaption>
+                        </figure>
+                        <figure class="slide-fig">
+                          <img src="assets/lec1/p75_autosize_labels.jpeg" alt="AutoSize True labels fitting different font sizes" loading="lazy" />
+                          <figcaption><span>عندما يكون AutoSize = True يتمدد الـ Label على قد النص تلقائيًا</span><span class="font-meta">PDF P.75</span></figcaption>
+                        </figure>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="micro-unit">
+                    <div class="micro-unit-bar">
+                      <span class="micro-unit-title">6.2 Text Property Accepts Strings Only &amp; Output Pattern</span>
+                      <span class="source-tag">Chapter 1 — PDF Pages 78–79</span>
+                    </div>
+                    <div class="concept-en">
+                      <span class="block-kicker">ORIGINAL CONCEPT</span>
+                      <ul class="verbatim-list">
+                        <li><strong>The <code>Text</code> Property Accepts Strings Only:</strong> Storing a raw number causes an error; wrap numbers in quotation marks (<code>"5"</code>). Clear text by assigning <code>" "</code> (as shown on Slide 78).</li>
+                        <li><strong>Display Output Pattern:</strong> GUI: place Label and erase its <code>Text</code> so it starts blank. Code: compute result and assign it to Label's <code>Text</code> property.</li>
+                      </ul>
+                    </div>
+                    <div class="micro-ar">
+                      <pre class="vs-code-raw" data-lang="C#" data-file="Label Text Rules (PDF Page 78)">resultLabel.Text = 5;      // ERROR! Text accepts strings only
+resultLabel.Text = "5";    // Correct: string inside quotation marks
+resultLabel.Text = " ";    // Clears text (verbatim from Slide 78)</pre>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- EXAMPLE 1 WITH ACTUAL SCREENSHOTS -->
+                <div class="example-card" id="ex-01">
+                  <div class="example-head">
+                    <span class="example-head-title">Example 1 — Course Name Application</span>
+                    <span class="example-badge">OFFICIAL EXAMPLE + SHEET 1 (PP. 1–4)</span>
+                  </div>
+                  <div class="example-body">
+                    <p class="font-en" style="margin-top:0;"><strong>Problem Statement:</strong> Create a GUI application that asks for the name of this course. When the user clicks a button, the answer to the question is displayed on the form.</p>
+
+                    <figure class="slide-fig">
+                      <img src="assets/lec1/p80_ex1_both.png" alt="Example 1 Before and After clicking Show the answer" loading="lazy" />
+                      <figcaption><span>قبل الضغط (يسار): answerLabel فاضي — بعد الضغط (يمين): يظهر Fundamentals of Programming 2</span><span class="font-meta">PDF P.80 &amp; SHEET 1 P.1</span></figcaption>
+                    </figure>
+
+                    <div class="table-wrap">
+                      <table class="editorial-table ltr-table">
+                        <thead><tr><th>Control Name</th><th>Type</th><th>Property Settings (PDF p. 82 &amp; Sheet 1 p. 3)</th></tr></thead>
+                        <tbody>
+                          <tr><td><code>questionLabel</code></td><td>Label</td><td><code>AutoSize</code>: False | <code>BorderStyle</code>: None | <code>Font</code>: Microsoft Sans Serif (Regular, 10 pt) | <code>Text</code>: What is the name of this course? | <code>TextAlign</code>: MiddleCenter</td></tr>
+                          <tr><td><code>answerLabel</code></td><td>Label</td><td><code>AutoSize</code>: False | <code>BorderStyle</code>: FixedSingle | <code>Font</code>: Microsoft Sans Serif (Regular, 10 pt) | <code>Text</code>: <em>(erased)</em> | <code>TextAlign</code>: MiddleCenter</td></tr>
+                          <tr><td><code>showAnswerButton</code></td><td>Button</td><td><code>Size</code>: 110, 23 | <code>Text</code>: Show the Answer</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <pre class="vs-code-raw" data-lang="C#" data-file="Example 1 — Form1.cs (PDF Page 83 &amp; Sheet 1 Page 4)">public partial class Form1 : Form
+{
+    public Form1()
+    {
+        InitializeComponent();
+    }
+
+    private void showAnswerButton_Click(object sender, EventArgs e)
+    {
+        answerLabel.Text = "Fundamentals of Programming 2";
+    }
+}</pre>
+                  </div>
+                </div>
+
+                <!-- HANDS-ON PRACTICE BOX 3 -->
+                <div class="practice-card">
+                  <div class="practice-head">
+                    <span>🛠️ طبّق بإيدك دلوقتي (مهمة الجزء الثالث — Sheet 1 Ex. 1)</span>
+                    <span class="font-meta">TRY IT NOW</span>
+                  </div>
+                  <ul class="practice-checklist">
+                    <li><label><input type="checkbox" data-check-id="p3_1" /><span>بنيت تطبيق <code>HelloWorldApp</code> وشغّلته بـ <code>F5</code> وشفت رسالة <code>Hello World</code> بنفسي.</span></label></li>
+                    <li><label><input type="checkbox" data-check-id="p3_2" /><span>نفذت <strong>Example 1 (Course Name)</strong> بالكامل مع <code>AutoSize = False</code> و <code>TextAlign = MiddleCenter</code> ومسحت الـ <code>Text</code> المبدئي لـ <code>answerLabel</code>.</span></label></li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TAB 4 (PART 4): PICTUREBOX, VISIBLE, EXAMPLES 2–4 & CLOSE (SLIDES 84–104)
+           ==================================================================== -->
+      <section class="view-panel" id="panel-part4">
+        <div class="workspace with-sidebar">
+          <aside class="editorial-sidebar" aria-label="فهرس القسم الرابع">
+            <div class="sidebar-header">
+              <span>PART 04 • PICBOX &amp; CLOSE</span>
+              <span class="sidebar-dots" aria-hidden="true"><span></span><span></span></span>
+            </div>
+            <div class="sidebar-body">
+              <div class="scope-pill">Chapter 1 (p.84–104) + Sheet 1 (p.5–14)</div>
+              <ul class="toc-list">
+                <li><a class="toc-link" href="#sec-07"><span class="toc-code"><span>07 • PICBOX</span><span>p.84–102</span></span><span class="toc-title">PictureBox + Examples 2, 3, 4</span></a></li>
+                <li><a class="toc-link" href="#sec-08"><span class="toc-code"><span>08 • CLOSE</span><span>p.103–104</span></span><span class="toc-title">this.Close() والتعليقات</span></a></li>
+                <li><a class="toc-link" href="#" onclick="openLectureTab('practice');return false;"><span class="toc-code"><span>NEXT ➔</span><span>LAB ⚡</span></span><span class="toc-title">اختبر نفسك في التطبيق العملي</span></a></li>
+              </ul>
+              <div class="progress-box">
+                <div class="progress-label"><span>تطبيقك العملي</span><span class="practice-progress-text" dir="ltr">0 / 10 (0%)</span></div>
+                <div class="progress-track"><div class="progress-fill practice-progress-fill"></div></div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="reading-column">
+            <div class="chapter-banner">
+              <div class="chapter-banner-meta">PART 04 • CHAPTER 1 (SLIDES 84–104) + SHEET 1 (PP. 5–14)</div>
+              <h2>PictureBox, Visible Property, Examples 2–4 &amp; Closing</h2>
+              <div class="banner-ar">أداة الصور PictureBox، أوضاع SizeMode، الصور التفاعلية، خاصية Visible، إغلاق النموذج، والتعليقات</div>
+            </div>
+
+            <!-- SECTION 07 -->
+            <article class="study-section" id="sec-07">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>STATION 07 • PICTUREBOX, SIZEMODE, VISIBLE &amp; EXAMPLES 2–4</span></div>
+                <span class="section-chrome-right">SOURCE: CHAPTER 1 (p.84–102) + SHEET 1 (p.5–14)</span>
+              </div>
+              <div class="section-inner">
+                <h3 class="section-headline-en">PictureBox Control, SizeMode &amp; Clickable Images</h3>
+                <div class="section-headline-ar">أداة PictureBox، استيراد الصور، قيم SizeMode الخمسة، والأمثلة 2 و 3 و 4</div>
+
+                <div class="micro-unit">
+                  <div class="micro-unit-bar">
+                    <span class="micro-unit-title">7.1 Importing Images &amp; SizeMode (5 Values)</span>
+                    <span class="source-tag">Chapter 1 — PDF Pages 84–90</span>
+                  </div>
+                  <div class="concept-en">
+                    <span class="block-kicker">ORIGINAL CONCEPT</span>
+                    <ul class="verbatim-list">
+                      <li><strong>PictureBox:</strong> Displays a graphic image on a form and supports a <code>Click</code> event handler (double-click in Designer to create it).</li>
+                      <li><strong>Import Image Steps:</strong> Click <code>Image</code> property → click ellipses (<code>...</code>) → in <code>Select Resource</code> click <code>Import</code> → choose image file → preview → click <code>OK</code>.</li>
+                      <li><strong>SizeMode (5 values):</strong> <code>Normal</code> (default, upper-left, clipped if too big) • <code>StretchImage</code> (stretches H&amp;V, may distort) • <code>AutoSize</code> (resizes PictureBox to image) • <code>CenterImage</code> (centers without resizing) • <code>Zoom</code> (uniformly resizes preserving <strong>aspect ratio</strong> = width-to-height ratio).</li>
+                    </ul>
+                  </div>
+                  <div class="micro-ar">
+                    <figure class="slide-fig">
+                      <img src="assets/lec1/p86_import_resource.png" alt="Select Resource window importing an image" loading="lazy" />
+                      <figcaption><span>نافذة Select Resource بعد استيراد الصورة إلى المشروع</span><span class="font-meta">PDF P.86</span></figcaption>
+                    </figure>
+                    <div class="slide-fig-grid cols-2">
+                      <figure class="slide-fig">
+                        <img src="assets/lec1/p88_sizemode_1.png" alt="SizeMode Normal and StretchImage visual comparison" loading="lazy" />
+                        <figcaption><span>تأثير Normal (قصّ الزيادة) و StretchImage (مطّ الصورة)</span><span class="font-meta">PDF P.88</span></figcaption>
+                      </figure>
+                      <figure class="slide-fig">
+                        <img src="assets/lec1/p89_sizemode_2.png" alt="SizeMode AutoSize, CenterImage and Zoom" loading="lazy" />
+                        <figcaption><span>تأثير AutoSize و CenterImage و Zoom (يحفظ الـ Aspect Ratio)</span><span class="font-meta">PDF P.89</span></figcaption>
+                      </figure>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- EXAMPLE 2 -->
+                <div class="example-card" id="ex-02">
+                  <div class="example-head">
+                    <span class="example-head-title">Example 2 — Clickable Cat PictureBox</span>
+                    <span class="example-badge">OFFICIAL EXAMPLE + SHEET 1 (PP. 5–6)</span>
+                  </div>
+                  <div class="example-body">
+                    <p class="font-en" style="margin-top:0;"><strong>Problem:</strong> PictureBox named <code>catPictureBox</code> (<code>SizeMode = Zoom</code>, <code>BorderStyle = FixedSingle</code>); clicking it displays <code>"Hello I'm a cat"</code>.</p>
+                    <figure class="slide-fig">
+                      <img src="assets/lec1/p91_ex2_both.png" alt="Example 2 Clickable Cat PictureBox running output" loading="lazy" />
+                      <figcaption><span>التشغيل الفعلي لمثال القطة: النقر على الصورة يفتح MessageBox فورًا</span><span class="font-meta">PDF P.91 &amp; SHEET 1 P.5</span></figcaption>
+                    </figure>
+                    <pre class="vs-code-raw" data-lang="C#" data-file="Example 2 — Form2.cs (PDF Page 92 &amp; Sheet 1 Page 6)">namespace MyFirstProject
+{
+    public partial class Form2 : Form
+    {
+        public Form2()
+        {
+            InitializeComponent();
+        }
+
+        private void catPictureBox_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("Hello I'm a cat");
+        }
+    }
+}</pre>
+                  </div>
+                </div>
+
+                <!-- EXAMPLE 3 -->
+                <div class="example-card" id="ex-03">
+                  <div class="example-head">
+                    <span class="example-head-title">Example 3 — Country Flags Viewer (Egypt, UAE, Palestine)</span>
+                    <span class="example-badge">OFFICIAL EXAMPLE + SHEET 1 (PP. 7–10)</span>
+                  </div>
+                  <div class="example-body">
+                    <p class="font-en" style="margin-top:0;"><strong>Problem:</strong> Display flags of Egypt, UAE, and Palestine in PictureBoxes; clicking any flag displays that country's name in <code>countryLabel</code>.</p>
+                    <figure class="slide-fig">
+                      <img src="assets/lec1/p93_ex3_all.png" alt="Example 3 Country Flags running states" loading="lazy" />
+                      <figcaption><span>تغيّر نص countryLabel ديناميكيًا عند الضغط على كل علم</span><span class="font-meta">PDF P.93 &amp; SHEET 1 P.7</span></figcaption>
+                    </figure>
+                    <div class="table-wrap">
+                      <table class="editorial-table ltr-table">
+                        <thead><tr><th>Control Name</th><th>Type</th><th>Property Settings (PDF p. 95 &amp; Sheet 1 p. 9)</th></tr></thead>
+                        <tbody>
+                          <tr><td><code>instructionLabel</code></td><td>Label</td><td><code>Text</code>: Click a flag to see the name of the country</td></tr>
+                          <tr><td><code>egyptPictureBox</code></td><td>PictureBox</td><td><code>Image</code>: Egypt's flag | <code>BorderStyle</code>: FixedSingle | <code>SizeMode</code>: Zoom</td></tr>
+                          <tr><td><code>palestinePictureBox</code></td><td>PictureBox</td><td><code>Image</code>: Palestine's flag | <code>BorderStyle</code>: FixedSingle | <code>SizeMode</code>: Zoom</td></tr>
+                          <tr><td><code>UAEPictureBox</code></td><td>PictureBox</td><td><code>Image</code>: UAE's flag | <code>BorderStyle</code>: FixedSingle | <code>SizeMode</code>: Zoom</td></tr>
+                          <tr><td><code>countryLabel</code></td><td>Label</td><td><code>AutoSize</code>: False | <code>BorderStyle</code>: FixedSingle | <code>Font</code>: Microsoft Sans Serif (Regular, 16 pt) | <code>Text</code>: <em>(erased)</em> | <code>TextAlign</code>: MiddleCenter</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <pre class="vs-code-raw" data-lang="C#" data-file="Example 3 — Flag Click Handlers (PDF Page 96 &amp; Sheet 1 Page 10)">private void egyptPictureBox_Click(object sender, EventArgs e)
+{
+    countryLabel.Text = "Egypt";
+}
+
+private void palestinePictureBox_Click(object sender, EventArgs e)
+{
+    countryLabel.Text = "Palestine";
+}
+
+private void UAEPictureBox_Click(object sender, EventArgs e)
+{
+    countryLabel.Text = "UAE";
+}</pre>
+                  </div>
+                </div>
+
+                <!-- VISIBLE PROPERTY -->
+                <div class="micro-unit">
+                  <div class="micro-unit-bar">
+                    <span class="micro-unit-title">7.2 Visible Property (Design Time vs Run Time &amp; Code)</span>
+                    <span class="source-tag">Chapter 1 — PDF Pages 97–98</span>
+                  </div>
+                  <div class="concept-en">
+                    <span class="block-kicker">ORIGINAL CONCEPT</span>
+                    <ul class="verbatim-list">
+                      <li><strong><code>Visible</code> (Boolean: <code>True</code> / <code>False</code>):</strong> Controls runtime visibility. Setting <code>False</code> at design time keeps it visible in Designer, but hidden at run time.</li>
+                      <li>Modify in code via assignment statements (e.g., <code>skyPictureBox.Visible = true;</code> / <code>false;</code>).</li>
+                    </ul>
+                  </div>
+                  <div class="micro-ar">
+                    <figure class="slide-fig">
+                      <img src="assets/lec1/p97_visible_both.png" alt="Visible False in Designer vs Run Time" loading="lazy" />
+                      <figcaption><span>لاحظ الفرق: Control مع Visible = False يظل ظاهرًا في المصمم (يسار) ويختفي عند التشغيل (يمين)</span><span class="font-meta">PDF P.97</span></figcaption>
+                    </figure>
+                    <pre class="vs-code-raw" data-lang="C#" data-file="Visible Property Assignment (PDF Page 98)">skyPictureBox.Visible = true;    // Becomes visible at run time
+skyPictureBox.Visible = false;   // Becomes invisible at run time</pre>
+                  </div>
+                </div>
+
+                <!-- EXAMPLE 4 -->
+                <div class="example-card" id="ex-04">
+                  <div class="example-head">
+                    <span class="example-head-title">Example 4 — Poker Card Flip Simulation</span>
+                    <span class="example-badge">OFFICIAL EXAMPLE + SHEET 1 (PP. 11–14)</span>
+                  </div>
+                  <div class="example-body">
+                    <figure class="slide-fig">
+                      <img src="assets/lec1/p99_ex4_both.png" alt="Example 4 Poker Card Back and Face Flip" loading="lazy" />
+                      <figcaption><span>التبديل بين ظهر الكارت ووجهه عن طريق عكس قيمة Visible للصورتين</span><span class="font-meta">PDF P.99 &amp; SHEET 1 P.11</span></figcaption>
+                    </figure>
+                    <div class="table-wrap">
+                      <table class="editorial-table ltr-table">
+                        <thead><tr><th>Control Name</th><th>Type</th><th>Property Settings (PDF p. 101 &amp; Sheet 1 p. 13)</th></tr></thead>
+                        <tbody>
+                          <tr><td><code>cardBackPictureBox</code></td><td>PictureBox</td><td><code>Image</code>: Card back | <code>Size</code>: 100, 140 | <code>SizeMode</code>: Zoom | <code>Visible</code>: True</td></tr>
+                          <tr><td><code>cardFacePictureBox</code></td><td>PictureBox</td><td><code>Image</code>: Card face | <code>BorderStyle</code>: FixedSingle | <code>SizeMode</code>: Zoom | <code>Visible</code>: False</td></tr>
+                          <tr><td><code>showBackButton</code></td><td>Button</td><td><code>Text</code>: Show the Card Back | Manually resized</td></tr>
+                          <tr><td><code>showFaceButton</code></td><td>Button</td><td><code>Text</code>: Show the Card Face | Manually resized</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="callout-box warning">
+                      <span class="callout-label">SOURCE DISCREPANCY NOTE (PDF PP. 100–102)</span><br />
+                      صفحة 100 كتبت اسم الزر <code>showButton</code> بينما جدول الخصائص (ص 101) والكود الفعلي (ص 102) يستخدمان <code>showFaceButton</code>.
+                    </div>
+                    <pre class="vs-code-raw" data-lang="C#" data-file="Example 4 — Form4.cs (PDF Page 102 &amp; Sheet 1 Page 14)">public partial class Form4 : Form
+{
+    public Form4()
+    {
+        InitializeComponent();
+    }
+
+    private void showFaceButton_Click(object sender, EventArgs e)
+    {
+        cardBackPictureBox.Visible = false;
+        cardFacePictureBox.Visible = true;
+    }
+
+    private void showBackButton_Click(object sender, EventArgs e)
+    {
+        cardBackPictureBox.Visible = true;
+        cardFacePictureBox.Visible = false;
+    }
+}</pre>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- SECTION 08 -->
+            <article class="study-section" id="sec-08">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>STATION 08 • CLOSING A FORM &amp; COMMENTS</span></div>
+                <span class="section-chrome-right">SOURCE: CHAPTER 1 — PDF PAGES 103–104</span>
+              </div>
+              <div class="section-inner">
+                <h3 class="section-headline-en">Closing an Application's Form &amp; C# Comments</h3>
+                <div class="section-headline-ar">إغلاق النموذج بالكود (this.Close()) وكتابة التعليقات في C#</div>
+
+                <div class="units-stack">
+                  <div class="micro-unit">
+                    <div class="micro-unit-bar">
+                      <span class="micro-unit-title">8.1 Close an Application's Form: this.Close();</span>
+                      <span class="source-tag">Chapter 1 — PDF Page 103</span>
+                    </div>
+                    <div class="micro-ar">
+                      <div class="slide-fig-grid cols-2">
+                        <figure class="slide-fig">
+                          <img src="assets/lec1/p103_exit_button.png" alt="Exit button closing Form5 via this.Close()" loading="lazy" />
+                          <figcaption><span>إضافة زر exitButton لإغلاق النموذج برمجيًا</span><span class="font-meta">PDF P.103</span></figcaption>
+                        </figure>
+                        <div class="ar-block">
+                          <div class="ar-block-title">💡 معنى this.Close();</div>
+                          <div class="ar-block-content">
+                            بدل ما المستخدم يضغط زر الإغلاق <code>X</code> فوق، تقدر تضيف زر <code>exitButton</code> وتكتب جواه <code>this.Close();</code> — حيث <code>this</code> تشير للنموذج الحالي و <code>Close()</code> تغلقه فورًا.
+                          </div>
+                        </div>
+                      </div>
+                      <pre class="vs-code-raw" data-lang="C#" data-file="Form5.cs — exitButton_Click (PDF Page 103)">namespace MyFirstProject
+{
+    public partial class Form5 : Form
+    {
+        public Form5()
+        {
+            InitializeComponent();
+        }
+
+        private void exitButton_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+    }
+}</pre>
+                    </div>
+                  </div>
+
+                  <div class="micro-unit">
+                    <div class="micro-unit-bar">
+                      <span class="micro-unit-title">8.2 Single-Line &amp; Block Comments</span>
+                      <span class="source-tag">Chapter 1 — PDF Page 104</span>
+                    </div>
+                    <div class="concept-en">
+                      <span class="block-kicker">ORIGINAL CONCEPT</span>
+                      <ul class="verbatim-list">
+                        <li><strong>Single-line comments:</strong> Appears on one line; starts with <code>//</code> and can be placed anywhere in the line.</li>
+                        <li><strong>Block comments:</strong> Can occupy multiple consecutive lines; starts with <code>/*</code> and ends with <code>*/</code>.</li>
+                      </ul>
+                    </div>
+                    <div class="micro-ar">
+                      <pre class="vs-code-raw" data-lang="C#" data-file="Comments Syntax (PDF Page 104)">// Single-line comment: appears on one line
+
+/* Block comment:
+   can occupy multiple consecutive lines
+   in a C# program */</pre>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- HANDS-ON PRACTICE BOX 4 -->
+                <div class="practice-card">
+                  <div class="practice-head">
+                    <span>🛠️ طبّق بإيدك دلوقتي (مهمة الجزء الرابع — Sheet 1 Ex. 2–4)</span>
+                    <span class="font-meta">TRY IT NOW</span>
+                  </div>
+                  <ul class="practice-checklist">
+                    <li><label><input type="checkbox" data-check-id="p4_1" /><span>نفذت <strong>Example 2 (Cat)</strong> وجرّبت الفرق بين <code>SizeMode = Normal</code> و <code>StretchImage</code> و <code>Zoom</code>.</span></label></li>
+                    <li><label><input type="checkbox" data-check-id="p4_2" /><span>نفذت <strong>Example 3 (Flags)</strong> وربطت 3 صور بـ <code>countryLabel.Text</code>.</span></label></li>
+                    <li><label><input type="checkbox" data-check-id="p4_3" /><span>نفذت <strong>Example 4 (Card Flip)</strong> باستخدام <code>Visible = true / false</code> وأضفت زر Exit فيه <code>this.Close();</code>.</span></label></li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TAB 5 (PRACTICE): PROMINENT HANDS-ON PRACTICAL ARENA (NO MCQs!)
+           ==================================================================== -->
+      <section class="view-panel" id="panel-practice">
+        <div class="workspace">
+          <div class="reading-column">
+            <div class="practice-arena-banner">
+              <div class="chapter-banner-meta">★ ESSENTIAL HANDS-ON LAB • LECTURE 01 + SHEET 1</div>
+              <h2 style="margin:6px 0 4px; font-family:var(--font-en); direction:ltr; text-align:left;">Visual Studio Hands-On Practice Arena</h2>
+              <div class="banner-ar" style="font-size:1.08rem; font-weight:700;">أهم جزء في المحاضرة: افتح Visual Studio وطبّق بإيدك — مفيش حفظ، هنا شغل عملي صافي!</div>
+            </div>
+
+            <!-- 1. INTERACTIVE IDENTIFIER CHECKER -->
+            <article class="study-section">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>PRACTICAL TOOL • C# IDENTIFIER &amp; camelCase TESTER</span></div>
+                <span class="section-chrome-right">SLIDES 34–36</span>
+              </div>
+              <div class="section-inner">
+                <p style="margin-top:0;">اختبر أي اسم أداة (Control Name) قبل ما تكتبه في Visual Studio وتأكد إنه <strong>Legal</strong> ومكتوب بـ <strong>camelCase</strong>:</p>
+                <input type="text" id="id-tester-input" class="search-input" placeholder="مثال: 3rdQuarterButton أو showAnswerButton" value="showAnswerButton" />
+                <div id="id-tester-result" class="callout-box practical" style="margin-bottom:0;"></div>
+              </div>
+            </article>
+
+            <!-- 2. PRACTICAL LAB MISSIONS (100% HANDS-ON — ZERO MCQs) -->
+            <div class="practice-card" style="margin-top:0;">
+              <div class="practice-head">
+                <span>🛠️ تحديات التطبيق العملي في Visual Studio (Sheet 1 + Chapter 1)</span>
+                <span class="font-meta practice-progress-text">0 / 10 (0%)</span>
+              </div>
+              <div class="progress-track" style="margin-bottom:14px;"><div class="progress-fill practice-progress-fill"></div></div>
+              <ul class="practice-checklist">
+                <li><label><input type="checkbox" data-check-id="p5_1" /><span><strong>مهمة 1 — اختبار خطأ الـ String:</strong> اكتب <code>resultLabel.Text = 5;</code> وشوف خطأ المترجم بعينك، ثم صلّحه إلى <code>"5"</code> وجرّب تمسحه بـ <code>" "</code>.</span></label></li>
+                <li><label><input type="checkbox" data-check-id="p5_2" /><span><strong>مهمة 2 — بناء تطبيقات Sheet 1 الأربعة من الصفر:</strong> نفّذ <code>Course Name</code> و <code>Clickable Cat</code> و <code>3 Flags</code> و <code>Card Flip</code> بدون نسخ ولصق، واكتب بنفسك الـ Event Handlers و <code>Visible = true/false</code>.</span></label></li>
+                <li><label><input type="checkbox" data-check-id="p5_3" /><span><strong>مهمة 3 — زر الخروج والتعليقات:</strong> أضف <code>exitButton</code> فيه <code>this.Close();</code> واكتب فوقه تعليق <code>//</code> وتعليق <code>/* ... */</code> ثم احفظ بـ <code>Save All</code>.</span></label></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="gazette-footer">
+        VISUAL PROGRAMMING MASTER STUDY EDITION • <strong>LECTURE 01 (CHAPTER 1 + SHEET 1)</strong> • REAL PDF SCREENSHOTS + WINDING ROADMAP + HANDS-ON LAB
+      </footer>
+    </div>
+
+  </div><!-- /#page-root -->
+
+  <script src="shared/gazette-vp.js"></script>
+  <script>
+    (function () {
+      /* Render Crystal-Clear Winding Board-Game Roadmap */
+      window.renderWindingRoadmap("lec1-roadmap-svg", {
+      kicker: "LECTURE 01 • DR. SARA TARIK • CHAPTER 1 + SHEET 1",
+      practiceTitle: "التطبيق العملي",
+      practiceSub: "05 • HANDS-ON LAB ⚡",
+      stations: [
+        { ar: "البيئة والنماذج", meta: "01 • IDE & FORMS (p.2–26)", sub: "بيئة Visual Studio • النماذج و Name vs Text", tab: "part1", sec: "sec-01" },
+        { ar: "الأدوات والكود", meta: "02 • BUTTON & C# (p.27–51)", sub: "Button وقواعد التسمية • بنية Form1.cs والأحداث", tab: "part2", sec: "sec-03" },
+        { ar: "Hello World + Label", meta: "03 • APP 1 & EX.1 (p.52–83)", sub: "أول تطبيق كامل • أداة Label و Example 1", tab: "part3", sec: "sec-05", practical: true },
+        { ar: "PictureBox و Close", meta: "04 • EX.2–4 & END (p.84–104)", sub: "PictureBox و Examples 2–4 • this.Close() والتعليقات", tab: "part4", sec: "sec-07", practical: true }
+      ]
+    });
+
+      /* Live C# Identifier Checker (Strictly Slides 34–36 Rules) */
+      const inp = document.getElementById("id-tester-input");
+      const res = document.getElementById("id-tester-result");
+      function checkIdentifier() {
+        const val = inp.value;
+        if (!val) { res.className = "callout-box"; res.innerHTML = "اكتب اسم أداة فوق عشان نختبره بقواعد C#..."; return; }
+        if (/\s/.test(val)) { res.className = "callout-box warning"; res.innerHTML = '<span class="callout-label">ILLEGAL IDENTIFIER</span><br/>ممنوع: الاسم يحتوي على مسافات (Rule 3).'; return; }
+        if (/^[0-9]/.test(val)) { res.className = "callout-box warning"; res.innerHTML = '<span class="callout-label">ILLEGAL IDENTIFIER</span><br/>ممنوع: الاسم يبدأ برقم (Rule 1).'; return; }
+        if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(val)) { res.className = "callout-box warning"; res.innerHTML = '<span class="callout-label">ILLEGAL IDENTIFIER</span><br/>ممنوع: يحتوي على رموز غير مسموحة (Rule 2).'; return; }
+        const isCamel = /^[a-z][A-Za-z0-9_]*$/.test(val);
+        res.className = "callout-box practical";
+        res.innerHTML = isCamel
+          ? '<span class="callout-label">LEGAL + camelCase ✓</span><br/>الاسم <code>' + val + '</code> صحيح 100% ومطابق لقواعد C# وأسلوب <strong>camelCase</strong>!'
+          : '<span class="callout-label">LEGAL IDENTIFIER ✓</span><br/>الاسم <code>' + val + '</code> قانوني في C#، ولأسلوب <strong>camelCase</strong> ابدأ بحرف صغير.';
+      }
+      if (inp && res) { inp.addEventListener("input", checkIdentifier); checkIdentifier(); }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lecture 08 — Multiform Projects &amp; UI Controls | Visual Programming Gazette</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anaheim:wght@400..800&family=Firjar:wght@100..800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Saira+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=bespoke-serif@400,500,700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="shared/gazette-vp.css" />
+</head>
+<body>
+  <div id="page-root" class="page-root" data-theme="light" data-lecture="lec8">
+
+    <div class="gazette-shell-top">
+      <div class="top-utility-bar">
+        <span>VISUAL PROGRAMMING • LECTURE 08 (CHAPTER 8 — MULTIFORM &amp; UI CONTROLS)</span>
+        <div class="lec-switcher" aria-label="التنقل بين المحاضرات">
+          <a class="lec-dot-link" href="index.html" title="الصفحة الرئيسية للكورس">⌂</a>
+          <a class="lec-dot-link" href="Lecture_01.html">L1</a>
+          <a class="lec-dot-link" href="Lecture_02.html">L2</a>
+          <a class="lec-dot-link" href="Lecture_03.html">L3</a>
+          <a class="lec-dot-link" href="Lecture_04.html">L4</a>
+          <a class="lec-dot-link" href="Lecture_05.html">L5</a>
+          <a class="lec-dot-link" href="Lecture_06.html">L6</a>
+          <a class="lec-dot-link" href="Lecture_07.html">L7</a>
+          <a class="lec-dot-link active" href="Lecture_08.html">L8</a>
+        </div>
+        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleTheme(event)">
+          <span id="theme-toggle-icon" data-role="theme-icon">🌙</span>
+          <span id="theme-toggle-label" data-role="theme-label">الوضع الليلي</span>
+        </button>
+      </div>
+    </div>
+
+    <header class="masthead" aria-label="Lecture 8 Hero">
+      <div class="masthead-bg" aria-hidden="true">
+        <img class="masthead-bg-img" src="assets/hero/lec8.png" alt="Lecture 8 — Multiform Projects and UI Controls" loading="eager" decoding="async" />
+      </div>
+      <div class="masthead-overlay">
+        <h1 class="masthead-title">Multiform Projects &amp; UI Controls</h1>
+      </div>
+    </header>
+
+    <div class="gazette-shell">
+
+      <nav class="quick-links-wrap" aria-label="أقسام المحاضرة الثامنة">
+        <div class="quick-links-label">
+          <span>LECTURE 08 NAVIGATION • خريطة وأقسام المحاضرة الثامنة</span>
+          <span class="font-meta">6 GAZETTE EDITION SECTIONS</span>
+        </div>
+        <div class="quick-links-grid" id="lecture-nav">
+          <button type="button" class="nav-tab active" data-tab="roadmap">
+            <div><span class="tab-title">خريطة المحاضرة</span><span class="tab-sub">00 • ROADMAP ★</span></div>
+            <span class="tab-arrow">★</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="part1">
+            <div><span class="tab-title">تعدد النماذج Multiform</span><span class="tab-sub">01 • MODAL, PUBLIC &amp; EX. 1–2</span></div>
+            <span class="tab-arrow">↗</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="part2">
+            <div><span class="tab-title">ToolTip و ComboBox</span><span class="tab-sub">02 • STYLES &amp; EX. 3</span></div>
+            <span class="tab-arrow">↗</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="part3">
+            <div><span class="tab-title">ScrollBar, Tab &amp; Error</span><span class="tab-sub">03 • SCROLL, TAB, ERR &amp; SEL</span></div>
+            <span class="tab-arrow">↗</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="part4">
+            <div><span class="tab-title">القوائم MenuStrip</span><span class="tab-sub">04 • MENUS, SHORTCUTS &amp; CHECK</span></div>
+            <span class="tab-arrow">↗</span>
+          </button>
+          <button type="button" class="nav-tab practice-tab" data-tab="practice">
+            <div><span class="tab-title">التطبيق العملي</span><span class="tab-sub">05 • HANDS-ON LAB ★</span></div>
+            <span class="tab-arrow">⚡</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- TAB 0: WINDING ROADMAP -->
+      <section class="view-panel active" id="panel-roadmap">
+        <div class="board-roadmap-wrap">
+          <div class="board-chrome">
+            <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>LECTURE 08 ROADMAP • CLICK ANY STATION TO JUMP</span></div>
+            <span class="section-chrome-right">CHAPTER 8 (p.1–76) • MULTIFORM &amp; ADDITIONAL UI CONTROLS</span>
+          </div>
+          <div class="board-canvas">
+            <div id="lec8-roadmap-svg" style="width:100%; display:flex; justify-content:center;"></div>
+            <div class="board-cta-bar">
+              <button type="button" class="btn-editorial primary" onclick="openLectureTab('part1', 'sec-01')">ابدأ الشرح من المحطة 01 ↗</button>
+              <button type="button" class="btn-editorial" onclick="openLectureTab('practice')">انتقل للتطبيق العملي ⚡</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 1: MULTIFORM PROJECTS (SLIDES 2–22) -->
+      <section class="view-panel" id="panel-part1">
+        <div class="workspace with-sidebar">
+          <aside class="editorial-sidebar">
+            <div class="sidebar-header"><span>PART 01 • MULTIFORM</span><span class="sidebar-dots"><span></span><span></span></span></div>
+            <div class="sidebar-body">
+              <div class="scope-pill">Chapter 8 — PDF Pages 2–22</div>
+              <ul class="toc-list">
+                <li><a class="toc-link" href="#sec-01"><span class="toc-code"><span>01 • FORMS</span><span>p.2–15</span></span><span class="toc-title">إضافة نماذج + ShowDialog (Modal) vs Show (Modeless) + Ex. 1</span></a></li>
+                <li><a class="toc-link" href="#sec-02"><span class="toc-code"><span>02 • PUBLIC</span><span>p.16–22</span></span><span class="toc-title">الوصول لأدوات Form آخر (Modifiers = Public) + Ex. 2</span></a></li>
+              </ul>
+              <div class="progress-box">
+                <div class="progress-label"><span>تطبيقك العملي</span><span class="practice-progress-text" dir="ltr">0%</span></div>
+                <div class="progress-track"><div class="progress-fill practice-progress-fill"></div></div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="reading-column">
+            <div class="chapter-banner">
+              <div class="chapter-banner-meta">PART 01 • CHAPTER 8 (SLIDES 2–22)</div>
+              <h2>Multiform Projects: Modal, Modeless &amp; Cross-Form Access</h2>
+              <div class="banner-ar">بناء تطبيقات بأكثر من نافذة، الفرق بين ShowDialog و Show، وتمرير البيانات بين النماذج</div>
+            </div>
+
+            <!-- SEC 01 -->
+            <article class="study-section" id="sec-01">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>01 • ADDING FORMS, SHOWDIALOG VS SHOW &amp; EXAMPLE 1</span></div>
+                <span class="section-chrome-right">CH.8 SLIDES 2–15</span>
+              </div>
+              <div class="section-inner">
+                <h2>إنشاء وإظهار أكثر من نموذج (Form) في نفس المشروع</h2>
+                <ul class="clean-list">
+                  <li>كل Form في المشروع له <strong>كلاس مستقل</strong> وملف <code>.cs</code> مستقل (مثلاً <code>MainForm.cs</code> و <code>MessageForm.cs</code>).</li>
+                  <li><strong>الإضافة:</strong> من قائمة <code>Project → Add Windows Form...</code> نسمي الملف (بامتداد <code>.cs</code>) ونضغط Add.</li>
+                  <li><strong>الإزالة (p.7):</strong> <code>Delete</code> تحذف الملف نهائيًا من القرص؛ أما <code>Exclude From Project</code> فتزيله من المشروع مع إبقاء الملف على القرص.</li>
+                  <li><strong>إظهار النموذج (خطوتين):</strong> (1) إنشاء كائن منه: <code>ErrorForm myErrorForm = new ErrorForm();</code> ثم (2) استدعاء <code>ShowDialog()</code> أو <code>Show()</code>.</li>
+                </ul>
+
+                <div class="table-wrap">
+                  <table class="editorial-table">
+                    <thead><tr><th>وجه المقارنة</th><th>Modal Form — <code>ShowDialog()</code></th><th>Modeless Form — <code>Show()</code></th></tr></thead>
+                    <tbody>
+                      <tr><td>التركيز (Focus)</td><td>يمنع الانتقال لأي نموذج آخر حتى يُغلق هذا النموذج.</td><td>يمكن للمستخدم التبديل بين النماذج بحرية.</td></tr>
+                      <tr><td>تنفيذ الأسطر التي تليه</td><td><strong>يتوقف التنفيذ</strong> عند <code>ShowDialog()</code> حتى يُغلق النموذج.</td><td><strong>يستمر التنفيذ</strong> فورًا دون انتظار إغلاق النموذج.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="slide-fig-grid cols-2">
+                  <figure class="slide-fig">
+                    <img src="assets/lec8/p14_modal_flow.png" alt="Modal ShowDialog Execution Flow" loading="lazy" />
+                    <figcaption><span>سير التنفيذ في Modal (<code>ShowDialog</code> ينتظر الإغلاق)</span><span class="font-meta">CH.8 P.14</span></figcaption>
+                  </figure>
+                  <figure class="slide-fig">
+                    <img src="assets/lec8/p15_modeless_flow.png" alt="Modeless Show Execution Flow" loading="lazy" />
+                    <figcaption><span>سير التنفيذ في Modeless (<code>Show</code> يكمل فورًا)</span><span class="font-meta">CH.8 P.15</span></figcaption>
+                  </figure>
+                </div>
+
+                <h3>Example 1 — تطبيق نموذجين <code>MainForm</code> و <code>MessageForm</code> (p.10–12)</h3>
+                <figure class="slide-fig">
+                  <img src="assets/lec8/p10_ex1_two_forms.png" alt="Example 1 MainForm and MessageForm UI" loading="lazy" />
+                  <figcaption><span>واجهة Example 1: فتح MessageForm من MainForm وإغلاقها بـ this.Close()</span><span class="font-meta">CH.8 P.10</span></figcaption>
+                </figure>
+                <div class="lab-box">
+                  <div class="lab-head"><span>EXAMPLE 1 • MAINFORM &amp; MESSAGEFORM</span><span class="source-tag">CH.8 P.11–12</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="Multiform_Ex1.cs">// Inside MainForm.cs
+private void displayFormButton_Click(object sender, EventArgs e)
+{
+    MessageForm myMessageForm = new MessageForm();
+    myMessageForm.ShowDialog();
+}
+
+private void exitButton_Click(object sender, EventArgs e)
+{
+    this.Close();
+}
+
+// Inside MessageForm.cs
+private void closeButton_Click(object sender, EventArgs e)
+{
+    this.Close(); // closes MessageForm only, returns control to MainForm
+}</pre>
+                  <p style="margin:0;"><strong>شرح الكود:</strong> <code>this.Close()</code> داخل <code>MessageForm</code> تغلق النافذة الفرعية فقط وترجع التحكم لـ <code>MainForm</code>؛ أما <code>this.Close()</code> في الـ Startup Form (<code>MainForm</code>) فتنهي التطبيق كله.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- SEC 02 -->
+            <article class="study-section" id="sec-02">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>02 • ACCESSING CONTROLS ON ANOTHER FORM (MODIFIERS = PUBLIC) — EX. 2</span></div>
+                <span class="section-chrome-right">CH.8 SLIDES 16–22</span>
+              </div>
+              <div class="section-inner">
+                <h2>تعديل أدوات نموذج آخر عبر خاصية <code>Modifiers = Public</code></h2>
+                <p>افتراضيًا كل الأدوات على أي Form تكون <code>Private</code> (لا يراها أي Form آخر). عشان نعدّل أداة في <code>NutritionForm</code> من داخل <code>MainForm</code>، نغيّر خاصية <strong><code>Modifiers</code></strong> لتلك الأدوات إلى <strong><code>Public</code></strong> في Properties Window، ثم نضبط قيمها <strong>قبل</strong> استدعاء <code>ShowDialog()</code>.</p>
+
+                <h3>Example 2 — تطبيق الحقائق الغذائية <code>Food Facts</code> (p.19–22)</h3>
+                <figure class="slide-fig">
+                  <img src="assets/lec8/p20_ex2_nutrition.png" alt="Example 2 MainForm and NutritionForm UI" loading="lazy" />
+                  <figcaption><span>واجهة Example 2: اختيار الطعام من MainForm وعرض قيمه الغذائية في NutritionForm</span><span class="font-meta">CH.8 P.20</span></figcaption>
+                </figure>
+                <div class="lab-box">
+                  <div class="lab-head"><span>EXAMPLE 2 • CROSS-FORM DATA TRANSFER VIA PUBLIC LABELS</span><span class="source-tag">CH.8 P.21–22</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="FoodFacts_Ex2.cs">// Inside MainForm.cs (Labels on NutritionForm have Modifiers = Public)
+private void displayButton_Click(object sender, EventArgs e)
+{
+    NutritionForm nutriForm = new NutritionForm();
+
+    if (bananaRadioButton.Checked)
+    {
+        nutriForm.foodLabel.Text = "1 banana";
+        nutriForm.caloriesLabel.Text = "100";
+        nutriForm.fatLabel.Text = "0.4";
+        nutriForm.carbLabel.Text = "27";
+    }
+    else if (popcornRadioButton.Checked)
+    {
+        nutriForm.foodLabel.Text = "1 cup air-popped popcorn";
+        nutriForm.caloriesLabel.Text = "31";
+        nutriForm.fatLabel.Text = "0.4";
+        nutriForm.carbLabel.Text = "6";
+    }
+    else if (muffinRadioButton.Checked)
+    {
+        nutriForm.foodLabel.Text = "1 large blueberry muffin";
+        nutriForm.caloriesLabel.Text = "385";
+        nutriForm.fatLabel.Text = "9";
+        nutriForm.carbLabel.Text = "67";
+    }
+
+    nutriForm.ShowDialog();
+}</pre>
+                  <p style="margin:0;"><strong>شرح الكود:</strong> أنشأنا كائن <code>nutriForm</code> في الذاكرة، عبّينا الـ Labels العامة بتاعته حسب الـ RadioButton المختار، وبعدين عرضناه بـ <code>nutriForm.ShowDialog()</code> فظهر بالبيانات الجاهزة فورًا.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: TOOLTIP & COMBOBOX (SLIDES 23–39) -->
+      <section class="view-panel" id="panel-part2">
+        <div class="workspace with-sidebar">
+          <aside class="editorial-sidebar">
+            <div class="sidebar-header"><span>PART 02 • TOOLTIP &amp; COMBO</span><span class="sidebar-dots"><span></span><span></span></span></div>
+            <div class="sidebar-body">
+              <div class="scope-pill">Chapter 8 — PDF Pages 23–39</div>
+              <ul class="toc-list">
+                <li><a class="toc-link" href="#sec-03"><span class="toc-code"><span>03 • TIP</span><span>p.23–29</span></span><span class="toc-title">أداة ToolTip وخصائص التأخير الزمنية</span></a></li>
+                <li><a class="toc-link" href="#sec-04"><span class="toc-code"><span>04 • COMBO</span><span>p.30–39</span></span><span class="toc-title">أداة ComboBox (الأنماط الثلاثة) + Ex. 3</span></a></li>
+              </ul>
+              <div class="progress-box">
+                <div class="progress-label"><span>تطبيقك العملي</span><span class="practice-progress-text" dir="ltr">0%</span></div>
+                <div class="progress-track"><div class="progress-fill practice-progress-fill"></div></div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="reading-column">
+            <div class="chapter-banner">
+              <div class="chapter-banner-meta">PART 02 • CHAPTER 8 (SLIDES 23–39)</div>
+              <h2><code>ToolTip</code> &amp; <code>ComboBox</code> Controls</h2>
+              <div class="banner-ar">تلميحات الماوس السريعة ToolTip والقوائم المنسدلة ComboBox بأنماطها الثلاثة</div>
+            </div>
+
+            <!-- SEC 03 -->
+            <article class="study-section" id="sec-03">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>03 • TOOLTIP COMPONENT &amp; DELAY PROPERTIES</span></div>
+                <span class="section-chrome-right">CH.8 SLIDES 23–29</span>
+              </div>
+              <div class="section-inner">
+                <h2>أداة <code>ToolTip</code></h2>
+                <p>عند إضافة <code>ToolTip</code> (تظهر في Component Tray)، تُضاف تلقائيًا خاصية جديدة لكل الأدوات الأخرى على الفورم باسم <strong><code>ToolTip on toolTip1</code></strong> تكتب فيها نص التلميح الذي يظهر عند الوقوف بالماوس.</p>
+                <figure class="slide-fig">
+                  <img src="assets/lec8/p24_tooltip.png" alt="ToolTip Visual Example" loading="lazy" />
+                  <figcaption><span>شكل ظهور ToolTip عند الوقوف بمؤشر الماوس فوق الأداة</span><span class="font-meta">CH.8 P.24</span></figcaption>
+                </figure>
+                <div class="table-wrap">
+                  <table class="editorial-table">
+                    <thead><tr><th>الخاصية</th><th>الافتراضي (ms)</th><th>الوظيفة (وتأثير <code>AutomaticDelay = D</code>)</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>InitialDelay</code></td><td><code>500</code></td><td>زمن الانتظار قبل ظهور التلميح (يساوي <code>D</code>).</td></tr>
+                      <tr><td><code>AutoPopDelay</code></td><td><code>5000</code></td><td>مدة بقاء التلميح ظاهرًا على الشاشة (يساوي <code>10 × D</code>).</td></tr>
+                      <tr><td><code>ReshowDelay</code></td><td><code>100</code></td><td>الزمن بين تلميح وآخر عند التنقل بين الأدوات (يساوي <code>D / 5</code>).</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </article>
+
+            <!-- SEC 04 -->
+            <article class="study-section" id="sec-04">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>04 • COMBOBOX STYLES &amp; EXAMPLE 3</span></div>
+                <span class="section-chrome-right">CH.8 SLIDES 30–39</span>
+              </div>
+              <div class="section-inner">
+                <h2>أداة <code>ComboBox</code> وأنماط <code>DropDownStyle</code> الثلاثة</h2>
+                <p>الـ <code>ComboBox</code> يجمع بين <code>ListBox</code> و <code>TextBox</code>؛ له نفس خصائص ListBox (<code>Items</code>, <code>Count</code>, <code>SelectedIndex</code>, <code>SelectedItem</code>, <code>Sorted</code>) بالإضافة لخاصية <strong><code>Text</code></strong> — وأفضل طريقة لقراءة إدخال المستخدم منه هي <code>comboBox.Text</code> لأنها تعمل سواء اختار من القائمة أو كتب نصًا بيده!</p>
+                <div class="table-wrap">
+                  <table class="editorial-table">
+                    <thead><tr><th>نمط <code>DropDownStyle</code></th><th>القائمة منسدلة؟</th><th>هل يقدر المستخدم يكتب نصًا؟</th></tr></thead>
+                    <tbody>
+                      <tr><td><strong><code>DropDown</code></strong> (الافتراضي)</td><td>نعم (تفتح بالسهم)</td><td>✅ نعم</td></tr>
+                      <tr><td><strong><code>Simple</code></strong></td><td>لا (ظاهرة دائمًا)</td><td>✅ نعم</td></tr>
+                      <tr><td><strong><code>DropDownList</code></strong></td><td>نعم (تفتح بالسهم)</td><td>❌ لا (اختيار فقط — موفر للمساحة بدل ListBox)</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="slide-fig-grid cols-2">
+                  <figure class="slide-fig">
+                    <img src="assets/lec8/p33_dropdown_combo.png" alt="DropDown ComboBox Style" loading="lazy" />
+                    <figcaption><span>DropDown (الافتراضي)</span><span class="font-meta">CH.8 P.33</span></figcaption>
+                  </figure>
+                  <figure class="slide-fig">
+                    <img src="assets/lec8/p34_simple_combo.png" alt="Simple ComboBox Style" loading="lazy" />
+                    <figcaption><span>Simple (مفتوحة دائمًا)</span><span class="font-meta">CH.8 P.34</span></figcaption>
+                  </figure>
+                </div>
+                <figure class="slide-fig">
+                  <img src="assets/lec8/p35_dropdownlist_combo.png" alt="DropDownList ComboBox Style" loading="lazy" />
+                  <figcaption><span>DropDownList (اختيار فقط بدون كتابة)</span><span class="font-meta">CH.8 P.35</span></figcaption>
+                </figure>
+
+                <h3>Example 3 — تحميل وإضافة وحذف عناصر في <code>ComboBox</code> (p.38–39)</h3>
+                <div class="lab-box">
+                  <div class="lab-head"><span>EXAMPLE 3 • COMBOBOX FORM_LOAD + ADD + REMOVE</span><span class="source-tag">CH.8 P.39</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="ComboBox_Ex3.cs">private void Form1_Load(object sender, EventArgs e)
+{
+    comboBox1.Items.Add("Dog");
+    comboBox1.Items.Add("Cat");
+    comboBox1.Items.Add("Cow");
+}
+
+private void AddButton_Click(object sender, EventArgs e)
+{
+    if (!string.IsNullOrWhiteSpace(comboBox1.Text))
+    {
+        comboBox1.Items.Add(comboBox1.Text);
+        comboBox1.Text = "";
+        MessageBox.Show("Item added!");
+    }
+}
+
+private void RemoveButton_Click(object sender, EventArgs e)
+{
+    if (comboBox1.SelectedIndex != -1)
+    {
+        comboBox1.Items.RemoveAt(comboBox1.SelectedIndex);
+        MessageBox.Show("Item Removed!");
+    }
+}</pre>
+                  <p style="margin:0;"><strong>شرح الكود:</strong> في <code>Form1_Load</code> عبينا 3 عناصر افتراضية؛ زر Add يضيف النص المكتوب بعد التأكد إنه مش فاضي؛ زر Remove يتحقق إن فيه عنصر مختار (<code>SelectedIndex != -1</code>) ثم يحذفه بـ <code>RemoveAt</code>.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SCROLLBARS, TABCONTROL, ERRORPROVIDER & SELECTION (SLIDES 40–59) -->
+      <section class="view-panel" id="panel-part3">
+        <div class="workspace with-sidebar">
+          <aside class="editorial-sidebar">
+            <div class="sidebar-header"><span>PART 03 • CONTROLS</span><span class="sidebar-dots"><span></span><span></span></span></div>
+            <div class="sidebar-body">
+              <div class="scope-pill">Chapter 8 — PDF Pages 40–59</div>
+              <ul class="toc-list">
+                <li><a class="toc-link" href="#sec-05"><span class="toc-code"><span>05 • SCROLL</span><span>p.40–48</span></span><span class="toc-title">ScrollBars (Ex. 4) و TabControl / TabPage (Ex. 5)</span></a></li>
+                <li><a class="toc-link" href="#sec-06"><span class="toc-code"><span>06 • ERROR</span><span>p.49–59</span></span><span class="toc-title">ErrorProvider (Ex. 6) و SelectionStart/Length (Ex. 7)</span></a></li>
+              </ul>
+              <div class="progress-box">
+                <div class="progress-label"><span>تطبيقك العملي</span><span class="practice-progress-text" dir="ltr">0%</span></div>
+                <div class="progress-track"><div class="progress-fill practice-progress-fill"></div></div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="reading-column">
+            <div class="chapter-banner">
+              <div class="chapter-banner-meta">PART 03 • CHAPTER 8 (SLIDES 40–59)</div>
+              <h2>Scroll Bars, <code>TabControl</code>, <code>ErrorProvider</code> &amp; Text Selection</h2>
+              <div class="banner-ar">أشرطة التمرير، التبويبات، أيقونات الخطأ الوامضة، وتحديد النص الخاطئ تلقائيًا</div>
+            </div>
+
+            <!-- SEC 05 -->
+            <article class="study-section" id="sec-05">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>05 • HSCROLLBAR / VSCROLLBAR (EX. 4) &amp; TABCONTROL (EX. 5)</span></div>
+                <span class="section-chrome-right">CH.8 SLIDES 40–48</span>
+              </div>
+              <div class="section-inner">
+                <h2>أشرطة التمرير <code>HScrollBar</code> و <code>VScrollBar</code></h2>
+                <ul class="clean-list">
+                  <li><strong>الخصائص الخمسة:</strong> <code>Value</code> (افتراضي 0)، <code>Minimum</code> (0)، <code>Maximum</code> (100)، <code>LargeChange</code> (10 — عند النقر على المسار أو PageUp/PageDown)، <code>SmallChange</code> (1 — عند النقر على السهمين).</li>
+                  <li><strong>الحدث الافتراضي:</strong> <code>Scroll</code> (يُنفذ كلما حرّك المستخدم المنزلق Slider).</li>
+                </ul>
+                <div class="slide-fig-grid cols-2">
+                  <figure class="slide-fig">
+                    <img src="assets/lec8/p43_ex4_hscrollbar.png" alt="Example 4 HScrollBar UI" loading="lazy" />
+                    <figcaption><span>Ex. 4: عرض قيمة HScrollBar مباشرة</span><span class="font-meta">CH.8 P.43</span></figcaption>
+                  </figure>
+                  <figure class="slide-fig">
+                    <img src="assets/lec8/p48_ex5_tabcontrol.png" alt="Example 5 TabControl UI" loading="lazy" />
+                    <figcaption><span>Ex. 5: TabControl بـ 3 صفحات TabPages (بدون كود)</span><span class="font-meta">CH.8 P.48</span></figcaption>
+                  </figure>
+                </div>
+                <div class="lab-box">
+                  <div class="lab-head"><span>EXAMPLE 4 • HSCROLLBAR LOAD &amp; SCROLL EVENT</span><span class="source-tag">CH.8 P.44</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="HScrollBar_Ex4.cs">private void Form1_Load(object sender, EventArgs e)
+{
+    hScrollBar.Value = 0;
+    hScrollBar.Minimum = 0;
+    hScrollBar.Maximum = 100;
+    hScrollBar.LargeChange = 10;
+    hScrollBar.SmallChange = 1;
+    valueLabel.Text = hScrollBar.Value.ToString();
+}
+
+private void hScrollBar_Scroll(object sender, ScrollEventArgs e)
+{
+    valueLabel.Text = hScrollBar.Value.ToString();
+}</pre>
+                  <p style="margin:0;"><strong>وحدة التنظيم <code>TabControl</code> (p.45–48):</strong> حاوية (Containers) تحتوي افتراضيًا على صفحتين <code>TabPage1</code> و <code>TabPage2</code>، ونضيف صفحات جديدة من خاصية <code>TabPages</code> (Collection Editor)، ولكل <code>TabPage</code> خاصية <code>Text</code> خاصة بعنوان التبويب.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- SEC 06 -->
+            <article class="study-section" id="sec-06">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>06 • ERRORPROVIDER (EX. 6) &amp; SELECTIONSTART / SELECTIONLENGTH (EX. 7)</span></div>
+                <span class="section-chrome-right">CH.8 SLIDES 49–59</span>
+              </div>
+              <div class="section-inner">
+                <h2>مكوّن <code>ErrorProvider</code> وتحديد النص تلقائيًا</h2>
+                <ul class="clean-list">
+                  <li><strong>إظهار أيقونة خطأ وامضة:</strong> <code>ErrorProvider1.SetError(payRateTextBox, "Invalid pay rate");</code></li>
+                  <li><strong>إخفاء أيقونة الخطأ:</strong> <code>ErrorProvider1.SetError(payRateTextBox, "");</code> (إرسال نص فارغ <code>""</code> — لازم نمسح الأخطاء القديمة في أول دالة الزر!).</li>
+                  <li><strong>تحديد النص الخاطئ تلقائيًا (p.54–56):</strong> نجمع 3 أسطر لتظليل كامل محتوى الـ TextBox فيستبدله المستخدم بأول ضغطة مفتاح:
+                    <code>tb.Focus(); tb.SelectionStart = 0; tb.SelectionLength = tb.Text.Length;</code></li>
+                </ul>
+                <div class="slide-fig-grid cols-2">
+                  <figure class="slide-fig">
+                    <img src="assets/lec8/p52_ex6_errorprovider.png" alt="Example 6 ErrorProvider UI" loading="lazy" />
+                    <figcaption><span>Ex. 6: أيقونة الخطأ الوامضة وتلميحها</span><span class="font-meta">CH.8 P.52</span></figcaption>
+                  </figure>
+                  <figure class="slide-fig">
+                    <img src="assets/lec8/p57_ex7_selectedtext.png" alt="Example 7 Selected Text UI" loading="lazy" />
+                    <figcaption><span>Ex. 7: تظليل النص الخاطئ تلقائيًا للتصحيح الفوري</span><span class="font-meta">CH.8 P.57</span></figcaption>
+                  </figure>
+                </div>
+                <div class="lab-box">
+                  <div class="lab-head"><span>EXAMPLES 6 &amp; 7 • ERRORPROVIDER + AUTO-SELECT INVALID INPUT</span><span class="source-tag">CH.8 P.53 &amp; P.58–59</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="ErrorProvider_Ex6_7.cs">private void calcButton_Click(object sender, EventArgs e)
+{
+    decimal hours, payRate, grossPay;
+
+    // Clear any existing errors first!
+    ErrorProvider1.SetError(hoursTextBox, "");
+    ErrorProvider1.SetError(payRateTextBox, "");
+
+    if (decimal.TryParse(hoursTextBox.Text, out hours))
+    {
+        if (decimal.TryParse(payRateTextBox.Text, out payRate))
+        {
+            grossPay = hours * payRate;
+            grossPayLabel.Text = grossPay.ToString("c");
+        }
+        else
+        {
+            ErrorProvider1.SetError(payRateTextBox, "Pay rate must be numeric.");
+            // Example 7 enhancement: select invalid text automatically
+            payRateTextBox.Focus();
+            payRateTextBox.SelectionStart = 0;
+            payRateTextBox.SelectionLength = payRateTextBox.Text.Length;
+        }
+    }
+    else
+    {
+        ErrorProvider1.SetError(hoursTextBox, "Hours must be numeric.");
+        hoursTextBox.Focus();
+        hoursTextBox.SelectionStart = 0;
+        hoursTextBox.SelectionLength = hoursTextBox.Text.Length;
+    }
+}</pre>
+                  <p style="margin:0;"><strong>شرح الكود:</strong> في Example 6 يظهر فقط <code>SetError</code>؛ وفي Example 7 أضفنا <code>Focus()</code> + <code>SelectionStart = 0</code> + <code>SelectionLength = Text.Length</code> لتجربة مستخدم احترافية.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: MENUSTRIP CONTROL (SLIDES 60–76) -->
+      <section class="view-panel" id="panel-part4">
+        <div class="workspace with-sidebar">
+          <aside class="editorial-sidebar">
+            <div class="sidebar-header"><span>PART 04 • MENUSTRIP</span><span class="sidebar-dots"><span></span><span></span></span></div>
+            <div class="sidebar-body">
+              <div class="scope-pill">Chapter 8 — PDF Pages 60–76</div>
+              <ul class="toc-list">
+                <li><a class="toc-link" href="#sec-07"><span class="toc-code"><span>07 • DESIGN</span><span>p.60–66</span></span><span class="toc-title">MenuStrip و ToolStripMenuItem و ShortcutKeys</span></a></li>
+                <li><a class="toc-link" href="#sec-08"><span class="toc-code"><span>08 • PROPS</span><span>p.67–76</span></span><span class="toc-title">CheckOnClick/Checked، Enabled، Separator، Submenus و Click</span></a></li>
+              </ul>
+              <div class="progress-box">
+                <div class="progress-label"><span>تطبيقك العملي</span><span class="practice-progress-text" dir="ltr">0%</span></div>
+                <div class="progress-track"><div class="progress-fill practice-progress-fill"></div></div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="reading-column">
+            <div class="chapter-banner">
+              <div class="chapter-banner-meta">PART 04 • CHAPTER 8 (SLIDES 60–76)</div>
+              <h2>Creating a Menu System (<code>MenuStrip</code>)</h2>
+              <div class="banner-ar">تصميم شريط قوائم احترافي، اختصارات لوحة المفاتيح، القوائم القابلة للتحديد والتعطيل، والفواصل والقوائم الفرعية</div>
+            </div>
+
+            <!-- SEC 07 -->
+            <article class="study-section" id="sec-07">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>07 • MENUSTRIP DESIGNER &amp; SHORTCUT KEYS</span></div>
+                <span class="section-chrome-right">CH.8 SLIDES 60–66</span>
+              </div>
+              <div class="section-inner">
+                <h2>تصميم القوائم بـ <code>MenuStrip</code></h2>
+                <p>نضيف <code>MenuStrip</code> من قسم <code>Menus &amp; Toolbars</code> (يظهر في Component Tray ويفتح شريط <strong>Type Here</strong> أعلى الفورم). كل عنصر تكتبه يُنشئ كائنًا من نوع <code>ToolStripMenuItem</code> باسم افتراضي مثل <code>fileToolStripMenuItem</code> و <code>helpToolStripMenuItem</code>.</p>
+                <div class="slide-fig-grid cols-2">
+                  <figure class="slide-fig">
+                    <img src="assets/lec8/p60_menu_system.png" alt="Standard Windows Menu System Anatomy" loading="lazy" />
+                    <figcaption><span>مكونات نظام القوائم القياسي</span><span class="font-meta">CH.8 P.60</span></figcaption>
+                  </figure>
+                  <figure class="slide-fig">
+                    <img src="assets/lec8/p65_shortcut_keys.png" alt="ShortcutKeys Property Dialog" loading="lazy" />
+                    <figcaption><span>ضبط اختصارات ShortcutKeys (مثل Ctrl+S)</span><span class="font-meta">CH.8 P.65</span></figcaption>
+                  </figure>
+                </div>
+                <p><strong>اختصارات لوحة المفاتيح (Shortcut Keys):</strong> نضبطها من خاصية <code>ShortcutKeys</code> (اختيار Ctrl/Shift/Alt + المفتاح)، ونتأكد أن خاصية <strong><code>ShowShortcutKeys = True</code></strong> ليظهر الاختصار بجانب الأمر في القائمة.</p>
+              </div>
+            </article>
+
+            <!-- SEC 08 -->
+            <article class="study-section" id="sec-08">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>08 • CHECKED, DISABLED, SEPARATORS, SUBMENUS &amp; CLICK EVENTS</span></div>
+                <span class="section-chrome-right">CH.8 SLIDES 67–76</span>
+              </div>
+              <div class="section-inner">
+                <h2>خصائص وبرمجة <code>ToolStripMenuItem</code></h2>
+                <ul class="clean-list">
+                  <li><strong>Checked Menu Items (p.67–68):</strong> اضبط <code>CheckOnClick = True</code> ليظهر/يختفي علامة صح ✓ عند الضغط، وافحص حالته بالكود عبر <code>Checked</code>.</li>
+                  <li><strong>Disabled Menu Items (p.69):</strong> اضبط <code>Enabled = False</code> ليظهر باهتًا وغير قابل للضغط (مثل Paste قبل Copy)، ثم فعّله بالكود بـ <code>pasteToolStripMenuItem.Enabled = true;</code>.</li>
+                  <li><strong>Separator Bar (p.70):</strong> خط فاصل بين مجموعات الأوامر — إما كليك يمين <code>Insert → Separator</code> أو اكتب شرطة <code>-</code> فقط في خاصية <code>Text</code>!</li>
+                  <li><strong>Submenus (p.71):</strong> اكتب في خانة <code>Type Here</code> التي تظهر على يمين أي عنصر قائم ليظهر سهم قائمة فرعية.</li>
+                  <li><strong>الترتيب والحذف (p.72–74):</strong> اسحب وأفلت لإعادة الترتيب، وكليك يمين <code>Insert → MenuItem</code> أو <code>Delete</code> للحذف.</li>
+                </ul>
+                <div class="lab-box">
+                  <div class="lab-head"><span>TOOLSTRIPMENUITEM CODE PATTERNS</span><span class="source-tag">CH.8 P.68, P.69, P.75</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="MenuStripEvents.cs">// 1) Checking a Checked menu item (p.68)
+if (alarmToolStripMenuItem.Checked)
+{
+    MessageBox.Show("WAKE UP!");
+}
+
+// 2) Enabling a previously disabled menu item (p.69)
+pasteToolStripMenuItem.Enabled = true;
+
+// 3) Menu item Click event handler (double-click the item in Designer — p.75)
+private void exitToolStripMenuItem_Click(object sender, EventArgs e)
+{
+    // Close the form.
+    this.Close();
+}</pre>
+                  <p style="margin:0;"><strong>شرح الكود:</strong> برمجة أي أمر في القائمة سهلة جدًا: اضغط عليه Double-Click في المصمم ليفتح لك حدث <code>_Click</code> الخاص به، واكتب الأوامر بداخله تمامًا مثل أي <code>Button</code>.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: HANDS-ON PRACTICE ARENA -->
+      <section class="view-panel" id="panel-practice">
+        <div class="workspace">
+          <div class="reading-column">
+            <div class="practice-arena-banner">
+              <div class="chapter-banner-meta">★ ESSENTIAL HANDS-ON LAB • LECTURE 08 (MULTIFORM &amp; UI CONTROLS)</div>
+              <h2 style="margin:6px 0 4px; font-family:var(--font-en); direction:ltr; text-align:left;">Hands-On Capstone Challenges &amp; Checklist</h2>
+              <div class="banner-ar" style="font-size:1.08rem; font-weight:700;">مشاريع تطبيقية صغيرة باليد لربط النماذج المتعددة والقوائم والأدوات الاحترافية</div>
+            </div>
+
+            <article class="study-section">
+              <div class="section-chrome">
+                <div class="section-chrome-left"><span class="sidebar-dots"><span></span><span></span></span><span>PRACTICAL LAB TASKS • تمارين تطبيقية باليد</span></div>
+                <span class="section-chrome-right">CHAPTER 8 HANDS-ON</span>
+              </div>
+              <div class="section-inner">
+                <div class="assignment-card">
+                  <div class="assignment-head"><span>🛠️ تحدي 1 — تطبيق Food Facts (Multiform + Public Modifiers)</span><span class="source-tag">HANDS-ON LAB</span></div>
+                  <p style="margin:0;"><strong>المطلوب:</strong> ابني مشروعًا من نموذجين (<code>MainForm</code> و <code>NutritionForm</code>)، واجعل الـ Labels في النموذج الثاني <code>Modifiers = Public</code>، ثم قارن تجربة التشغيل بين <code>nutriForm.ShowDialog()</code> (Modal) و <code>nutriForm.Show()</code> (Modeless).</p>
+                </div>
+
+                <div class="assignment-card">
+                  <div class="assignment-head"><span>🛠️ تحدي 2 — فورم تحقق احترافي بـ ErrorProvider + Auto-Select</span><span class="source-tag">HANDS-ON LAB</span></div>
+                  <p style="margin:0;"><strong>المطلوب:</strong> طبّق Example 7 كاملًا مع إضافة <code>ToolTip</code> لكل مربع نص و <code>MenuStrip</code> يحتوي قائمة <code>File → Clear / Exit (Ctrl+X)</code>.</p>
+                </div>
+
+                <div class="assignment-card" style="margin-bottom:0;">
+                  <div class="assignment-head"><span>🛠️ تحدي 3 — RGB Color Mixer بـ 3 أدوات HScrollBar</span><span class="source-tag">HANDS-ON LAB</span></div>
+                  <p style="margin:0;"><strong>المطلوب:</strong> ضع 3 أشرطة <code>HScrollBar</code> بمدى <code>0–255</code> لقيم Red, Green, Blue، وفي حدث <code>Scroll</code> حدّث لون خلفية الفورم فوريًا بـ <code>Color.FromArgb(r, g, b)</code>.</p>
+                </div>
+              </div>
+            </article>
+
+            <div class="practice-card">
+              <div class="practice-head"><span>🛠️ متابعة تنفيذك العملي للمحاضرة الثامنة</span><span class="font-meta practice-progress-text">0%</span></div>
+              <div class="progress-track" style="margin-bottom:14px;"><div class="progress-fill practice-progress-fill"></div></div>
+              <ul class="practice-checklist">
+                <li><label><input type="checkbox" data-check-id="l8_1" /><span>طبّقت <code>Example 1 (Two Forms)</code> و <code>Example 2 (NutritionForm + Public Modifiers)</code>.</span></label></li>
+                <li><label><input type="checkbox" data-check-id="l8_2" /><span>جرّبت <code>ComboBox</code> بأنماطه الثلاثة و <code>HScrollBar</code> و <code>TabControl</code> في Visual Studio.</span></label></li>
+                <li><label><input type="checkbox" data-check-id="l8_3" /><span>طبّقت <code>ErrorProvider</code> + <code>SelectionStart/SelectionLength</code> وبنيت <code>MenuStrip</code> مع Shortcut و Separator.</span></label></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="gazette-footer">
+        VISUAL PROGRAMMING MASTER STUDY EDITION • <strong>LECTURE 08 (CHAPTER 8 — MULTIFORM &amp; UI CONTROLS)</strong> • ZERO OMISSION + REAL PDF FIGURES + HANDS-ON LAB
+      </footer>
+    </div>
+  </div>
+
+  <script src="shared/gazette-vp.js"></script>
+  <script>
+    window.renderWindingRoadmap("lec8-roadmap-svg", {
+      kicker: "LECTURE 08 • DR. SARA TARIK • CHAPTER 8 (MULTIFORM & CONTROLS)",
+      practiceTitle: "التطبيق العملي",
+      practiceSub: "05 • HANDS-ON LAB ⚡",
+      stations: [
+        { ar: "تعدد النماذج Multiform", meta: "01 • MODAL, PUBLIC & EX. 1–2 (p.2–22)", sub: "ShowDialog vs Show (Ex. 1) • Modifiers=Public (Ex. 2)", tab: "part1", sec: "sec-01", practical: true },
+        { ar: "ToolTip و ComboBox", meta: "02 • STYLES & EX. 3 (p.23–39)", sub: "خصائص ToolTip • أنماط ComboBox الثلاثة و Ex. 3", tab: "part2", sec: "sec-03", practical: true },
+        { ar: "ScrollBar, Tab & Error", meta: "03 • SCROLL, TAB, ERR & SEL (p.40–59)", sub: "HScrollBar و TabControl • ErrorProvider وتحديد النص", tab: "part3", sec: "sec-05", practical: true },
+        { ar: "القوائم MenuStrip", meta: "04 • MENUS, SHORTCUTS & CHECK (p.60–76)", sub: "تصميم MenuStrip و Shortcuts • Checked/Enabled و Click", tab: "part4", sec: "sec-07", practical: true }
+      ]
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visual Programming (C# &amp; Windows Forms) — All 8 Lectures | Gazette Edition</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anaheim:wght@400..800&family=Firjar:wght@100..800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Saira+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=bespoke-serif@400,500,700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="shared/gazette-vp.css" />
+  <style>
+    .portal-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--sp-4);
+      margin-top: var(--sp-4);
+    }
+    @media (min-width: 720px) {
+      .portal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1120px) {
+      .portal-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .lec-card {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--surface);
+      border: 2px solid var(--border-main);
+      box-shadow: var(--frame-shadow-sm);
+      transition: transform 0.14s ease, background 0.14s ease;
+      overflow: hidden;
+    }
+    .lec-card:hover { transform: translateY(-3px); background: var(--secondary-25); }
+    .lec-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      background: var(--secondary);
+      border-bottom: 2px solid var(--border-main);
+      font-family: var(--font-meta);
+      font-size: 0.82rem;
+      font-weight: 700;
+      direction: ltr;
+    }
+    .lec-card-thumb {
+      height: 185px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      background: var(--paper);
+      border-bottom: 1.5px solid var(--border-main);
+    }
+    .lec-card-thumb img {
+      max-height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+    }
+    .lec-card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .lec-card-en {
+      font-family: var(--font-en);
+      font-size: 1.08rem;
+      font-weight: 700;
+      direction: ltr;
+      text-align: left;
+      margin: 0;
+      line-height: 1.25;
+    }
+    .lec-card-ar {
+      font-size: 0.92rem;
+      color: var(--ink-72);
+      line-height: 1.55;
+      margin: 0;
+    }
+    .priority-pill {
+      display: inline-block;
+      margin-top: auto;
+      padding: 2px 8px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-meta);
+      font-size: 0.74rem;
+      font-weight: 700;
+      border-radius: var(--radius);
+      align-self: flex-start;
+      direction: ltr;
+    }
+    .priority-pill.std { background: var(--accent); color: var(--on-accent); }
+    [data-theme="dark"] .priority-pill { background: #93523b; color: #fdf7f3; }
+    [data-theme="dark"] .priority-pill.std { background: #3c4424; color: #f5ece6; }
+  </style>
+</head>
+<body>
+  <div id="page-root" class="page-root" data-theme="light" data-lecture="index">
+
+    <div class="gazette-shell-top">
+      <div class="top-utility-bar">
+        <span>VISUAL PROGRAMMING (C# &amp; WINDOWS FORMS) • DR. SARA TARIK • COMPLETE 8-LECTURE EDITION</span>
+        <div class="lec-switcher" aria-label="التنقل بين المحاضرات">
+          <a class="lec-dot-link active" href="index.html" title="الصفحة الرئيسية للكورس">⌂</a>
+          <a class="lec-dot-link" href="Lecture_01.html">L1</a>
+          <a class="lec-dot-link" href="Lecture_02.html">L2</a>
+          <a class="lec-dot-link" href="Lecture_03.html">L3</a>
+          <a class="lec-dot-link" href="Lecture_04.html">L4</a>
+          <a class="lec-dot-link" href="Lecture_05.html">L5</a>
+          <a class="lec-dot-link" href="Lecture_06.html">L6</a>
+          <a class="lec-dot-link" href="Lecture_07.html">L7</a>
+          <a class="lec-dot-link" href="Lecture_08.html">L8</a>
+        </div>
+        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleTheme(event)">
+          <span id="theme-toggle-icon" data-role="theme-icon">🌙</span>
+          <span id="theme-toggle-label" data-role="theme-label">الوضع الليلي</span>
+        </button>
+      </div>
+    </div>
+
+    <header class="masthead" aria-label="Visual Programming Gazette Hero">
+      <div class="masthead-bg" aria-hidden="true">
+        <img class="masthead-bg-img" src="assets/hero/lec1.png" alt="Visual Programming C# Gazette" loading="eager" decoding="async" />
+      </div>
+      <div class="masthead-overlay">
+        <h1 class="masthead-title">Visual Programming (C#)</h1>
+      </div>
+    </header>
+
+    <div class="gazette-shell">
+      <section class="portal-grid" aria-label="قائمة المحاضرات الثمانية">
+        <a class="lec-card" href="Lecture_01.html">
+          <div class="lec-card-top"><span>LECTURE 01</span><span>CH.1 + SHEET 1</span></div>
+          <div class="lec-card-thumb"><img src="assets/hero/lec1.png" alt="Lecture 1" loading="lazy" /></div>
+          <div class="lec-card-body">
+            <h2 class="lec-card-en">Introduction to Visual C#</h2>
+            <p class="lec-card-ar">بيئة Visual Studio، النماذج والخصائص، Button و Label و PictureBox، وأول 4 تطبيقات عملية.</p>
+            <span class="priority-pill std">FOUNDATION • 33 FIGS</span>
+          </div>
+        </a>
+
+        <a class="lec-card" href="Lecture_02.html">
+          <div class="lec-card-top"><span>LECTURE 02</span><span>CH.2 + SHEET 2</span></div>
+          <div class="lec-card-thumb"><img src="assets/hero/lec2.png" alt="Lecture 2" loading="lazy" /></div>
+          <div class="lec-card-body">
+            <h2 class="lec-card-en">Processing Data</h2>
+            <p class="lec-card-ar">TextBox والـ Scope، Parse و ToString والتنسيق، try-catch، Constants و Math والألوان.</p>
+            <span class="priority-pill std">FOUNDATION • 8 FIGS</span>
+          </div>
+        </a>
+
+        <a class="lec-card" href="Lecture_03.html">
+          <div class="lec-card-top"><span>LECTURE 03</span><span>CH.3 + LISTBOX + SH.3</span></div>
+          <div class="lec-card-thumb"><img src="assets/hero/lec3.png" alt="Lecture 3" loading="lazy" /></div>
+          <div class="lec-card-body">
+            <h2 class="lec-card-en">Making Decisions</h2>
+            <p class="lec-card-ar">if / if-else-if، المنطق و TryParse، RadioButton و CheckBox و switch، وأداة ListBox بالكامل.</p>
+            <span class="priority-pill std">CORE CONTROLS • 10 FIGS</span>
+          </div>
+        </a>
+
+        <a class="lec-card" href="Lecture_04.html">
+          <div class="lec-card-top"><span>LECTURE 04</span><span>CH.4 + SHEET 4</span></div>
+          <div class="lec-card-thumb"><img src="assets/hero/lec4.png" alt="Lecture 4" loading="lazy" /></div>
+          <div class="lec-card-body">
+            <h2 class="lec-card-en">Loops, Files &amp; Random</h2>
+            <p class="lec-card-ar">while / for / do-while، الكتابة والقراءة في الملفات بـ StreamWriter/Reader و Dialogs و Random.</p>
+            <span class="priority-pill">★ PRIORITY 2: FILE HANDLING</span>
+          </div>
+        </a>
+
+        <a class="lec-card" href="Lecture_05.html">
+          <div class="lec-card-top"><span>LECTURE 05</span><span>CHAPTER 5</span></div>
+          <div class="lec-card-thumb"><img src="assets/hero/lec5.png" alt="Lecture 5" loading="lazy" /></div>
+          <div class="lec-card-body">
+            <h2 class="lec-card-en">Modularizing with Methods</h2>
+            <p class="lec-card-ar">دوال void و Value-Returning و bool، المعاملات المسماة والافتراضية، والفرق بين Value و ref و out.</p>
+            <span class="priority-pill std">MODULAR CODE • 6 FIGS</span>
+          </div>
+        </a>
+
+        <a class="lec-card" href="Lecture_06.html">
+          <div class="lec-card-top"><span>LECTURE 06</span><span>CH.6 + SHEET 5 &amp; 6</span></div>
+          <div class="lec-card-thumb"><img src="assets/hero/lec6.png" alt="Lecture 6" loading="lazy" /></div>
+          <div class="lec-card-body">
+            <h2 class="lec-card-en">Arrays &amp; Lists</h2>
+            <p class="lec-card-ar">1D / 2D / Jagged Arrays، البحث والترتيب، وقوائم List&lt;T&gt; الديناميكية وربطها بالملفات.</p>
+            <span class="priority-pill">★ PRIORITY 1: LISTS (List&lt;T&gt;)</span>
+          </div>
+        </a>
+
+        <a class="lec-card" href="Lecture_07.html">
+          <div class="lec-card-top"><span>LECTURE 07</span><span>CH.7 + SHEET 7</span></div>
+          <div class="lec-card-thumb"><img src="assets/hero/lec7.png" alt="Lecture 7" loading="lazy" /></div>
+          <div class="lec-card-body">
+            <h2 class="lec-card-en">More About Processing Data</h2>
+            <p class="lec-card-ar">char ومعالجة النصوص، Split وقراءة CSV، Structures + Phonebook المتكامل، و ImageList و Timer.</p>
+            <span class="priority-pill">★ PRIORITY 3: STRINGS &amp; SPLIT</span>
+          </div>
+        </a>
+
+        <a class="lec-card" href="Lecture_08.html">
+          <div class="lec-card-top"><span>LECTURE 08</span><span>CHAPTER 8</span></div>
+          <div class="lec-card-thumb"><img src="assets/hero/lec8.png" alt="Lecture 8" loading="lazy" /></div>
+          <div class="lec-card-body">
+            <h2 class="lec-card-en">Multiform &amp; UI Controls</h2>
+            <p class="lec-card-ar">النماذج المتعددة (Modal/Modeless)، ToolTip، ComboBox، ScrollBar، TabControl، ErrorProvider و MenuStrip.</p>
+            <span class="priority-pill std">UI MASTERY • 14 FIGS</span>
+          </div>
+        </a>
+      </section>
+
+      <footer class="gazette-footer">
+        VISUAL PROGRAMMING MASTER STUDY EDITION • <strong>ALL 8 LECTURES (CHAPTERS 1–8 + SHEETS 1–7 + LISTBOX)</strong> • GAZETTE EDITORIAL SYSTEM
+      </footer>
+    </div>
+  </div>
+
+  <script src="shared/gazette-vp.js"></script>
+</body>
+</html>
