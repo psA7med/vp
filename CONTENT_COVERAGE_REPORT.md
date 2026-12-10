@@ -3,8 +3,10 @@
 **Course Instructor:** Dr. Sara Tarik  
 **Output Directory:** `C:\Users\bidoe\OneDrive\Desktop\Study_Workspace\Visual_Programming_Lectures\`  
 **Shared Design & Runtime System:**
-- `shared/gazette-vp.css` — Locked 5-color Editorial Broadsheet / Gazette palette (Light + Warm Tinted Dark Mode), balanced Hero (`clamp(295px, 42vh, 390px)`), Visual Studio Dark C# Code Editor, PDF Figure Frames, prominent Hands-On Practice styling.
-- `shared/gazette-vp.js` — Non-blocking multi-wave theme toggle (`localStorage` persisted), 6-tab navigation engine, reusable non-overlapping winding board-game roadmap renderer (`renderWindingRoadmap`), automatic C# syntax highlighter + clean Copy button (line numbers excluded), persistent Hands-On Practice checklists.
+- `index.html` — Gazette Course Portal linking all 8 lectures with trimmed hero illustrations and priority tags (entry point for GitHub Pages).
+- `assets/hero/lec1.png`–`lec8.png` — Self-contained, alpha-trimmed hero illustrations for full scale and zero external relative dependencies.
+- `shared/gazette-vp.css` — Locked 5-color Editorial Broadsheet / Gazette palette (Light + Warm Tinted Dark Mode), enlarged balanced Hero (`clamp(380px, 56vh, 520px)`), Visual Studio Dark C# Code Editor, PDF Figure Frames, clean unmistakable Practice tab accent.
+- `shared/gazette-vp.js` — Non-blocking multi-wave theme toggle (`localStorage` persisted), 6-tab navigation engine, section-aligned 4-station + Practice winding board-game roadmap renderer (`renderWindingRoadmap`), automatic C# syntax highlighter + clean Copy button (line numbers excluded), persistent Hands-On Practice checklists.
 
 ---
 
