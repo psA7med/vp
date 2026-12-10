@@ -31,9 +31,8 @@
           <a class="lec-dot-link" href="Lecture_07.html">L7</a>
           <a class="lec-dot-link" href="Lecture_08.html">L8</a>
         </div>
-        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleTheme(event)">
+        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleTheme(event)" aria-label="تبديل الوضع الليلي والنهاري">
           <span id="theme-toggle-icon" data-role="theme-icon">🌙</span>
-          <span id="theme-toggle-label" data-role="theme-label">الوضع الليلي</span>
         </button>
       </div>
     </div>
@@ -364,7 +363,7 @@ while (count &lt;= 5)
                   <li><strong>Text File vs Binary File:</strong> الملف النصي بياناته نص مقروء (يتفتح بـ Notepad)، والملف الثنائي غير مقروء نصيًا.</li>
                   <li><strong>Sequential Access vs Direct (Random) Access:</strong> الوصول التتابعي بيقرأ من أول الملف بالترتيب سطر بسطر (ده اللي بنشتغل بيه هنا)، أما المباشر فيقفز لأي جزء مباشرةً.</li>
                   <li><strong>خطوات التعامل مع أي ملف (3 خطوات ثابتة):</strong> (1) Open the file ← (2) Process (Write or Read) ← (3) <code>Close()</code>.</li>
-                  <li><strong>مكان حفظ الملف الافتراضي:</strong> لو كتبت اسم الملف فقط مثل <code>"courses.txt"</code> بيتحفظ داخل مجلد <code>bin\Debug</code> الخاص بالمشروع. لو عايز مسار كامل استخدم <code>@"C:\Users\...\courses.txt"</code>.</li>
+                  <li><strong>مكان حفظ الملف وتحديد المسار (p.42):</strong> لو كتبت اسم الملف فقط مثل <code>"courses.txt"</code> بيتحفظ داخل مجلد <code>bin\Debug</code> الخاص بالمشروع. لو عايز مسار كامل عندك طريقتين: إما باستخدام الـ Verbatim String المسبوق بـ <code>@</code> مثل <code>@"C:\Users\Data\courses.txt"</code>، أو بمضاعفة الـ Backslash <code>"C:\\Users\\Data\\courses.txt"</code> لأن <code>\</code> الواحدة تُفهم كـ Escape Character.</li>
                 </ul>
 
                 <h3>إنشاء ملف والكتابة فيه بـ <code>File.CreateText</code> و <code>WriteLine</code> (p.26)</h3>

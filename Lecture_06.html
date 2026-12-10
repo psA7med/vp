@@ -31,9 +31,8 @@
           <a class="lec-dot-link" href="Lecture_07.html">L7</a>
           <a class="lec-dot-link" href="Lecture_08.html">L8</a>
         </div>
-        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleTheme(event)">
+        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleTheme(event)" aria-label="تبديل الوضع الليلي والنهاري">
           <span id="theme-toggle-icon" data-role="theme-icon">🌙</span>
-          <span id="theme-toggle-label" data-role="theme-label">الوضع الليلي</span>
         </button>
       </div>
     </div>
@@ -322,6 +321,22 @@ private void getValuesButton_Click(object sender, EventArgs e)
               </div>
               <div class="section-inner">
                 <h2>تمرير المصفوفة للدالة: القاعدة الجوهرية</h2>
+                <p>لتمرير مصفوفة كاملة كـ Argument لدالة، نكتب <code>[]</code> بعد النوع في الباراميتر (مثل <code>string[] strArray</code>) ونمرّر اسم المصفوفة فقط بدون أقواس مربعة عند الاستدعاء (p.20–21):</p>
+                <div class="lab-box">
+                  <div class="lab-head"><span>PASSING AN ARRAY TO A METHOD — SHOWARRAY</span><span class="source-tag">CH.6 P.20–21</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="ShowArray.cs">private void ShowArray(string[] strArray)
+{
+    foreach (string str in strArray)
+    {
+        MessageBox.Show(str);
+    }
+}
+
+// الاستدعاء: نمرر اسم المصفوفة فقط
+string[] people = { "Bill", "Jill", "Phil", "Will" };
+ShowArray(people);</pre>
+                  <p style="margin:0;"><strong>شرح الكود:</strong> الدالة تستقبل أي مصفوفة نصوص بأي طول وتطبع عناصرها بـ <code>foreach</code>، وعند الاستدعاء نكتب <code>ShowArray(people);</code> فقط.</p>
+                </div>
                 <div class="callout-box practical">
                   <div class="callout-label">⚡ فرق حاسم بين Example 3 و Example 4 و Example 5</div>
                   <ul class="clean-list" style="margin:4px 0 0;">
@@ -591,7 +606,20 @@ private void Swap(ref int a, ref int b)
               </div>
               <div class="section-inner">
                 <h2>المصفوفة ثنائية الأبعاد (<code>type[,]</code>)</h2>
-                <p>نكتب فاصلة داخل الأقواس <code>[,]</code>، والرقم الأول دائمًا عدد <strong>الصفوف (Rows)</strong> والثاني عدد <strong>الأعمدة (Cols)</strong>. نستخدم <code>GetLength(0)</code> لعدد الصفوف و <code>GetLength(1)</code> لعدد الأعمدة، وحلقتين متداخلتين للمرور عليها.</p>
+                <p>نكتب فاصلة داخل الأقواس <code>[,]</code>، والرقم الأول دائمًا عدد <strong>الصفوف (Rows)</strong> والثاني عدد <strong>الأعمدة (Cols)</strong>. نستخدم <code>GetLength(0)</code> لعدد الصفوف و <code>GetLength(1)</code> لعدد الأعمدة، وحلقتين متداخلتين للمرور عليها (p.49–51):</p>
+                <pre class="vs-code-raw" data-lang="C#" data-file="2D_NestedLoops.cs">// Declaration + Nested loops to fill a 5x10 2D array with random numbers (p.50)
+Random rand = new Random();
+const int ROWS = 5;
+const int COLS = 10;
+int[,] values = new int[ROWS, COLS];
+
+for (int row = 0; row &lt; ROWS; row++)
+{
+    for (int col = 0; col &lt; COLS; col++)
+    {
+        values[row, col] = rand.Next(100);
+    }
+}</pre>
 
                 <h3>Example 9 — تطبيق حجز مقاعد الطائرة <code>Seating Chart</code> (p.52–55 &amp; Sheet 5&amp;6)</h3>
                 <figure class="slide-fig">

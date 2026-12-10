@@ -31,9 +31,8 @@
           <a class="lec-dot-link" href="Lecture_07.html">L7</a>
           <a class="lec-dot-link active" href="Lecture_08.html">L8</a>
         </div>
-        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleTheme(event)">
+        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleTheme(event)" aria-label="تبديل الوضع الليلي والنهاري">
           <span id="theme-toggle-icon" data-role="theme-icon">🌙</span>
-          <span id="theme-toggle-label" data-role="theme-label">الوضع الليلي</span>
         </button>
       </div>
     </div>
@@ -328,6 +327,14 @@ private void displayButton_Click(object sender, EventArgs e)
                   <figcaption><span>DropDownList (اختيار فقط بدون كتابة)</span><span class="font-meta">CH.8 P.35</span></figcaption>
                 </figure>
 
+                <div class="callout-box practical">
+                  <div class="callout-label">★ List Boxes versus Combo Boxes — متى تختار أيهما؟ (p.37)</div>
+                  <ul class="clean-list" style="margin:4px 0 0;">
+                    <li>استخدم <strong>DropDown</strong> أو <strong>Simple ComboBox</strong> لما عايز تقدّم قائمة اختيارات <strong>ومع ذلك</strong> تسمح للمستخدم يكتب نص جديد من عنده.</li>
+                    <li>استخدم <strong>ListBox</strong> أو <strong>DropDownList ComboBox</strong> لما عايز <strong>تقيّد</strong> المستخدم بالاختيار من القائمة فقط — ويفضّل <code>DropDownList</code> لو عايز توفّر مساحة على الفورم!</li>
+                  </ul>
+                </div>
+
                 <h3>Example 3 — تحميل وإضافة وحذف عناصر في <code>ComboBox</code> (p.38–39)</h3>
                 <div class="lab-box">
                   <div class="lab-head"><span>EXAMPLE 3 • COMBOBOX FORM_LOAD + ADD + REMOVE</span><span class="source-tag">CH.8 P.39</span></div>
@@ -399,6 +406,7 @@ private void RemoveButton_Click(object sender, EventArgs e)
                 <h2>أشرطة التمرير <code>HScrollBar</code> و <code>VScrollBar</code></h2>
                 <ul class="clean-list">
                   <li><strong>الخصائص الخمسة:</strong> <code>Value</code> (افتراضي 0)، <code>Minimum</code> (0)، <code>Maximum</code> (100)، <code>LargeChange</code> (10 — عند النقر على المسار أو PageUp/PageDown)، <code>SmallChange</code> (1 — عند النقر على السهمين).</li>
+                  <li><strong>اتجاه تغيّر <code>Value</code> (p.42):</strong> في <code>HScrollBar</code> التحريك لليسار يُنقص القيمة ولليمين يزيدها؛ وفي <code>VScrollBar</code> التحريك لأعلى يُنقص القيمة ولأسفل يزيدها.</li>
                   <li><strong>الحدث الافتراضي:</strong> <code>Scroll</code> (يُنفذ كلما حرّك المستخدم المنزلق Slider).</li>
                 </ul>
                 <div class="slide-fig-grid cols-2">

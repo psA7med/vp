@@ -31,9 +31,8 @@
           <a class="lec-dot-link active" href="Lecture_07.html">L7</a>
           <a class="lec-dot-link" href="Lecture_08.html">L8</a>
         </div>
-        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleTheme(event)">
+        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleTheme(event)" aria-label="تبديل الوضع الليلي والنهاري">
           <span id="theme-toggle-icon" data-role="theme-icon">🌙</span>
-          <span id="theme-toggle-label" data-role="theme-label">الوضع الليلي</span>
         </button>
       </div>
     </div>
@@ -355,6 +354,33 @@ labelResult.Text = $"Extracted Substring: {part}";</pre>
                   </table>
                 </div>
 
+                <h3>Example 6 — تطبيق <code>ToUpper()</code> و <code>ToLower()</code> (p.59–61)</h3>
+                <div class="lab-box">
+                  <div class="lab-head"><span>EXAMPLE 6 • CONVERTING STRING CASE</span><span class="source-tag">CH.7 P.60</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="CaseConvert_Ex6.cs">private void buttonUpper_Click(object sender, EventArgs e)
+{
+    string input = textBox1.Text;
+    if (string.IsNullOrWhiteSpace(input))
+    {
+        label2.Text = "Please enter text first.";
+        return;
+    }
+    label2.Text = "Uppercase: " + input.ToUpper();
+}
+
+private void buttonLower_Click(object sender, EventArgs e)
+{
+    string input = textBox1.Text;
+    if (string.IsNullOrWhiteSpace(input))
+    {
+        label2.Text = "Please enter text first.";
+        return;
+    }
+    label2.Text = "Lowercase: " + input.ToLower();
+}</pre>
+                  <p style="margin:0;"><strong>شرح الكود:</strong> قبل التحويل نفحص النص بـ <code>string.IsNullOrWhiteSpace(input)</code>، ثم نعرض النسخة الكبيرة بـ <code>input.ToUpper()</code> أو الصغيرة بـ <code>input.ToLower()</code>.</p>
+                </div>
+
                 <h3>Example 7 (Telephone Format) &amp; Example 8 (Telephone Unformat) (p.62–69)</h3>
                 <div class="slide-fig-grid cols-2">
                   <figure class="slide-fig">
@@ -534,8 +560,28 @@ string[] cleanTokens = messy.Split(new char[] { ';' });</pre>
                   <li><strong>مكان التعريف:</strong> نكتب تعريف الـ <code>struct</code> داخل الـ <code>namespace</code> ولكن <strong>خارج</strong> كلاس <code>Form1</code>، وتكون الحقول <code>public</code>.</li>
                   <li><strong>الإنشاء بـ <code>new</code>:</strong> الـ <code>struct</code> نوع قيمة (Value Type)، ويُفضل إنشاؤه بـ <code>Automobile car = new Automobile();</code> لأنه يصفر الحقول افتراضيًا.</li>
                   <li><strong>النسخ والمقارنة:</strong> <code>car2 = car1;</code> ينسخ كل الحقول، لكن <code>if (sportsCar == raceCar)</code> <strong>خطأ Compiler Error!</strong> يجب مقارنة كل حقل على حدة (<code>sportsCar.make == raceCar.make &amp;&amp; ...</code>).</li>
-                  <li><strong>تمرير <code>struct</code> لدالة للتعديل:</strong> لأنه Value Type، لو عايز دالة تعدّل حقوله (مثل <code>GetData</code> في Ex. 10) لازم تمرّره بـ <code>ref</code>!</li>
+                  <li><strong>تمرير <code>struct</code> لدالة ومصفوفات الـ Structures (p.98–102):</strong> يمكنك تمرير الـ <code>struct</code> كباراميتر عادي للقراءة (<code>DisplayAuto</code>)، أو بـ <code>ref</code> لو هتعدّل حقوله (لأنه Value Type)، ويمكنك أيضًا تخزينه في مصفوفة <code>Automobile[]</code> والمرور عليها بـ <code>for</code> أو <code>foreach</code>.</li>
                 </ul>
+
+                <div class="lab-box">
+                  <div class="lab-head"><span>PASSING STRUCT TO METHOD &amp; ARRAY OF STRUCTS</span><span class="source-tag">CH.7 P.98–102</span></div>
+                  <pre class="vs-code-raw" data-lang="C#" data-file="StructMethodAndArray.cs">// 1) Passing a structure object to a method (p.98-99)
+private void DisplayAuto(Automobile auto)
+{
+    MessageBox.Show(auto.year + " " + auto.make +
+        " with " + auto.mileage + " miles.");
+}
+
+// 2) Array of Structure objects + foreach (p.101-102)
+const int SIZE = 5;
+Automobile[] cars = new Automobile[SIZE];
+foreach (Automobile aCar in cars)
+{
+    MessageBox.Show(aCar.year + " " + aCar.make +
+        " with " + aCar.mileage + " miles.");
+}</pre>
+                  <p style="margin:0;"><strong>شرح الكود:</strong> بنعامل الـ <code>struct</code> تمامًا زي أي نوع بيانات عادي — نمرّره للدوال ونبني منه مصفوفات أو <code>List&lt;Automobile&gt;</code> ونصل لحقوله بالنقطة <code>.</code>.</p>
+                </div>
 
                 <h3>Example 10 — تطبيق <code>Car List</code> (<code>struct Automobile</code> + <code>List&lt;Automobile&gt;</code> — p.104–109 &amp; Sheet 7_3)</h3>
                 <figure class="slide-fig">

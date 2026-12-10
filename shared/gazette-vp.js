@@ -23,9 +23,13 @@
   function updateThemeButtonUI(theme, scopeEl) {
     const isDark = theme === "dark";
     const iconEl = scopeEl ? scopeEl.querySelector('[data-role="theme-icon"]') : document.getElementById("theme-toggle-icon");
-    const labelEl = scopeEl ? scopeEl.querySelector('[data-role="theme-label"]') : document.getElementById("theme-toggle-label");
+    const btnEl = scopeEl ? scopeEl.querySelector(".theme-toggle-btn") : document.getElementById("theme-toggle-btn");
     if (iconEl) iconEl.textContent = isDark ? "☀️" : "🌙";
-    if (labelEl) labelEl.textContent = isDark ? "الوضع النهاري" : "الوضع الليلي";
+    if (btnEl) {
+      const tip = isDark ? "التبديل إلى الوضع النهاري" : "التبديل إلى الوضع الليلي";
+      btnEl.setAttribute("aria-label", tip);
+      btnEl.setAttribute("title", tip);
+    }
   }
 
   function applyBaseTheme(theme) {
@@ -198,147 +202,85 @@
   });
 
   /* ==========================================================================
-     2B. REUSABLE CRYSTAL-CLEAR WINDING BOARD-GAME ROADMAP RENDERER
+     2B. TALL VERTICAL SCROLLABLE WINDING ROADMAP (MOBILE-FIRST + DESKTOP)
      ========================================================================== */
   window.renderWindingRoadmap = function (containerId, cfg) {
     const el = document.getElementById(containerId);
     if (!el || !cfg || !cfg.stations) return;
     const st = cfg.stations;
-    const n = st.length;
+    const lecNum = parseInt(String(lectureId).replace(/\D/g, ""), 10) || 1;
+    const flip = (lecNum % 2 === 0); // Odd lectures weave R->L, Even lectures weave L->R
 
-    // Group into clean rows of 2 stations each — ultra-spacious, mathematically ZERO overlap!
-    const rows = [];
-    let i = 0;
-    while (i < n) {
-      rows.push(st.slice(i, i + 2));
-      i += 2;
+    function roadCurveSvg(x1, x2) {
+      const d = "M " + x1 + " 0 C " + x1 + " 46, " + x2 + " 38, " + x2 + " 84";
+      const midX = Math.round((x1 + x2) / 2);
+      return (
+        '<svg class="wt-road-seg" viewBox="0 0 400 84" preserveAspectRatio="none" aria-hidden="true">' +
+          '<path d="' + d + '" fill="none" stroke="var(--svg-stroke)" stroke-width="26" stroke-linecap="round" />' +
+          '<path d="' + d + '" fill="none" stroke="var(--svg-box)" stroke-width="20" stroke-linecap="round" />' +
+          '<path d="' + d + '" fill="none" stroke="var(--svg-primary)" stroke-opacity="0.55" stroke-width="2.4" stroke-dasharray="7 9" stroke-linecap="round" />' +
+          '<circle cx="' + midX + '" cy="42" r="5" fill="var(--svg-primary)" />' +
+        "</svg>"
+      );
     }
 
-    const rowY = [];
-    const startY = 148;
-    const pitchY = 236;
-    for (let r = 0; r < rows.length; r++) rowY.push(startY + r * pitchY);
-    const totalH = startY + (rows.length - 1) * pitchY + 168;
+    const posCenter = 200;
+    const posRight = 290; // RTL visual start (right side of road)
+    const posLeft = 110;  // RTL visual end (left side of road)
 
-    // Build continuous S-curve winding path across all rows
-    const leftX = 104;
-    const rightX = 816;
-    const rad = 74;
-    let d = "M " + leftX + " " + rowY[0];
+    let html =
+      '<div class="wt-journey">' +
+        '<div class="wt-header">' +
+          '<div class="wt-kicker">' + escapeHtml(cfg.kicker || "LECTURE ROADMAP") + "</div>" +
+          '<h2 class="wt-heading">WHAT YOU\'LL LEARN</h2>' +
+        "</div>" +
+        '<button type="button" class="wt-start-btn" data-go-tab="' + st[0].tab + '"' + (st[0].sec ? ' data-go-sec="' + st[0].sec + '"' : "") + ">START ▶</button>";
 
-    for (let r = 0; r < rows.length; r++) {
-      const y = rowY[r];
-      const goingRight = (r % 2 === 0);
-      const isLast = (r === rows.length - 1);
+    let prevX = posCenter;
 
-      if (goingRight) {
-        if (!isLast) {
-          const ny = rowY[r + 1];
-          d += " L " + (rightX - rad) + " " + y;
-          d += " C " + (rightX + 36) + " " + y + " " + (rightX + 36) + " " + ny + " " + (rightX - rad) + " " + ny;
-        } else {
-          d += " L " + rightX + " " + y;
-        }
-      } else {
-        if (!isLast) {
-          const ny = rowY[r + 1];
-          d += " L " + (leftX + rad) + " " + y;
-          d += " C " + (leftX - 36) + " " + y + " " + (leftX - 36) + " " + ny + " " + (leftX + rad) + " " + ny;
-        } else {
-          d += " L " + leftX + " " + y;
-        }
-      }
-    }
+    st.forEach(function (item, idx) {
+      const num = String(idx + 1).padStart(2, "0");
+      const isRight = flip ? (idx % 2 === 1) : (idx % 2 === 0);
+      const currX = isRight ? posRight : posLeft;
+      const sideCls = isRight ? "side-right" : "side-left";
 
-    // Build station circles + clean section-matching cards directly below each node
-    let nodesSvg = "";
-    let arrowsSvg = "";
-    let globalIdx = 0;
+      html += roadCurveSvg(prevX, currX);
+      html +=
+        '<div class="wt-station-row ' + sideCls + '">' +
+          '<button type="button" class="wt-card' + (item.practical ? " is-practical" : "") + '" data-go-tab="' + item.tab + '"' + (item.sec ? ' data-go-sec="' + item.sec + '"' : "") + ">" +
+            '<span class="wt-badge">' + num + "</span>" +
+            '<div class="wt-card-body">' +
+              '<div class="wt-card-top">' +
+                '<span class="wt-card-title">' + escapeHtml(item.ar) + "</span>" +
+                '<span class="wt-card-meta">' + escapeHtml(item.meta) + "</span>" +
+              "</div>" +
+              (item.sub ? '<span class="wt-card-sub">' + escapeHtml(item.sub) + "</span>" : "") +
+              '<span class="wt-card-go">اضغط للانتقال مباشرة ↗</span>' +
+            "</div>" +
+          "</button>" +
+        "</div>";
 
-    rows.forEach(function (rowItems, r) {
-      const y = rowY[r];
-      const goingRight = (r % 2 === 0);
-      const isLast = (r === rows.length - 1);
-
-      // Spacious non-overlapping X coordinates
-      let xs;
-      if (r === 0) {
-        xs = rowItems.length === 2 ? [365, 685] : [500];
-      } else if (isLast && rowItems.length === 2) {
-        xs = goingRight ? [285, 575] : [690, 380];
-      } else if (isLast && rowItems.length === 1) {
-        xs = goingRight ? [430] : [500];
-      } else {
-        xs = goingRight ? [305, 635] : [635, 305];
-      }
-
-      const arrowX = goingRight ? (r === 0 ? 525 : 465) : 535;
-      arrowsSvg += '<text x="' + arrowX + '" y="' + (y + 6) + '" text-anchor="middle" font-family="Saira Condensed, sans-serif" font-size="16" font-weight="700" fill="var(--svg-primary)">' + (goingRight ? "→" : "←") + "</text>";
-
-      rowItems.forEach(function (item, idx) {
-        globalIdx++;
-        const x = xs[idx];
-        const num = String(globalIdx).padStart(2, "0");
-        const hasSub = Boolean(item.sub);
-        const boxW = hasSub ? 286 : 244;
-        const boxH = hasSub ? 86 : 68;
-        const boxX = Math.max(20, Math.min(920 - boxW - 20, x - boxW / 2));
-        const boxY = y + 40;
-        const accentFill = item.practical ? "var(--svg-accent)" : "var(--svg-primary)";
-        const textCenterX = boxX + (boxW - 6) / 2;
-
-        nodesSvg +=
-          '<g class="rm-hit" tabindex="0" role="button" data-go-tab="' + item.tab + '"' + (item.sec ? ' data-go-sec="' + item.sec + '"' : "") + ">" +
-            '<line x1="' + x + '" y1="' + (y + 24) + '" x2="' + x + '" y2="' + boxY + '" stroke="var(--svg-stroke)" stroke-width="1.8" stroke-dasharray="3 3" />' +
-            '<circle class="rm-node-circle" cx="' + x + '" cy="' + y + '" r="24" fill="var(--svg-box)" stroke="var(--svg-stroke)" stroke-width="2.6" />' +
-            '<text class="rm-node-num" x="' + x + '" y="' + (y + 6) + '" text-anchor="middle" font-family="Saira Condensed, sans-serif" font-size="18" font-weight="700" fill="var(--svg-ink)">' + num + "</text>" +
-            '<rect class="rm-callout-box" x="' + boxX + '" y="' + boxY + '" width="' + boxW + '" height="' + boxH + '" rx="2" fill="var(--svg-box)" stroke="var(--svg-stroke)" stroke-width="2" />' +
-            '<rect x="' + (boxX + boxW - 6) + '" y="' + boxY + '" width="6" height="' + boxH + '" fill="' + accentFill + '" />' +
-            '<text x="' + textCenterX + '" y="' + (boxY + 28) + '" text-anchor="middle" direction="rtl" font-family="Firjar, IBM Plex Sans Arabic, sans-serif" font-size="16" font-weight="700" fill="var(--svg-ink)">' + escapeHtml(item.ar) + "</text>" +
-            '<text x="' + textCenterX + '" y="' + (boxY + 50) + '" text-anchor="middle" font-family="Saira Condensed, sans-serif" font-size="12.5" font-weight="700" fill="var(--svg-primary)">' + escapeHtml(item.meta) + "</text>" +
-            (hasSub ? '<text x="' + textCenterX + '" y="' + (boxY + 72) + '" text-anchor="middle" direction="rtl" font-family="IBM Plex Sans Arabic, sans-serif" font-size="11.5" font-weight="600" fill="var(--svg-ink)" fill-opacity="0.78">' + escapeHtml(item.sub) + "</text>" : "") +
-          "</g>";
-      });
+      prevX = currX;
     });
 
-    // Finish Practice Tab button at exact end of last row (matching Section 05)
-    const lastRowIdx = rows.length - 1;
-    const lastY = rowY[lastRowIdx];
-    const lastGoingRight = (lastRowIdx % 2 === 0);
-    const finishW = 152;
-    const finishX = lastGoingRight ? (rightX - finishW + 30) : (leftX - 58);
     const finishTitle = cfg.practiceTitle || "التطبيق العملي";
     const finishSub = cfg.practiceSub || "05 • HANDS-ON LAB ⚡";
+    html += roadCurveSvg(prevX, posCenter);
+    html +=
+        '<button type="button" class="wt-finish-card" data-go-tab="practice">' +
+          '<div>' +
+            '<span class="wt-finish-title">★ ' + escapeHtml(finishTitle) + "</span>" +
+            '<span class="wt-finish-sub">' + escapeHtml(finishSub) + "</span>" +
+          "</div>" +
+          '<span class="wt-finish-icon">⚡</span>' +
+        "</button>" +
+      "</div>";
 
-    const svgHtml =
-      '<svg class="board-svg" direction="ltr" viewBox="0 0 920 ' + totalH + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lecture Interactive Roadmap">' +
-        '<text x="460" y="34" text-anchor="middle" font-family="Saira Condensed, sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="var(--svg-primary)">' + escapeHtml(cfg.kicker || "LECTURE ROADMAP") + "</text>" +
-        '<text x="460" y="70" text-anchor="middle" font-family="Bespoke Serif, Georgia, serif" font-size="28" font-weight="700" fill="var(--svg-ink)">WHAT YOU\'LL LEARN</text>' +
-        '<path d="' + d + '" fill="none" stroke="var(--svg-stroke)" stroke-width="48" stroke-linecap="round" stroke-linejoin="round" />' +
-        '<path d="' + d + '" fill="none" stroke="var(--svg-box)" stroke-width="42" stroke-linecap="round" stroke-linejoin="round" />' +
-        '<path d="' + d + '" fill="none" stroke="var(--svg-stroke)" stroke-opacity="0.16" stroke-width="42" stroke-dasharray="2 52" />' +
-        arrowsSvg +
-        '<g class="rm-hit" tabindex="0" role="button" data-go-tab="' + st[0].tab + '"' + (st[0].sec ? ' data-go-sec="' + st[0].sec + '"' : "") + ">" +
-          '<rect x="' + (leftX - 36) + '" y="' + (rowY[0] - 24) + '" width="88" height="48" rx="2" fill="var(--svg-accent)" stroke="var(--svg-stroke)" stroke-width="2.4" />' +
-          '<text x="' + (leftX + 8) + '" y="' + (rowY[0] + 6) + '" text-anchor="middle" font-family="Saira Condensed, sans-serif" font-size="16" font-weight="700" fill="var(--svg-on-accent)">START ▶</text>' +
-        "</g>" +
-        nodesSvg +
-        '<g class="rm-hit" tabindex="0" role="button" data-go-tab="practice">' +
-          '<rect x="' + finishX + '" y="' + (lastY - 28) + '" width="' + finishW + '" height="56" rx="2" fill="var(--svg-primary)" stroke="var(--svg-stroke)" stroke-width="2.4" />' +
-          '<text x="' + (finishX + finishW / 2) + '" y="' + (lastY - 2) + '" text-anchor="middle" direction="rtl" font-family="Firjar, IBM Plex Sans Arabic, sans-serif" font-size="15" font-weight="700" fill="var(--svg-on-primary)">' + escapeHtml(finishTitle) + "</text>" +
-          '<text x="' + (finishX + finishW / 2) + '" y="' + (lastY + 18) + '" text-anchor="middle" font-family="Saira Condensed, sans-serif" font-size="11.5" font-weight="700" fill="var(--svg-on-primary)">' + escapeHtml(finishSub) + "</text>" +
-        "</g>" +
-      "</svg>";
-
-    el.innerHTML = svgHtml;
+    el.innerHTML = html;
 
     el.querySelectorAll("[data-go-tab]").forEach(function (node) {
-      function go() {
+      node.addEventListener("click", function () {
         window.openLectureTab(node.getAttribute("data-go-tab"), node.getAttribute("data-go-sec"));
-      }
-      node.addEventListener("click", go);
-      node.addEventListener("keydown", function (e) {
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); }
       });
     });
   };
@@ -562,7 +504,104 @@
     });
   }
 
+  /* ==========================================================================
+     6. SLIDE-OUT LECTURES SIDE DRAWER + FLOATING EDGE BUTTON
+     ========================================================================== */
+  function initLecturesDrawer() {
+    const lectures = [
+      { id: "index", num: "⌂", href: "index.html", ar: "الصفحة الرئيسية (كل المحاضرات)", meta: "COURSE PORTAL • 8 LECTURES", pill: "" },
+      { id: "lec1", num: "L1", href: "Lecture_01.html", ar: "مقدمة Visual C# و الأدوات", meta: "CHAPTER 1 + SHEET 1", pill: "" },
+      { id: "lec2", num: "L2", href: "Lecture_02.html", ar: "معالجة البيانات و Math", meta: "CHAPTER 2 + SHEET 2", pill: "" },
+      { id: "lec3", num: "L3", href: "Lecture_03.html", ar: "اتخاذ القرارات و ListBox", meta: "CHAPTER 3 + LISTBOX + SHEET 3", pill: "" },
+      { id: "lec4", num: "L4", href: "Lecture_04.html", ar: "الحلقات والملفات و Random", meta: "CHAPTER 4 + SHEET 4", pill: "★ PRIORITY 2: FILES" },
+      { id: "lec5", num: "L5", href: "Lecture_05.html", ar: "الدوال (Methods) و ref / out", meta: "CHAPTER 5 • METHODS", pill: "" },
+      { id: "lec6", num: "L6", href: "Lecture_06.html", ar: "المصفوفات وقوائم List<T>", meta: "CHAPTER 6 + SHEET 5 & 6", pill: "★ PRIORITY 1: LISTS" },
+      { id: "lec7", num: "L7", href: "Lecture_07.html", ar: "معالجة النصوص و Split و Structs", meta: "CHAPTER 7 + SHEET 7", pill: "★ PRIORITY 3: STRINGS" },
+      { id: "lec8", num: "L8", href: "Lecture_08.html", ar: "تعدد النماذج وأدوات الواجهة", meta: "CHAPTER 8 • MULTIFORM & UI", pill: "" }
+    ];
+
+    const currentItem = lectures.find(function (l) { return l.id === lectureId; }) || lectures[0];
+    const bar = document.querySelector(".top-utility-bar");
+    const switcher = bar ? bar.querySelector(".lec-switcher") : null;
+
+    // Make top-utility-bar clean: Drawer button + concise title + Icon-only theme button
+    if (bar) {
+      const firstSpan = bar.querySelector(":scope > span");
+      if (firstSpan) firstSpan.classList.add("top-utility-title");
+    }
+
+    const triggerBtn = document.createElement("button");
+    triggerBtn.type = "button";
+    triggerBtn.className = "vp-drawer-btn";
+    triggerBtn.setAttribute("aria-label", "فتح قائمة المحاضرات");
+    triggerBtn.innerHTML = '<span>☰ المحاضرات</span><span class="vp-drawer-btn-badge">' + escapeHtml(currentItem.num) + "</span>";
+    if (switcher) {
+      switcher.replaceWith(triggerBtn);
+      if (bar) bar.insertBefore(triggerBtn, bar.firstChild);
+    }
+
+    // Floating side-edge tab so user can open drawer from anywhere while scrolling
+    const sideRailBtn = document.createElement("button");
+    sideRailBtn.type = "button";
+    sideRailBtn.className = "vp-side-rail-btn";
+    sideRailBtn.setAttribute("aria-label", "قائمة المحاضرات الجانبية");
+    sideRailBtn.setAttribute("title", "التنقل بين المحاضرات");
+    sideRailBtn.innerHTML = '<span>☰</span><span>' + escapeHtml(currentItem.num) + "</span>";
+
+    // Backdrop + Drawer
+    const backdrop = document.createElement("div");
+    backdrop.className = "vp-drawer-backdrop";
+
+    const drawer = document.createElement("aside");
+    drawer.className = "vp-drawer";
+    drawer.setAttribute("aria-label", "قائمة محاضرات البرمجة المرئية");
+
+    let listHtml = "";
+    lectures.forEach(function (lec) {
+      const isAct = lec.id === lectureId ? " active" : "";
+      listHtml +=
+        '<a class="vp-drawer-item' + isAct + '" href="' + lec.href + '">' +
+          '<span class="vp-drawer-num">' + escapeHtml(lec.num) + "</span>" +
+          '<span class="vp-drawer-info">' +
+            '<span class="vp-drawer-ar">' + escapeHtml(lec.ar) + "</span>" +
+            '<span class="vp-drawer-meta">' + escapeHtml(lec.meta) + "</span>" +
+            (lec.pill ? '<span class="vp-drawer-pill">' + escapeHtml(lec.pill) + "</span>" : "") +
+          "</span>" +
+        "</a>";
+    });
+
+    drawer.innerHTML =
+      '<div class="vp-drawer-header">' +
+        '<span class="vp-drawer-title">📚 محاضرات البرمجة المرئية</span>' +
+        '<button type="button" class="vp-drawer-close" aria-label="إغلاق القائمة">✕</button>' +
+      "</div>" +
+      '<div class="vp-drawer-list">' + listHtml + "</div>";
+
+    document.body.appendChild(sideRailBtn);
+    document.body.appendChild(backdrop);
+    document.body.appendChild(drawer);
+
+    function openDrawer() {
+      flushWaves();
+      backdrop.classList.add("open");
+      drawer.classList.add("open");
+    }
+    function closeDrawer() {
+      backdrop.classList.remove("open");
+      drawer.classList.remove("open");
+    }
+
+    triggerBtn.addEventListener("click", openDrawer);
+    sideRailBtn.addEventListener("click", openDrawer);
+    backdrop.addEventListener("click", closeDrawer);
+    drawer.querySelector(".vp-drawer-close").addEventListener("click", closeDrawer);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeDrawer();
+    });
+  }
+
   applyBaseTheme(currentTheme);
+  initLecturesDrawer();
   initCodeEditors();
   initPracticeChecklists();
   initSmoothPageNavigation();
