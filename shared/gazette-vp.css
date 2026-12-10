@@ -114,8 +114,18 @@
    ============================================================================ */
 *, *::before, *::after { box-sizing: border-box; }
 
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.22s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 html {
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
   font-size: 16px;
   max-width: 100%;
   overflow-x: clip;
@@ -135,6 +145,11 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+@keyframes pageReveal {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 .page-root {
   width: 100%;
   min-height: 100vh;
@@ -142,6 +157,17 @@ body {
   color: var(--ink);
   background-image: radial-gradient(var(--dot-pattern) 1px, transparent 0);
   background-size: 24px 24px;
+  opacity: 1;
+  transition: opacity 0.14s ease-out;
+  animation: pageReveal 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.page-root.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+.theme-wave-layer .theme-wave-inner,
+.theme-wave-layer .view-panel.active {
+  animation: none !important;
 }
 
 .font-en { font-family: var(--font-en); direction: ltr; unicode-bidi: isolate; }
@@ -384,9 +410,15 @@ body {
 .tab-sub { display: block; font-family: var(--font-meta); font-size: 0.74rem; font-weight: 600; color: var(--ink-55); margin-top: 2px; direction: ltr; text-align: right; }
 .tab-arrow { font-family: var(--font-meta); font-size: 1rem; font-weight: 700; flex-shrink: 0; }
 
-/* View Panels */
+/* View Panels — Smooth Entrance Without Flicker */
+@keyframes tabPanelIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 .view-panel { display: none; }
-.view-panel.active { display: block; }
+.view-panel.active { display: block; animation: tabPanelIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.theme-snap .view-panel.active { animation: none !important; }
+.board-canvas > div[id$="-roadmap-svg"] { min-height: 440px; }
 
 /* ============================================================================
    DEDICATED BOARD-GAME WINDING ROADMAP VIEW (REACT.GG INSPIRED — GAZETTE PALETTE)

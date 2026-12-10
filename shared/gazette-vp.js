@@ -30,9 +30,11 @@
 
   function applyBaseTheme(theme) {
     const isDark = theme === "dark";
+    const t = isDark ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
     if (pageRoot) {
       pageRoot.classList.add("theme-snap");
-      pageRoot.setAttribute("data-theme", isDark ? "dark" : "light");
+      pageRoot.setAttribute("data-theme", t);
     }
     document.documentElement.style.backgroundColor = isDark ? "#241612" : "#f9f4f1";
     document.body.style.backgroundColor = isDark ? "#241612" : "#f9f4f1";
@@ -511,7 +513,57 @@
     updateTracker();
   }
 
+  /* ==========================================================================
+     5. SILKY CROSS-PAGE NAVIGATION (FADE TRANSITION + HOVER PREFETCH + BFCACHE)
+     ========================================================================== */
+  function initSmoothPageNavigation() {
+    const prefetched = new Set();
+    const isHttp = window.location.protocol === "http:" || window.location.protocol === "https:";
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function prefetchHref(href) {
+      if (!isHttp || !href || prefetched.has(href)) return;
+      prefetched.add(href);
+      const link = document.createElement("link");
+      link.rel = "prefetch";
+      link.href = href;
+      link.as = "document";
+      document.head.appendChild(link);
+    }
+
+    document.querySelectorAll('a[href$=".html"]').forEach(function (a) {
+      const href = a.getAttribute("href");
+      if (!href || href.startsWith("http") || a.target === "_blank") return;
+
+      a.addEventListener("pointerenter", function () { prefetchHref(href); }, { passive: true });
+      a.addEventListener("focus", function () { prefetchHref(href); }, { passive: true });
+
+      a.addEventListener("click", function (ev) {
+        if (ev.defaultPrevented || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
+        const targetUrl = new URL(href, window.location.href);
+        if (targetUrl.href === window.location.href) {
+          ev.preventDefault();
+          return;
+        }
+        if (reduceMotion || !pageRoot) return;
+
+        ev.preventDefault();
+        flushWaves();
+        pageRoot.classList.add("is-leaving");
+        setTimeout(function () {
+          window.location.href = targetUrl.href;
+        }, 135);
+      });
+    });
+
+    // Always restore visibility cleanly on browser Back / Forward (bfcache)
+    window.addEventListener("pageshow", function () {
+      if (pageRoot) pageRoot.classList.remove("is-leaving");
+    });
+  }
+
   applyBaseTheme(currentTheme);
   initCodeEditors();
   initPracticeChecklists();
+  initSmoothPageNavigation();
 })();
