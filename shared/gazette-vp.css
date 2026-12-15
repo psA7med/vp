@@ -1415,3 +1415,168 @@ body {
 .theme-snap .vs-copy-btn {
   transition: none !important;
 }
+
+/* ============================================================================
+   READING PROGRESS BAR, BACK-TO-TOP, SECTION PAGER & IMAGE LIGHTBOX
+   ============================================================================ */
+.vp-read-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 1100;
+  background: transparent;
+  pointer-events: none;
+}
+.vp-read-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--primary);
+  transition: width 0.08s linear;
+}
+[data-theme="dark"] .vp-read-progress-fill { background: var(--primary); }
+
+.vp-back-top {
+  position: fixed;
+  bottom: 20px;
+  left: 16px;
+  z-index: 940;
+  appearance: none;
+  width: 42px;
+  height: 42px;
+  border: 2px solid var(--border-main);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--frame-shadow-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease, background 0.14s ease;
+}
+.vp-back-top.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.vp-back-top:hover { background: var(--primary); color: var(--on-primary); }
+[data-theme="dark"] .vp-back-top:hover { background: #93523b; color: #fdf7f3; }
+
+/* Next / Previous Section Pager Bar */
+.vp-pager {
+  margin-top: var(--sp-5);
+  padding-top: var(--sp-4);
+  border-top: 2px dashed var(--ink-20);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+@media (min-width: 640px) {
+  .vp-pager { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.vp-pager-btn {
+  appearance: none;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--border-main);
+  box-shadow: var(--frame-shadow-sm);
+  cursor: pointer;
+  text-align: right;
+  direction: rtl;
+  transition: background 0.14s ease, transform 0.12s ease;
+}
+.vp-pager-btn:hover { background: var(--tab-hover); transform: translateY(-2px); }
+.vp-pager-btn.next { background: var(--secondary-45); }
+.vp-pager-btn.next:hover { background: var(--secondary); }
+.vp-pager-btn.next-lec { background: var(--primary); color: var(--on-primary); }
+.vp-pager-btn.next-lec:hover { filter: brightness(1.06); }
+[data-theme="dark"] .vp-pager-btn.next-lec { background: #93523b; color: #fdf7f3; }
+.vp-pager-label {
+  display: block;
+  font-family: var(--font-meta);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink-55);
+  letter-spacing: 0.06em;
+}
+.vp-pager-btn.next-lec .vp-pager-label { color: var(--on-primary); opacity: 0.9; }
+.vp-pager-title {
+  display: block;
+  font-family: var(--font-ar);
+  font-size: 0.98rem;
+  font-weight: 700;
+  margin-top: 2px;
+}
+.vp-pager-arrow { font-size: 1.15rem; font-weight: 700; flex-shrink: 0; }
+
+/* Slide Image Zoom Lightbox */
+.slide-fig img { cursor: zoom-in; transition: transform 0.16s ease; }
+.slide-fig img:hover { transform: scale(1.01); }
+
+.vp-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+  background: rgba(17, 9, 8, 0.86);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px;
+  gap: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.vp-lightbox.open { opacity: 1; pointer-events: auto; }
+.vp-lightbox-close {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  appearance: none;
+  width: 42px;
+  height: 42px;
+  border: 2px solid #f5ece6;
+  background: #241612;
+  color: #f5ece6;
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.vp-lightbox-close:hover { background: #af6d55; border-color: #af6d55; }
+.vp-lightbox-img {
+  max-width: min(94vw, 1120px);
+  max-height: 78vh;
+  object-fit: contain;
+  background: #f9f4f1;
+  border: 3px solid #f5ece6;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+  cursor: zoom-out;
+}
+.vp-lightbox-cap {
+  max-width: min(92vw, 900px);
+  padding: 8px 14px;
+  background: #241612;
+  color: #f5ece6;
+  border: 1.5px solid #6b5040;
+  font-family: var(--font-ar);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-align: center;
+  direction: rtl;
+}

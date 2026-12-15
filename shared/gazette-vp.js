@@ -170,9 +170,11 @@
   };
 
   /* ==========================================================================
-     2. TAB NAVIGATION & ROADMAP STATION JUMP ENGINE
+     2. TAB NAVIGATION, URL HASH SYNC & ROADMAP STATION JUMP ENGINE
      ========================================================================== */
-  window.openLectureTab = function (tabId, scrollToId) {
+  window.openLectureTab = function (tabId, scrollToId, opts) {
+    const skipHash = opts && opts.skipHash;
+    const skipScroll = opts && opts.skipScroll;
     flushWaves();
     document.querySelectorAll("#lecture-nav .nav-tab").forEach(function (btn) {
       btn.classList.toggle("active", btn.getAttribute("data-tab") === tabId);
@@ -181,25 +183,56 @@
       panel.classList.toggle("active", panel.id === "panel-" + tabId);
     });
 
+    if (!skipHash && window.history && window.history.replaceState) {
+      const targetHash = "#" + (scrollToId || tabId);
+      if (window.location.hash !== targetHash) {
+        try { window.history.replaceState(null, "", targetHash); } catch (e) {}
+      }
+    }
+
     if (scrollToId) {
       requestAnimationFrame(function () {
         const target = document.getElementById(scrollToId);
         if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
       });
-    } else {
+    } else if (!skipScroll) {
       const navWrap = document.querySelector(".quick-links-wrap");
       if (navWrap) {
         const y = navWrap.getBoundingClientRect().top + window.scrollY - 12;
         if (window.scrollY > y) window.scrollTo({ top: y, behavior: "smooth" });
       }
     }
+
+    if (window.vpUpdateReadProgress) {
+      requestAnimationFrame(window.vpUpdateReadProgress);
+    }
   };
+
+  function applyHashRoute(isInitial) {
+    const raw = (window.location.hash || "").replace(/^#/, "").trim();
+    if (!raw) return;
+    const directPanel = document.getElementById("panel-" + raw);
+    if (directPanel) {
+      window.openLectureTab(raw, null, { skipHash: true, skipScroll: isInitial });
+      return;
+    }
+    const targetEl = document.getElementById(raw);
+    if (targetEl) {
+      const parentPanel = targetEl.closest(".view-panel");
+      if (parentPanel && parentPanel.id.startsWith("panel-")) {
+        const tabId = parentPanel.id.slice(6);
+        window.openLectureTab(tabId, raw, { skipHash: true });
+      }
+    }
+  }
 
   document.querySelectorAll("#lecture-nav .nav-tab").forEach(function (btn) {
     btn.addEventListener("click", function () {
       window.openLectureTab(btn.getAttribute("data-tab"));
     });
   });
+
+  window.addEventListener("hashchange", function () { applyHashRoute(false); });
 
   /* ==========================================================================
      2B. TALL VERTICAL SCROLLABLE WINDING ROADMAP (MOBILE-FIRST + DESKTOP)
@@ -600,9 +633,182 @@
     });
   }
 
+  /* ==========================================================================
+     7. NEXT / PREV SECTION PAGER (AUTO-INJECTED ON LECTURE PANELS)
+     ========================================================================== */
+  function initSectionPager() {
+    const tabBtns = Array.from(document.querySelectorAll("#lecture-nav .nav-tab"));
+    if (!tabBtns.length) return;
+
+    const tabs = tabBtns.map(function (b) {
+      const t = b.querySelector(".tab-title");
+      return {
+        id: b.getAttribute("data-tab"),
+        title: t ? t.textContent.trim() : b.getAttribute("data-tab")
+      };
+    });
+
+    const lecNum = parseInt(String(lectureId).replace(/\D/g, ""), 10) || 0;
+    const nextLecNames = {
+      2: "المحاضرة 02 — Processing Data",
+      3: "المحاضرة 03 — Making Decisions",
+      4: "المحاضرة 04 — Loops, Files & Random",
+      5: "المحاضرة 05 — Modularizing with Methods",
+      6: "المحاضرة 06 — Arrays & Lists",
+      7: "المحاضرة 07 — More About Processing Data",
+      8: "المحاضرة 08 — Multiform & UI Controls"
+    };
+
+    tabs.forEach(function (tab, idx) {
+      if (tab.id === "roadmap") return; // Roadmap has its own CTA buttons
+      const panel = document.getElementById("panel-" + tab.id);
+      if (!panel) return;
+      const targetContainer = panel.querySelector(".reading-column") || panel;
+
+      const pager = document.createElement("nav");
+      pager.className = "vp-pager";
+      pager.setAttribute("aria-label", "التنقل بين الأقسام");
+
+      // Previous tab button
+      const prevTab = tabs[idx - 1];
+      if (prevTab) {
+        const prevBtn = document.createElement("button");
+        prevBtn.type = "button";
+        prevBtn.className = "vp-pager-btn prev";
+        prevBtn.innerHTML =
+          '<span class="vp-pager-arrow">→</span>' +
+          '<div><span class="vp-pager-label">القسم السابق</span><span class="vp-pager-title">' + escapeHtml(prevTab.title) + "</span></div>";
+        prevBtn.addEventListener("click", function () { window.openLectureTab(prevTab.id); });
+        pager.appendChild(prevBtn);
+      }
+
+      // Next tab OR Next Lecture link on the final tab
+      const nextTab = tabs[idx + 1];
+      if (nextTab) {
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "vp-pager-btn next";
+        nextBtn.innerHTML =
+          '<div><span class="vp-pager-label">القسم التالي</span><span class="vp-pager-title">' + escapeHtml(nextTab.title) + "</span></div>" +
+          '<span class="vp-pager-arrow">←</span>';
+        nextBtn.addEventListener("click", function () { window.openLectureTab(nextTab.id); });
+        pager.appendChild(nextBtn);
+      } else if (lecNum >= 1 && lecNum <= 8) {
+        const nextLink = document.createElement("a");
+        nextLink.className = "vp-pager-btn next-lec";
+        if (lecNum < 8) {
+          const nextNum = lecNum + 1;
+          nextLink.href = "Lecture_0" + nextNum + ".html";
+          nextLink.innerHTML =
+            '<div><span class="vp-pager-label">المحاضرة التالية • NEXT LECTURE</span><span class="vp-pager-title">' + escapeHtml(nextLecNames[nextNum]) + "</span></div>" +
+            '<span class="vp-pager-arrow">←</span>';
+        } else {
+          nextLink.href = "index.html";
+          nextLink.innerHTML =
+            '<div><span class="vp-pager-label">أتممت كل المحاضرات ★</span><span class="vp-pager-title">العودة للصفحة الرئيسية للكورس</span></div>' +
+            '<span class="vp-pager-arrow">⌂</span>';
+        }
+        pager.appendChild(nextLink);
+      }
+
+      targetContainer.appendChild(pager);
+    });
+  }
+
+  /* ==========================================================================
+     8. SLIDE IMAGE ZOOM LIGHTBOX (CLICK ANY PDF SCREENSHOT TO EXPAND)
+     ========================================================================== */
+  function initImageLightbox() {
+    const figs = document.querySelectorAll(".slide-fig img");
+    if (!figs.length) return;
+
+    const lb = document.createElement("div");
+    lb.className = "vp-lightbox";
+    lb.setAttribute("role", "dialog");
+    lb.setAttribute("aria-modal", "true");
+    lb.setAttribute("aria-label", "عرض الصورة مكبرة");
+    lb.innerHTML =
+      '<button type="button" class="vp-lightbox-close" aria-label="إغلاق الصورة">✕</button>' +
+      '<img class="vp-lightbox-img" src="" alt="" />' +
+      '<div class="vp-lightbox-cap"></div>';
+    document.body.appendChild(lb);
+
+    const lbImg = lb.querySelector(".vp-lightbox-img");
+    const lbCap = lb.querySelector(".vp-lightbox-cap");
+    const lbClose = lb.querySelector(".vp-lightbox-close");
+
+    function closeLb() { lb.classList.remove("open"); }
+
+    figs.forEach(function (img) {
+      img.setAttribute("title", "اضغط لتكبير الصورة");
+      img.addEventListener("click", function () {
+        lbImg.src = img.currentSrc || img.src;
+        lbImg.alt = img.alt || "";
+        const fig = img.closest("figure");
+        const capEl = fig ? fig.querySelector("figcaption span") : null;
+        const capText = (capEl && capEl.textContent.trim()) || img.alt || "";
+        lbCap.textContent = capText;
+        lbCap.style.display = capText ? "block" : "none";
+        lb.classList.add("open");
+      });
+    });
+
+    lbClose.addEventListener("click", closeLb);
+    lbImg.addEventListener("click", closeLb);
+    lb.addEventListener("click", function (ev) { if (ev.target === lb) closeLb(); });
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") closeLb(); });
+  }
+
+  /* ==========================================================================
+     9. READING PROGRESS BAR (3PX) + BACK-TO-TOP BUTTON
+     ========================================================================== */
+  function initReadingProgressAndTopBtn() {
+    const bar = document.createElement("div");
+    bar.className = "vp-read-progress";
+    bar.setAttribute("aria-hidden", "true");
+    bar.innerHTML = '<div class="vp-read-progress-fill"></div>';
+    document.body.appendChild(bar);
+    const fill = bar.querySelector(".vp-read-progress-fill");
+
+    const topBtn = document.createElement("button");
+    topBtn.type = "button";
+    topBtn.className = "vp-back-top";
+    topBtn.setAttribute("aria-label", "العودة لأعلى الصفحة");
+    topBtn.setAttribute("title", "العودة لأعلى");
+    topBtn.textContent = "↑";
+    document.body.appendChild(topBtn);
+
+    topBtn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    let ticking = false;
+    function update() {
+      ticking = false;
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docH > 20 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+      fill.style.width = pct.toFixed(1) + "%";
+      topBtn.classList.toggle("visible", window.scrollY > 360);
+    }
+    window.vpUpdateReadProgress = update;
+
+    window.addEventListener("scroll", function () {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    }, { passive: true });
+    window.addEventListener("resize", update, { passive: true });
+    update();
+  }
+
   applyBaseTheme(currentTheme);
   initLecturesDrawer();
+  initSectionPager();
   initCodeEditors();
   initPracticeChecklists();
+  initImageLightbox();
+  initReadingProgressAndTopBtn();
+  applyHashRoute(true);
   initSmoothPageNavigation();
 })();
